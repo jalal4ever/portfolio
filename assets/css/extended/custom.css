@@ -27,18 +27,26 @@
     --footer-height: 64px;
     --radius: 4px;
 
-    --paper: #f1f2ef;
-    --surface: #ffffff;
-    --ink: #14181b;
-    --muted: #55606a;
-    --rule: #dbdfe1;
-    --signal: #0b6e4f;
+    /* Palette unique des deux themes : fond, surface, texte principal,
+       texte secondaire, bordure, accent, accent au survol, focus. */
+    --paper: #f1f2ef;          /* fond */
+    --surface: #ffffff;        /* surface */
+    --ink: #14181b;            /* texte principal */
+    --muted: #55606a;          /* texte secondaire */
+    --rule: #dbdfe1;           /* filet decoratif */
+    --rule-strong: #7c868d;    /* bordure utile (ratio 3,31 sur fond) */
+    --signal: #0b6e4f;         /* accent */
+    --signal-hover: #085a41;   /* accent au survol */
+    --signal-active: #074a36;  /* accent a l appui */
+    --focus: #0b6e4f;          /* contour de focus */
     --signal-wash: rgba(11, 110, 79, 0.09);
     --signal-ink: #ffffff;
     --console-bg: #14181b;
     --console-ink: #e7eae8;
     --console-muted: #8b959c;
     --console-key: #6fcaab;
+    --console-bar: #000000;
+    --console-edge: #000000;
 
     --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
     --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -62,13 +70,19 @@
     --ink: #e7eae8;
     --muted: #a2acb3;
     --rule: #272e32;
+    --rule-strong: #616b70;    /* bordure utile (ratio 3,39 sur fond) */
     --signal: #45c295;
+    --signal-hover: #6ad9b1;
+    --signal-active: #3ab183;
+    --focus: #45c295;
     --signal-wash: rgba(69, 194, 149, 0.12);
     --signal-ink: #0c1512;
     --console-bg: #080b0d;
     --console-ink: #e7eae8;
     --console-muted: #8b959c;
     --console-key: #6fcaab;
+    --console-bar: #000000;
+    --console-edge: #000000;
     --code-bg: #1b2124;
 
     --theme: var(--paper);
@@ -83,6 +97,12 @@
 }
 
 /* --- Base ------------------------------------------------------------- */
+
+/* Le theme PaperMod donne aux pages listes un fond de code : il est
+   remplace par le fond du theme, dans les deux themes. */
+.list {
+    background: var(--paper);
+}
 
 body {
     font-family: var(--font-body);
@@ -127,7 +147,7 @@ a:active {
 }
 
 :focus-visible {
-    outline: 3px solid var(--signal);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
     border-radius: 2px;
 }
@@ -213,7 +233,7 @@ code, kbd, pre, samp {
 }
 
 .theme-toggle {
-    border: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
     background: var(--surface);
     min-width: 44px;
@@ -276,35 +296,32 @@ code, kbd, pre, samp {
 }
 
 .btn:hover {
-    background: var(--signal);
+    background: var(--signal-hover);
     color: var(--signal-ink);
-    filter: brightness(1.08);
 }
 
 /* Etat actif : changement immediat, aucune animation. */
 .btn:active {
-    background: var(--signal);
+    background: var(--signal-active);
     color: var(--signal-ink);
-    filter: brightness(0.92);
 }
 
 .btn--ghost {
     background: transparent;
     color: var(--signal);
-    border-color: var(--rule);
+    border-color: var(--rule-strong);
 }
 
 .btn--ghost:hover {
     background: var(--signal-wash);
-    color: var(--signal);
+    color: var(--signal-hover);
     border-color: var(--signal);
-    filter: none;
 }
 
 .btn--ghost:active {
-    background: var(--signal);
+    background: var(--signal-active);
     color: var(--signal-ink);
-    border-color: var(--signal);
+    border-color: var(--signal-active);
 }
 
 .chip {
@@ -412,7 +429,7 @@ code, kbd, pre, samp {
     margin: calc(var(--gap) * 1.5) 0;
     background: var(--console-bg);
     border-radius: var(--radius);
-    border: 1px solid #000;
+    border: 1px solid var(--console-edge);
     overflow: hidden;
 }
 
@@ -420,8 +437,8 @@ code, kbd, pre, samp {
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: var(--console-muted);
-    background: #000;
-    border-bottom: 1px solid #000;
+    background: var(--console-bar);
+    border-bottom: 1px solid var(--console-edge);
     padding: 0.5rem 1.25rem;
     margin: 0;
     display: flex;
@@ -1099,7 +1116,7 @@ code, kbd, pre, samp {
 /* --- Recherche ------------------------------------------------------------- */
 
 .searchbox input {
-    border: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
@@ -1303,9 +1320,17 @@ code, kbd, pre, samp {
         display: none !important;
     }
 
+    /* Sur papier : fond blanc et texte noir, les valeurs restant
+       dans la palette. */
+    :root {
+        --paper: #ffffff;
+        --surface: #ffffff;
+        --ink: #000000;
+    }
+
     body {
-        background: #fff;
-        color: #000;
+        background: var(--paper);
+        color: var(--ink);
     }
 
     .main {

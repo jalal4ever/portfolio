@@ -46,7 +46,9 @@ menu:
 
 params:
   # theme
-  defaultTheme: dark
+  # Theme par defaut : preference du systeme (prefers-color-scheme).
+  # Le choix fait avec le bouton est memorise dans le navigateur.
+  defaultTheme: auto
   showToc: true
   TocOpen: false
   ShowCodeCopyButtons: true
