@@ -816,15 +816,16 @@ code, kbd, pre, samp {
     margin: 0 0 1rem;
     overflow: hidden;
     border-radius: 2px;
-    /* La place de la couverture est reservee avant le chargement :
-       la mise en page ne bouge plus quand l image arrive. */
-    aspect-ratio: 16 / 9;
     background: var(--surface);
 }
 
 .post-entry .entry-cover img {
     width: 100%;
-    height: 100%;
+    /* La place de la couverture est reservee avant le chargement :
+       la mise en page ne bouge plus quand l image arrive.
+       La hauteur reste bornee a 230 px comme en phase 1. */
+    aspect-ratio: 16 / 9;
+    height: auto;
     max-height: 230px;
     object-fit: cover;
     display: block;
@@ -928,14 +929,14 @@ code, kbd, pre, samp {
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     overflow: hidden;
-    /* Memoi que la liste : place reservee avant chargement. */
-    aspect-ratio: 16 / 9;
     background: var(--surface);
 }
 
 .article .entry-cover img {
     width: 100%;
-    height: 100%;
+    /* Memoi que la liste : place reservee avant chargement. */
+    aspect-ratio: 16 / 9;
+    height: auto;
     display: block;
     object-fit: cover;
 }
