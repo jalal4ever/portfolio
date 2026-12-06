@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Regenere la directive Content-Security-Policy (mode hash) de netlify.toml.
+
+Usage :
+    hugo --gc --minify -d public
+    python3 scripts/generate-csp.py public netlify.toml
+
+Les scripts inline utilises par le theme PaperMod (bascule de theme, menu,
+retour en haut, copie de code) sont constants d'une page a l'autre : leurs
+hachages restent valides tant que le contenu ne change pas. En revanche, les
+blocs JSON-LD dependent du contenu : ils ne sont pas concernes par script-src
+(les navigateurs n'appliquent pas la CSP aux blocs de donnees non executables).
+"""
+import base64
+import hashlib
+import re
+import sys
+from pathlib import Path
+
+SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
+STYLE_RE = re.compile(r"<style[^>]*>(.*?)</style>", re.S)
+JSONLD_RE = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>')
+
+
+def hashes(build_dir: Path, pattern: re.Pattern) -> list[str]:
+    """Hachages SHA-256 encodes en base64, seul format accepte par la CSP."""
+    found: set[str] = set()
+    for page in build_dir.rglob("*.html"):
+        html = page.read_text(encoding="utf-8", errors="replace")
+        for match in pattern.finditer(html):
+            tag = match.group(0).split(">", 1)[0]
+            if "ld+json" in tag:
+                # Bloc de donnees (JSON-LD) : non executable, donc non soumis a
+                # script-src. Son contenu change avec chaque page : l'inclure
+                # rendrait la CSP invalide a chaque modification de contenu.
+                continue
+            body = match.group(1)
+            found.add(base64.b64encode(hashlib.sha256(body.encode()).digest()).decode())
+    return sorted(found)
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print(__doc__)
+        return 1
+    build_dir, toml_path = Path(sys.argv[1]), Path(sys.argv[2])
+    if not build_dir.is_dir():
+        print(f"Dossier de build introuvable : {build_dir}")
+        return 1
+
+    scripts = [h for h in hashes(build_dir, SCRIPT_RE) if h]
+    styles = hashes(build_dir, STYLE_RE)
+
+    toml = toml_path.read_text(encoding="utf-8")
+    script_src = " ".join(f"'sha256-{h}'" for h in scripts)
+    style_src = " ".join(f"'sha256-{h}'" for h in styles)
+    csp = (
+        "default-src 'self'; base-uri 'self'; object-src 'none'; "
+        "frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; "
+        f"font-src 'self'; connect-src 'self'; style-src 'self' {style_src}; "
+        f"script-src 'self' {script_src}; upgrade-insecure-requests"
+    )
+    toml = re.sub(r'(Content-Security-Policy = ")[^"]*(")', lambda m: m.group(1) + csp + m.group(2), toml)
+    toml_path.write_text(toml, encoding="utf-8")
+    print(f"CSP regeneree : {len(scripts)} hachages de script, {len(styles)} de style")
+    for h in scripts:
+        print("  script sha256-" + h)
+    for h in styles:
+        print("  style  sha256-" + h)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
