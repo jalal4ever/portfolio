@@ -388,12 +388,13 @@ code, kbd, pre, samp {
     margin: 0 0 1.5rem;
 }
 
+/* Portrait : la photo seule, recadree en cercle, avec au plus un filet
+   d'un pixel de la couleur de bordure du theme. Aucun fond, aucune ombre. */
 .hero__figure {
     margin: 0;
-    padding: 12px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    padding: 0;
+    background: transparent;
+    border: none;
 }
 
 .hero__figure img {
@@ -401,7 +402,8 @@ code, kbd, pre, samp {
     width: 200px;
     height: 200px;
     object-fit: cover;
-    border-radius: 2px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
 }
 
 /* --- Accueil : console de poste (signature) ---------------------------- */
