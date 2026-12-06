@@ -1,7 +1,18 @@
+# Configuration du site — portfolio.elharda.com
+# Site Hugo : voir README.md
+
 baseURL: "https://portfolio.elharda.com"
-languageCode: fr-FR
 title: Jalal EL HARDA
 theme: PaperMod
+
+# Site en français uniquement (audit phase 0).
+# La cle "locale" remplace "languageCode", deprecie depuis Hugo v0.158.
+defaultContentLanguage: fr
+languages:
+  fr:
+    locale: fr-FR
+    languageName: Français
+    weight: 1
 
 menu:
   main:
@@ -9,16 +20,14 @@ menu:
       name: Accueil
       url: /
       weight: 10
-    - identifier: blog
-      name: Blog
-      url: /blog
-      weight: 20
+    # Blog temporairement retire du menu : aucun article publie.
+    # Reactivation prevue avec de vrais retours d'experience techniques.
     - identifier: projects
       name: Projets
       url: /projects
       weight: 30
     - identifier: experience
-      name: Experiences
+      name: Expériences
       url: /experience
       weight: 40
     - identifier: tags
@@ -29,19 +38,20 @@ menu:
       name: Recherche
       url: /search
       weight: 60
-    # - identifier: notes
-    #   name: Notes
-    #   url: https://notes.arkalim.org
-    #   weight: 70
 
 params:
   # theme
   defaultTheme: dark
   showToc: true
   TocOpen: false
-  ShowBreadCrumbs: false
   ShowCodeCopyButtons: true
   hideMeta: false
+  # Site monolingue : pas de selecteur de langue.
+  disableLangToggle: true
+
+  # Description utilisee pour la balise meta description, le JSON-LD et
+  # le partage social (audit phase 0).
+  description: "Responsable Support & Infrastructure IT — 18 ans d'expérience IT, dont 12 dans l'infrastructure et les systèmes d'information. Exploitation, identités, poste de travail et automatisation."
 
   # for enchanced SEO
   env: production
@@ -54,9 +64,6 @@ params:
     imageUrl: "home/Jalal.png"
     imageWidth: 240
     imageHeight: 240
-    # buttons:
-    #   - name: Resume
-    #     url: ""
 
   # List View
   hideDescriptionInList: false
@@ -66,15 +73,16 @@ params:
     hiddenInList: false # hide on list pages and home
     hiddenInSingle: false # hide on single page
 
+  # Credit discret du theme (le bloc "Powered by" du theme a ete retire
+  # dans layouts/_partials/footer.html).
+  footer:
+    text: 'Thème [PaperMod](https://github.com/adityatelange/hugo-PaperMod/)'
+
   socialIcons:
     - name: "email"
       url: mailto:jalal@elharda.com
     - name: "linkedin"
       url: "https://www.linkedin.com/in/jalalelharda"
-    #- name: "github"
-    #  url: "https://github.com/jalal4ever"
-    #- name: "youtube"
-    #  url: "https://www.youtube.com/c/"
     - name: "cv"
       url: "https://drive.google.com/file/d/1dUIndF4NM4ANwPGiZncKD7NwhZQEi8h4/view"
 
@@ -94,6 +102,9 @@ outputs:
     - HTML
     - RSS
     - JSON
+
+# Les pages de tags (taxonomies) sont exclues du sitemap : contenu mince
+# qui dilue le crawl (audit phase 0). Filtre applique dans layouts/sitemap.xml.
 
 # allow HTML in MD
 markup:
