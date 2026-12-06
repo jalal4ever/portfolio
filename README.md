@@ -82,19 +82,65 @@ site. Le reste reste calme.
 
 ## Securite
 
-* `netlify.toml` pose `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
-  `Permissions-Policy` et une **Content-Security-Policy sans `unsafe-inline`**.
-* La CSP autorise les scripts inline **par hachage SHA-256**. Les scripts utilises par
-  le theme (bascule de theme, menu, retour en haut, copie de code) sont identiques sur
-  toutes les pages : leurs hachages restent valides tant que le contenu ne change pas.
-* Apres toute modification de gabarit :
+### Ou sont definis les en-tetes
 
-  ```bash
-  hugo --gc --minify -d public
-  python3 scripts/generate-csp.py public netlify.toml
-  ```
+**Uniquement dans `netlify.toml`.** Il n'y a ni fichier `_headers`, ni reglage
+equivalent dans l'interface Netlify : Netlify lit `netlify.toml` a chaque
+deploiement et applique les regles `[[headers]]` telles quelles.
 
-  puis reconstruire et controler l'apercu Netlify.
+Concretement, **rien n'a faire dans l'interface Netlify pour les en-tetes** :
+* ne pas ajouter de regle dans *Site configuration > HTTP headers* : elle
+  s'ajouterait a celles du fichier et pourrait diverger sans qu'on le voie ;
+* le section *Build & deploy > Environment variables* reste reservee aux
+  variables d'eventuel deploiement, jamais a un secret du code.
+
+Les en-tetes poses par `netlify.toml` :
+
+| En-tete | Valeur |
+|---|---|
+| `Content-Security-Policy` | mode hachage, **jamais** `unsafe-inline` pour les scripts |
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | camera, microphone, geolocalisation, topics, paiement, USB desactives |
+| `Cache-Control` (sur `/assets/*`) | `public, max-age=31536000, immutable` |
+
+### Controle automatique de la CSP
+
+La CSP autorise les scripts inline **par hachage SHA-256**. Si un script inline
+change sans que la CSP soit mise a jour, le navigateur le bloque : le site peut
+donc casser. Pour que cela ne puisse pas arriver silencieusement,
+**`scripts/check-csp.py` est execute a chaque build par Netlify** (voir la
+commande `build.command` dans `netlify.toml`) :
+
+* il recalcule le hachage de chaque script inline et de chaque bloc `<style>`
+  du build ;
+* il compare avec les hachages declares dans la CSP ;
+* **le build echoue** (et donc le deploiement) si un script inline n'est pas
+  autorise, si un hachage de la CSP ne correspond plus a rien, ou si l'attribut
+  `style` injecte par Netlify n'est plus couvert ;
+* en cas d'echec, le script affiche le hachage a coller.
+
+Lancer le controle en local :
+
+```bash
+hugo --gc --minify -d public
+python3 scripts/check-csp.py public netlify.toml
+```
+
+Apres **toute** modification de gabarit produisant du script inline, regenerer
+la CSP et commiter le fichier `netlify.toml` qui en contient la valeur :
+
+```bash
+hugo --gc --minify -d public
+python3 scripts/generate-csp.py public netlify.toml   # met a jour netlify.toml
+python3 scripts/check-csp.py public netlify.toml     # doit reporter OK
+```
+
+Le generateur preserve les directives propres au deploiement (`frame-src`,
+`frame-ancestors`) et le hachage de l'attribut `style="position:fixed"`
+injecte par Netlify (autorise via `'unsafe-hashes'`).
+
 * Aucun secret dans le depot. Les variables d'environnement Netlify (si besoin) se
   declarent dans l'interface Netlify, jamais dans le code.
 * `main` n'est pas fusionnee automatiquement : chaque phase passe par une branche

@@ -3,7 +3,10 @@
 # Sur un apercu de deploiement, le site est genere sur l origine de l apercu :
 # les ressources sont alors memes origine, ce qui est requis par la CSP
 # (img-src/style-src self) et permet un rendu faithful de l apercu.
-command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi'
+# Le controle de coherence de la CSP est execute apres chaque build :
+# si un script en ligne change sans mise a jour des hachages, le
+# deploiement echoue au lieu de casser le site silencieusement.
+command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi && python3 scripts/check-csp.py public netlify.toml'
 publish = "public"
 
 [build.environment]

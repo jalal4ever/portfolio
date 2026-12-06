@@ -5,11 +5,22 @@ Usage :
     hugo --gc --minify -d public
     python3 scripts/generate-csp.py public netlify.toml
 
-Les scripts inline utilises par le theme PaperMod (bascule de theme, menu,
-retour en haut, copie de code) sont constants d'une page a l'autre : leurs
-hachages restent valides tant que le contenu ne change pas. En revanche, les
-blocs JSON-LD dependent du contenu : ils ne sont pas concernes par script-src
-(les navigateurs n'appliquent pas la CSP aux blocs de donnees non executables).
+Le controle automatique scripts/check-csp.py est execute par Netlify a chaque
+build : si la CSP et les scripts en ligne divergent, le deploiement echoue.
+
+Details :
+* Les scripts inline utilises par le theme PaperMod (bascule de theme, menu,
+  retour en haut, copie de code) sont constants d'une page a l'autre : leurs
+  hachages restent valides tant que le contenu ne change pas. Les blocs
+  JSON-LD dependent du contenu : ils ne sont pas concernes par script-src
+  (les navigateurs n'appliquent pas la CSP aux blocs de donnees non
+  executables).
+* Les blocs <style> situes dans un <noscript> sont inertes quand JavaScript est
+  actif : ils ne sont pas hashes.
+* Netlify injecte un attribut style="position:fixed" (widget d'identite) :
+  il est autorise par 'unsafe-hashes' et par le hachage de la valeur.
+* Les directives propres au deploiement (frame-src, frame-ancestors) sont
+  preservees telles quelles.
 """
 import base64
 import hashlib
@@ -19,7 +30,12 @@ from pathlib import Path
 
 SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S)
 STYLE_RE = re.compile(r"<style[^>]*>(.*?)</style>", re.S)
-JSONLD_RE = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>')
+NOSCRIPT_RE = re.compile(r"<noscript[^>]*>.*?</noscript>", re.S)
+NETLIFY_STYLE_ATTRIBUTE = "position:fixed"
+
+
+def digest(body: str) -> str:
+    return base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
 
 
 def hashes(build_dir: Path, pattern: re.Pattern) -> list[str]:
@@ -27,15 +43,12 @@ def hashes(build_dir: Path, pattern: re.Pattern) -> list[str]:
     found: set[str] = set()
     for page in build_dir.rglob("*.html"):
         html = page.read_text(encoding="utf-8", errors="replace")
+        html = NOSCRIPT_RE.sub("", html)
         for match in pattern.finditer(html):
             tag = match.group(0).split(">", 1)[0]
             if "ld+json" in tag:
-                # Bloc de donnees (JSON-LD) : non executable, donc non soumis a
-                # script-src. Son contenu change avec chaque page : l'inclure
-                # rendrait la CSP invalide a chaque modification de contenu.
                 continue
-            body = match.group(1)
-            found.add(base64.b64encode(hashlib.sha256(body.encode()).digest()).decode())
+            found.add(digest(match.group(1)))
     return sorted(found)
 
 
@@ -48,16 +61,23 @@ def main() -> int:
         print(f"Dossier de build introuvable : {build_dir}")
         return 1
 
-    scripts = [h for h in hashes(build_dir, SCRIPT_RE) if h]
+    scripts = hashes(build_dir, SCRIPT_RE)
     styles = hashes(build_dir, STYLE_RE)
+    netlify_style = digest(NETLIFY_STYLE_ATTRIBUTE)
 
     toml = toml_path.read_text(encoding="utf-8")
     script_src = " ".join(f"'sha256-{h}'" for h in scripts)
-    style_src = " ".join(f"'sha256-{h}'" for h in styles)
+    # 'unsafe-hashes' autorise l'attribut style injecte par Netlify, dont la
+    # valeur est couverte par le hachage ajoute en fin de liste.
+    style_parts = ["'unsafe-hashes'"]
+    style_parts += [f"'sha256-{h}'" for h in styles]
+    style_parts.append(f"'sha256-{netlify_style}'")
+    style_src = " ".join(style_parts)
     csp = (
         "default-src 'self'; base-uri 'self'; object-src 'none'; "
-        "frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; "
-        f"font-src 'self'; connect-src 'self'; style-src 'self' {style_src}; "
+        "frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; "
+        "img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+        f"style-src 'self' {style_src}; "
         f"script-src 'self' {script_src}; upgrade-insecure-requests"
     )
     toml = re.sub(r'(Content-Security-Policy = ")[^"]*(")', lambda m: m.group(1) + csp + m.group(2), toml)
@@ -67,6 +87,7 @@ def main() -> int:
         print("  script sha256-" + h)
     for h in styles:
         print("  style  sha256-" + h)
+    print("  style (attribut Netlify) sha256-" + netlify_style)
     return 0
 
 
