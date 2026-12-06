@@ -6,7 +6,9 @@
 {{- $exp := where site.RegularPages "Section" "experience" -}}
 {{- $exp = sort $exp "Weight" -}}
 {{- $prj := where site.RegularPages "Section" "projects" -}}
-{{- $prj = sort $prj "Date" "desc" -}}
+{{- /* Ordre des projets : poids croissant (fiches les plus recentes d abord),
+       puis date decroissante a poids egal. */ -}}
+{{- $prj = sort $prj "Weight" "asc" "Date" "desc" -}}
 {{- $email := "jalal@elharda.com" -}}
 {{- $linkedin := "https://www.linkedin.com/in/jalalelharda" -}}
 {{- /* CV public : bouton present uniquement si params.cv_url est renseigne.
