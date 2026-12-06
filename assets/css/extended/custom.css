@@ -1,0 +1,54 @@
+/* ---------------------------------------------------------------------------
+   Personnalisations du site — déclarées en phase 0 (audit).
+   Emplacement officiel d'extension du thème PaperMod : ce fichier est concaténé
+   après le CSS du thème, il n'écrase aucun fichier du thème.
+   Référence : README.md § « Personnalisations ».
+   --------------------------------------------------------------------------- */
+
+/* En-tête collant en haut de page (comportement historique du site). */
+.sticky-header {
+    position: fixed;
+    z-index: 9999;
+    width: 100%;
+    background-color: var(--theme);
+}
+
+/* Colonne de contenu plus étroite qu'un wrap standard, et espacement
+   nécessaire pour ne pas passer sous l'en-tête fixe. */
+.main {
+    max-width: var(--main-width);
+    padding-top: calc(var(--header-height) + var(--gap));
+}
+
+/* Lisibilité des descriptions de cartes (listes de sections). */
+.entry-content {
+    font-size: 18px;
+}
+
+.entry-footer {
+    font-size: 14px;
+}
+
+/* Indicateur de focus visible (WCAG 2.2 — 2.4.7). */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+@media screen and (max-width: 768px) {
+    .main {
+        padding-top: calc(var(--header-height) * 2 + var(--gap));
+    }
+
+    /* Menu complet sur petit écran : plus de débordement horizontal ni
+       d'élément tronqué (« Rech… »). */
+    .menu {
+        flex-wrap: wrap;
+        white-space: normal;
+        overflow-x: visible;
+    }
+}
