@@ -66,7 +66,7 @@ params:
     enabled: true
     title: "Hello👋!"
     subtitle: Je suis <b>Jalal</b>, professionnel de l'infrastructure IT, j'accompagne l'évolution et la sécurisation des systèmes d'information grâce à l'automatisation, la gouvernance et l'amélioration continue, avec pour objectif de garantir des services fiables, performants et une expérience utilisateur contribuant durablement à la satisfaction des collaborateurs et des métiers.
-    imageUrl: "home/Jalal.png"
+    imageUrl: "images/home/Jalal.png"
     imageWidth: 240
     imageHeight: 240
 
