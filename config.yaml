@@ -89,10 +89,9 @@ params:
     - name: "linkedin"
       url: "https://www.linkedin.com/in/jalalelharda"
 
-  # CV public : vide tant qu'un PDF public corrige n'est pas fourni.
-  # Renseigner une URL reactive le bouton « CV (PDF) » (accueil et console) ;
-  # une valeur vide le masque partout, sans toucher aux gabarits.
-  cv_url: ""
+  # CV public : chemin du PDF telechargeable (dossier static/cv).
+  # Une valeur vide masque le bouton partout, sans toucher aux gabarits.
+  cv_url: "/cv/CV_Jalal_EL_HARDA.pdf"
 
   # text search
   fuseOpts:

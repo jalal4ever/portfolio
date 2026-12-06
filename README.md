@@ -68,10 +68,12 @@ les points d'extension prevus par PaperMod :
 ### Bouton « CV (PDF) »
 
 Le lien vers le CV public est pilote par un seul parametre : `params.cv_url`
-(dans `config.yaml`). **Tant qu'il est vide, aucun bouton CV n'est affiche**
-(console de poste et bloc contact de l'accueil) ; renseigner une URL le reactive
-partout, sans modifier aucun gabarit. L'ancien lien Drive a ete retire de
-`params.socialIcons`.
+(dans `config.yaml`), aujourd'hui `/cv/CV_Jalal_EL_HARDA.pdf`. **Tant qu'il
+est vide, aucun bouton CV n'est affiche** (console de poste et bloc contact de
+l'accueil) ; renseigner une URL le reactive partout, sans modifier aucun
+gabarit. Le fichier est versionne dans `static/cv/` (il est servi tel quel,
+avec les en-tetes `/cv/*` de `netlify.toml`) ; la taille affichee sur le
+bouton est calculee au build (`readFile`), sans aucun script.
 * `layouts/_partials/extend_head.html` : prechargement des deux polices critiques.
 
 ### Charte graphique (phase 1)

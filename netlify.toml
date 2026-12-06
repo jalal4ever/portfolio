@@ -35,6 +35,15 @@ for = "/assets/*"
 [headers.values]
 Cache-Control = "public, max-age=31536000, immutable"
 
+# CV public : type explicite, ouverture en ligne avec le nom du fichier,
+# cache court (le document peut etre remplace).
+[[headers]]
+for = "/cv/*"
+[headers.values]
+Content-Type = "application/pdf"
+Content-Disposition = "inline; filename=CV_Jalal_EL_HARDA.pdf"
+Cache-Control = "public, max-age=3600"
+
 # --------------------------------------------------------------------------- #
 # Redirections 301 : URLs renommees en phase 0
 # --------------------------------------------------------------------------- #
