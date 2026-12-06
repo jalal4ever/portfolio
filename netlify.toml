@@ -6,7 +6,7 @@
 # Le controle de coherence de la CSP est execute apres chaque build :
 # si un script en ligne change sans mise a jour des hachages, le
 # deploiement echoue au lieu de casser le site silencieusement.
-command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi && python3 scripts/check-csp.py public netlify.toml && python3 scripts/check-technologies.py content layouts config.yaml public'
+command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi && python3 scripts/check-csp.py public netlify.toml && python3 scripts/check-technologies.py content layouts config.yaml public && python3 scripts/check-placeholders.py public'
 publish = "public"
 
 [build.environment]

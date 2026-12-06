@@ -45,6 +45,9 @@ layouts/
 assets/css/extended/     personnalisations CSS (point d'extension officiel du theme)
 static/                  images, favicons, robots.txt
 scripts/generate-csp.py  regeneration des hachages de la CSP
+scripts/check-csp.py      controle de coherence de la CSP (execute a chaque build)
+scripts/check-technologies.py  controle des technologies (execute a chaque build)
+scripts/check-placeholders.py  garde-fou de contenu : aucun marqueur publie (production)
 netlify.toml             build, en-tetes de securite, redirections
 ```
 
@@ -111,6 +114,36 @@ Fichiers de reference, a la racine du depot (hors themes) :
 | `scripts/technologies-origine.txt` | vocabulaire present dans le contenu publie avant la phase 1 |
 | `scripts/technologies-autorisees.txt` | noms explicitement autorises (brief et faits ajoutes) |
 | `scripts/technologies-interdites.txt` | noms jamais affichables |
+
+## Garde-fou de contenu : marqueurs `[À COMPLÉTER]`
+
+Les pages du site portent des **marqueurs editorial** la ou une information
+manquante doit encore etre fournie par l'auteur : `[À COMPLÉTER : ...]` pour
+une information manquante, `[INTITULÉ RETENU : ...]` pour un intitule de poste
+ou de certification qui doit etre confirme. Ces marqueurs sont des **outils de
+travail** : ils ne doivent jamais etre visibles du public.
+
+Le controle `scripts/check-placeholders.py` est execute a chaque build Netlify :
+
+* il **echoue le build de production** (`CONTEXT=production`) si un marqueur
+  apparait dans le site genere — pages HTML (y compris le balisage `<title>`
+  et `og:title`), flux RSS, sitemap ou index de recherche ;
+* il **ne bloque pas les apercus de deploiement** (`CONTEXT=deploy-preview`,
+  `deploy-branch`), qui servent a la relecture visuelle de pages en cours ;
+* en cas d'echec, il indique le fichier et l'emplacement du marqueur
+  (`<title>`, `og:title`, JSON-LD ou corps de page).
+
+Lancer le controle en local :
+
+```bash
+hugo --gc --minify -d public
+CONTEXT=production python3 scripts/check-placeholders.py public   # doit reporter OK
+CONTEXT=deploy-preview python3 scripts/check-placeholders.py public   # non bloquant
+```
+
+Pour republier une page mise en brouillon (`draft: true`), corriger son
+contenu puis repasser `draft: false` : la page redevient automatiquement
+visible dans le sitemap, l'index de recherche et les listes.
 
 ## Securite
 
