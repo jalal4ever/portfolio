@@ -27,7 +27,7 @@ Je suis référent désigné de plusieurs domaines :
 * **Poste de travail et terminaux** : Microsoft Intune, packaging Windows et macOS, téléphonie mobile.
 * **Gouvernance des systèmes Windows et Linux** : politique des versions, gestion de l'obsolescence, images de référence.
 * **Services d'infrastructure** : DNS, DHCP, contrôleurs de domaine, NTP, administration de la PKI.
-* **Bastion d'accès distant**, supervision et gestion des correctifs serveurs.
+* **Bastion d'accès distant** (dont Nginx Proxy Manager), supervision et gestion des correctifs serveurs.
 
 ### Industrialisation du parcours utilisateurs
 
