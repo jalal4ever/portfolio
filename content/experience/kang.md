@@ -4,7 +4,7 @@ description: "Kang.fr (France) — conception et développement de sites et de s
 date: 2013-01-01
 dateString: "Jan 2013 – Août 2014"
 draft: false
-tags: ["PHP", "WordPress", "Drupal", "HTML", "CSS"]
+tags: ["Automatisation", "Identité"]
 showToc: false
 weight: 303
 ---

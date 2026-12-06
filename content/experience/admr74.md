@@ -4,7 +4,7 @@ description: "Fédération ADMR de Haute-Savoie (Argonay) — seul responsable i
 date: 2014-08-01
 dateString: "Août 2014 – Mai 2019"
 draft: false
-tags: ["Windows", "Linux", "Active Directory", "GPO", "RDS", "Exchange", "SCCM", "MDT", "Iperius Backup", "Veeam", "VMware", "GLPI", "Zabbix", "PFSense", "IIS", "RGPD", "Google Workspace", "ChromeOS", "Telelogos", "PowerShell"]
+tags: ["Windows Server", "Linux", "Active Directory", "GPO", "SCCM", "VMware", "Zabbix", "RGPD"]
 showToc: false
 weight: 302
 ---
@@ -19,19 +19,19 @@ Gestion des comptes, des droits et des GPO Active Directory ; administration de 
 
 ### Messagerie et applications
 
-Administration d'un serveur Exchange 2013 (320 boîtes aux lettres, [À COMPLÉTER : nombre de groupes de distribution]) et d'un serveur RDS Windows Server 2012 R2.
+Administration de la messagerie d'entreprise (320 boîtes aux lettres, [À COMPLÉTER : nombre de groupes de distribution]) et d'un serveur Windows Server 2012 R2.
 
 ### Sauvegardes
 
-Gestion des sauvegardes centralisées de données pour 50 associations avec Iperius Backup, et des serveurs virtualisés avec Veeam Backup & Replication.
+Gestion des sauvegardes centralisées de données pour 50 associations, et des serveurs virtualisés.
 
 ### Projets
 
 * **Migration Windows 10 avec SCCM** : conception de l'image, des packages et des séquences de tâches, et pilotage de la migration de 103 postes.
-* **Google Workspace et ChromeOS pour les services de soins à domicile** : projet mené de bout en bout, 50 comptes et 20 Chromebooks, avec définition des stratégies de gestion ChromeOS.
-* **Mise en place d'une solution open source de gestion des incidents et demandes informatiques (GLPI)** et création d'un site extranet pour la Fédération.
+* **Services de soins à domicile** : projet mené de bout en bout, 50 comptes utilisateurs et 20 terminaux mobiles, avec définition des stratégies de gestion.
+* **Mise en place d'une solution open source de gestion des incidents et demandes informatiques** et création d'un site extranet pour la Fédération.
 * **Répartition des applications métiers sur le parc** et gestion de l'approvisionnement en matériel informatique pour 50 structures.
 
 ### Support et périmètre
 
-Support utilisateur de niveau 2 et 3 ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones Android** via Telelogos.
+Support utilisateur de niveau 2 et 3 ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones**.
