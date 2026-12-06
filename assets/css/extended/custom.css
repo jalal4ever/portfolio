@@ -1073,23 +1073,32 @@ code, kbd, pre, samp {
     }
 
     .main {
-        padding-top: calc(var(--header-height) * 2 + var(--gap));
+        padding-top: calc(var(--header-height) + var(--gap));
     }
 
+    /* Le menu reste sur une seule ligne et defile horizontalement :
+       le bandeau ne gagne pas deux rangs sur petit ecran. */
     .menu {
-        flex-wrap: wrap;
-        white-space: normal;
-        overflow-x: visible;
-        font-size: 0.86rem;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        font-size: 0.78rem;
+    }
+
+    .menu::-webkit-scrollbar {
+        display: none;
     }
 
     .menu a {
         padding: 0 6px;
+        min-width: 40px;
     }
 
     .timeline__item {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.2rem;
+        gap: 0.25rem;
     }
 
     .timeline__item::before {
@@ -1101,7 +1110,7 @@ code, kbd, pre, samp {
     }
 
     .console__key {
-        margin-top: 0.6rem;
+        margin-top: 0.5rem;
     }
 
     .cards {
@@ -1114,27 +1123,15 @@ code, kbd, pre, samp {
         font-size: 0.95rem;
     }
 
-    /* Le menu reste sur une seule ligne et defile horizontalement :
-       le bandeau ne gagne pas deux rangs sur petit ecran. */
-    .menu {
-        font-size: 0.74rem;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .menu::-webkit-scrollbar {
-        display: none;
-    }
-
-    .menu a {
-        padding: 0 6px;
-        min-width: 40px;
+    /* Portrait reduit : le nom et les boutons (e-mail, LinkedIn, CV)
+       remontent dans le premier ecran a 390 px. */
+    .hero__figure img {
+        width: 112px;
+        height: 112px;
     }
 
     .hero__name {
-        font-size: 2.1rem;
+        font-size: 2.25rem;
     }
 }
 
