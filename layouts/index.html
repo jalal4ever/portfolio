@@ -8,13 +8,15 @@
 {{- $prj = sort $prj "Date" "desc" -}}
 {{- $email := "jalal@elharda.com" -}}
 {{- $linkedin := "https://www.linkedin.com/in/jalalelharda" -}}
+{{- $cv := "" -}}
+{{- with (index site.Params.socialIcons 2) }}{{ $cv = .url }}{{ end -}}
 
 <section class="hero" aria-labelledby="hero-name">
     <div class="hero__intro">
-        <p class="eyebrow">Infrastructure &amp; syst&egrave;mes d'information</p>
+        <p class="eyebrow">Responsable Support &amp; Infrastructure IT</p>
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
         <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure et les syst&egrave;mes d'information.</p>
-        <p class="hero__text">Professionnel de l'infrastructure IT, j'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information gr&acirc;ce &agrave; l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
+        <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information gr&acirc;ce &agrave; l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
         <ul class="hero__links">
             <li><a href="{{ "/experience/" | absLangURL }}">Exp&eacute;riences</a></li>
             <li><a href="{{ "/projects/" | absLangURL }}">Projets</a></li>
@@ -45,20 +47,12 @@
     <p class="console__bar">$ jalal --profile</p>
     <dl class="console__body">
         <div class="console__row">
-            <dt class="console__key">poste</dt>
-            <dd class="console__val">Responsable Support &amp; Infrastructure IT</dd>
-        </div>
-        <div class="console__row">
-            <dt class="console__key">experience</dt>
-            <dd class="console__val">18 ans IT &middot; 12 ans infrastructure et SI</dd>
-        </div>
-        <div class="console__row">
             <dt class="console__key">socle</dt>
-            <dd class="console__val">Windows &middot; Linux &middot; Active Directory &middot; VMware &middot; Ansible &middot; Terraform</dd>
+            <dd class="console__val">Windows Server &middot; Linux &middot; Active Directory &middot; VMware &middot; Ansible &middot; Docker</dd>
         </div>
         <div class="console__row">
             <dt class="console__key">contact</dt>
-            <dd class="console__val">{{ $email }} &middot; <a href="{{ $linkedin }}">LinkedIn</a></dd>
+            <dd class="console__val"><a href="{{ $linkedin }}">LinkedIn</a> &middot; <a href="{{ $cv }}">CV (PDF)</a></dd>
         </div>
     </dl>
 </section>
@@ -113,8 +107,8 @@
     <ul class="contact__list">
         <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
         <li><a href="{{ $linkedin }}">LinkedIn</a></li>
-        {{- with (index site.Params.socialIcons 2) }}
-        <li><a href="{{ .url }}">CV (PDF)</a></li>
+        {{- with $cv }}
+        <li><a href="{{ . }}">CV (PDF)</a></li>
         {{- end }}
     </ul>
 </section>
