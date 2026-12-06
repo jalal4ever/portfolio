@@ -1,0 +1,31 @@
+# Noms explicitement autorises en plus du contenu d'origine.
+# Source : liste de technologies validee par le brief + faits autorises.
+Microsoft Intune
+Microsoft Entra ID
+Active Directory
+IAM
+Ivanti Endpoint Manager
+SCCM
+Windows Server
+DNS
+DHCP
+PKI
+Zabbix
+Grafana
+Uptime Kuma
+Python
+Ansible
+Forgejo
+Semaphore UI
+Docker
+Git
+Linux
+VMware
+Microsoft Azure
+Microsoft 365
+Apache Guacamole
+Nginx Proxy Manager
+Jamf
+Apple Business Manager
+Debian
+Mac

@@ -4,7 +4,7 @@ description: "2008 – 2012 : technicien, développeur web et help desk — les 
 date: 2008-01-01
 dateString: "2008 – 2012"
 draft: false
-tags: ["Hébergement", "Help desk", "Matériel"]
+tags: ["HTML", "CSS", "PHP", "WordPress", "Drupal", "IIS", "Hébergement", "Help desk", "Matériel"]
 showToc: false
 weight: 304
 ---
@@ -27,4 +27,4 @@ Gestion et développement de solutions web sur mesure pour le compte de clients 
 
 ### Majorel (Casablanca, Maroc) — help desk, mars – décembre 2012
 
-Centre d'assistance technique Toshiba pour les ordinateurs portables des entreprises : prise en charge des demandes de réparation par téléphone et par courrier électronique, analyse et détection des pannes à distance, résolution des problèmes techniques, gestion des commandes de pièces défectueuses et suivi auprès de l'utilisateur.
+Centre d'assistance technique Toshiba pour les ordinateurs portables des entreprises : prise en charge des demandes de réparation par téléphone et par courrier électronique, analyse et détection des pannes à distance (LogMeIn), résolution des problèmes techniques, gestion des commandes de pièces défectueuses et suivi auprès de l'utilisateur.

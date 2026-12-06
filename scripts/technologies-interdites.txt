@@ -1,0 +1,10 @@
+# Technologies et produits jamais affichables sur le site (interdits permanents).
+# Le controle scripts/check-technologies.py echoue si l'un d'eux apparait.
+Terraform
+Packer
+Purview
+PAM
+SIEM
+Loki
+WALLIX
+Kubernetes

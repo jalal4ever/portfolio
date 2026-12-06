@@ -80,6 +80,38 @@ site. Le reste reste calme.
 * Le portrait est genere par Hugo Pipes (240x240, WebP + PNG de repli) :
   `741 Ko` -> `7 Ko`.
 
+## Technologies affichees
+
+Regle en vigueur : une technologie peut figurer sur une page d'experience ou de
+projet **si elle a reellement ete utilisee dans ce poste ou ce projet**, tel que
+decrit dans le contenu existant du site. La liste d'interdits s'applique en
+permanence, partout sur le site. **Aucun nouveau nom de technologie, de produit ou
+de chiffre ne peut etre introduit.**
+
+Le controle `scripts/check-technologies.py` est execute a chaque build Netlify,
+avec le controle de CSP :
+
+* il echoue si un nom interdit apparait, dans le contenu ou dans le HTML genere ;
+* il echoue si un nom de technologie absent du contenu d'origine
+  (`scripts/technologies-origine.txt`) et de la liste des autorisations
+  (`scripts/technologies-autorisees.txt`) apparait ;
+* il **ne signale pas les tags d'origine** : seuls les tags absents du contenu
+  d'origine sont signales.
+
+Lancer le controle en local :
+
+```bash
+python3 scripts/check-technologies.py content layouts config.yaml public
+```
+
+Fichiers de reference, a la racine du depot (hors themes) :
+
+| Fichier | Role |
+|---|---|
+| `scripts/technologies-origine.txt` | vocabulaire present dans le contenu publie avant la phase 1 |
+| `scripts/technologies-autorisees.txt` | noms explicitement autorises (brief et faits ajoutes) |
+| `scripts/technologies-interdites.txt` | noms jamais affichables |
+
 ## Securite
 
 ### Ou sont definis les en-tetes
