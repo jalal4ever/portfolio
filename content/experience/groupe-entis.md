@@ -1,8 +1,16 @@
 ---
 title: "Responsable Support & Infrastructure IT"
 description: "Groupe Entis (Annecy) — Responsable Support & Infrastructure IT depuis janvier 2026 ; administrateur systèmes et réseaux de février 2025 à décembre 2025."
-date: 2026-01-01
-dateString: "Janv. 2026 – aujourd'hui"
+# Entree de journal : la periode de la colonne de dates est la date de
+# debut de l'experience (fevrier 2025), les deux lignes de poste portent
+# leurs propres periodes.
+date: 2025-02-01
+dateString: "février 2025"
+ongoing: true
+roles:
+  - "Responsable Support & Infrastructure IT, depuis janvier 2026"
+  - "Administrateur systèmes et réseaux, de février à décembre 2025"
+ctx: "Groupe Entis (Annecy)"
 draft: false
 tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
 showToc: false

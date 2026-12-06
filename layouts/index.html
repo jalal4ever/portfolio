@@ -86,7 +86,8 @@
         {{- $pending := strings.Contains .Title "[" -}}
         {{- $role := .Title -}}
         {{- if $pending -}}{{- $role = .Description -}}{{- end -}}
-        {{- $ongoing := strings.Contains (.Params.dateString | default "") "aujourd'hui" -}}
+        {{- /* "En cours" : marqueur explicite (ongoing) ou periode ouverte. */ -}}
+        {{- $ongoing := or (eq .Params.ongoing true) (strings.Contains (.Params.dateString | default "") "aujourd'hui") -}}
         <li class="timeline__item{{ if $ongoing }} timeline__item--ongoing{{ end }}">
             <span class="timeline__period">{{ .Params.dateString | default "" }}</span>
             <div class="timeline__main">
