@@ -1,6 +1,6 @@
 ---
 title: "Préparation au Master VAE - Architecte Systèmes et Réseaux"
-description: "Vers la Voie du Succès : Préparation de mon master via la VAE en tant qu'Architecte Systèmes et Réseaux"
+description: "Vers la Voie du Succès : Préparation de mon master via la VAE en tant qu'Architecte Systèmes et Réseaux — RNCP 42634, niveau 7, en cours, non obtenue."
 date: 2024-01-01
 dateString: Jan 2024
 draft: false
@@ -15,6 +15,8 @@ cover:
 Dans le paysage dynamique de l'informatique, poursuivre un Master Professionnel revêt une valeur immense, notamment pour des professionnels comme moi visant à se spécialiser davantage en tant qu'Architectes Systèmes et Réseaux. Ce parcours implique la VAE, reconnaissant et validant la richesse d'expérience acquise dans ce domaine.
 
 ## Le projet
+
+Certification RNCP 42634, niveau 7 : en cours, non obtenue.
 
 L'essence de ce projet est de me préparer à obtenir un Master, une étape importante dans mon parcours professionnel. En tant qu'Architecte en Systèmes et Réseaux, l'objectif est de perfectionner et d'élargir les compétences essentielles à la conception, à la mise en œuvre et à la gestion d'infrastructures informatiques robustes.
 

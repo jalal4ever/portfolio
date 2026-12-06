@@ -19,7 +19,7 @@ Gestion des comptes, des droits et des GPO Active Directory pour environ 250 pos
 
 ### Messagerie et applications
 
-Administration d'un serveur Exchange 2013 (320 boîtes aux lettres, [À COMPLÉTER : nombre de groupes de distribution]) et d'un serveur RDS Windows Server 2012 R2.
+Administration d'un serveur Exchange 2013 (320 boîtes aux lettres) et d'un serveur RDS Windows Server 2012 R2.
 
 ### Sauvegardes
 
