@@ -1,9 +1,9 @@
 ---
-title: "[NOM EXACT TEL QU'IL APPARAÎT DANS MON PROFIL MICROSOFT LEARN]"
+title: "Microsoft 365 Certified: Enterprise Administrator Expert (2025)"
 description: "Certification Microsoft obtenue en 2025."
 date: 2025-01-01
 dateString: "2025"
-draft: true
+draft: false
 tags: ["Microsoft 365", "Microsoft Entra ID", "Identité", "Sécurité", "Gouvernance", "Cloud"]
 showToc: false
 weight: 101
@@ -11,6 +11,5 @@ weight: 101
 
 ## Certification
 
-* **Intitulé exact** : [À COMPLÉTER : intitulé exact de la certification Microsoft]
+* **Intitulé exact** : Microsoft 365 Certified: Enterprise Administrator Expert
 * **Année d'obtention** : 2025
-* **Lien de vérification** : [À COMPLÉTER : lien public de vérification Microsoft Learn ou Credly]
