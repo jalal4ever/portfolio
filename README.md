@@ -1,0 +1,97 @@
+# Portfolio — Jalal EL HARDA
+
+Site vitrine du parcours d'infrastructure et de systèmes d'information.
+Publié sur **https://portfolio.elharda.com** via **Netlify** (build automatique depuis la branche `main`).
+
+## Stack
+
+| Element | Choix |
+|---|---|
+| Generateur | **Hugo 0.171.1** (version figee dans `netlify.toml`) |
+| Theme | **PaperMod** (sous-module Git, commit `1181196`) |
+| Hebergement | Netlify (CDN, TLS, en-tetes de securite) |
+| Contenu | Markdown (dossier `content/`) |
+| Recherche | Fuse.js, servi localement (aucun CDN) |
+
+Aucune dependance npm, aucun traceur, aucun script externe : le site ne contacte que son propre domaine.
+
+## Pre-requis
+
+Hugo **0.171.1** ou superieur (version minimale requise par PaperMod master : 0.158.0).
+
+```bash
+hugo --gc --minify        # genere le site dans public/
+hugo server               # apercu local sur http://localhost:1313
+```
+
+## Deploiement
+
+Netlify lit `netlify.toml` : commande `hugo --gc --minify`, dossier publie `public/`.
+La version de Hugo est imposee par `HUGO_VERSION` : **ne pas la modifier sans
+rejouer le test de build et la regeneration de la CSP** (ci-dessous).
+
+## Structure
+
+```
+config.yaml              configuration du site (langue FR, menu, parametres)
+content/                 contenu Markdown
+  experience/            pages "Experiences"
+  projects/              fiches projets
+  blog/                  articles (section temporairement hors menu)
+layouts/
+  _partials/             surcharges du theme (header, footer, post_meta)
+  list.html              surcharge de la liste (affichage des descriptions)
+  sitemap.xml            sitemap filtre : les pages de tags sont exclues
+assets/css/extended/     personnalisations CSS (point d'extension officiel du theme)
+static/                  images, favicons, robots.txt
+scripts/generate-csp.py  regeneration des hachages de la CSP
+netlify.toml             build, en-tetes de securite, redirections
+```
+
+## Personnalisations
+
+Le theme n'est **pas** copie dans le depot. Les adaptations du site passent par
+les points d'extension prevus par PaperMod :
+
+* `layouts/_partials/header.html` : en-tete collant, libelle FR du bouton de theme.
+* `layouts/_partials/footer.html` : retrait du bloc « Powered by » (credit deplace dans `params.footer.text`).
+* `layouts/_partials/post_meta.html` : affichage du champ `dateString` (les pages n'ont pas de date Hugo).
+* `layouts/list.html` : parametre `hideDescriptionInList`, affichage de `description` plutot que du resume auto.
+* `assets/css/extended/custom.css` : largeur de colonne, tailles de police, focus visible, menu mobile.
+
+## Securite
+
+* `netlify.toml` pose `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+  `Permissions-Policy` et une **Content-Security-Policy sans `unsafe-inline`**.
+* La CSP autorise les scripts inline **par hachage SHA-256**. Les scripts utilises par
+  le theme (bascule de theme, menu, retour en haut, copie de code) sont identiques sur
+  toutes les pages : leurs hachages restent valides tant que le contenu ne change pas.
+* Apres toute modification de gabarit :
+
+  ```bash
+  hugo --gc --minify -d public
+  python3 scripts/generate-csp.py public netlify.toml
+  ```
+
+  puis reconstruire et controler l'apercu Netlify.
+* Aucun secret dans le depot. Les variables d'environnement Netlify (si besoin) se
+  declarent dans l'interface Netlify, jamais dans le code.
+* `main` n'est pas fusionnee automatiquement : chaque phase passe par une branche
+  et une pull request.
+
+## Origine du projet et credits
+
+Ce depot est issus du projet `arkalim/portfolio` (<https://github.com/arkalim/portfolio>),
+cree par Abdur Rahman Kalim, dont l'historique Git a ete repris a la creation du depot.
+Le credit d'origine est conserve ici et l'historique n'a pas ete reecrit.
+
+Le theme utilise est **PaperMod**, sous licence MIT :
+Copyright (c) 2020-2024 Aditya Telange — <https://github.com/adityatelange/hugo-PaperMod>.
+La licence complete est disponible dans `themes/PaperMod/LICENSE`.
+
+Le contenu editorial (textes, experiences, projets) reste la propriete de son auteur.
+
+## Contact
+
+* E-mail : jalal@elharda.com
+* LinkedIn : <https://www.linkedin.com/in/jalalelharda>
