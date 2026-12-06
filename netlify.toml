@@ -42,25 +42,30 @@ Cache-Control = "public, max-age=31536000, immutable"
 from = "/blog/ms-102-certification/"
 to = "/blog/certification-microsoft/"
 status = 301
+force = true
 
 [[redirects]]
 from = "/experience/adk-media/"
 to = "/experience/debuts-de-parcours/"
 status = 301
+force = true
 
 [[redirects]]
 from = "/experience/majorel/"
 to = "/experience/debuts-de-parcours/"
 status = 301
+force = true
 
 # Page VAE : l'adresse a change (plus de reference a un Master).
 [[redirects]]
 from = "/blog/vae-master-architect/"
 to = "/blog/vae-architecte-si/"
 status = 301
+force = true
 
 # Le tag "Master" n'existe plus : l'ancienne page de tags redirige vers le tag VAE.
 [[redirects]]
 from = "/tags/master/"
 to = "/tags/vae/"
 status = 301
+force = true
