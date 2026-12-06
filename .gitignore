@@ -1,0 +1,15 @@
+# Fichiers systeme macOS
+.DS_Store
+
+# Artefacts de build Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Dependances
+node_modules/
+
+# Secrets / environnement
+.env
+.env.*
+!.env.example

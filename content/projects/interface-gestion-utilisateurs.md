@@ -2,6 +2,7 @@
 
 title: "Industrialisation du parcours utilisateurs : de PowerShell à Python"
 description: "Conception d'une plateforme centralisée pour automatiser et fiabiliser la gestion du cycle de vie des utilisateurs au sein du système d'information."
+date: 2025-01-01
 dateString: 2025 - 2026
 draft: false
 tags: ["Python", "PowerShell", "Microsoft 365", "Automatisation", "Active Directory", "Entra ID", "Git", "SharePoint", "Letsignit"]
@@ -12,7 +13,7 @@ cover:
 
 ---
 
-# Vue d'ensemble du projet
+## Vue d'ensemble du projet
 
 La gestion du cycle de vie des utilisateurs constitue un processus critique au sein du système d'information. Chaque arrivée, mobilité ou départ implique de nombreuses opérations nécessitant rigueur, cohérence et traçabilité.
 
@@ -22,7 +23,7 @@ Dans une logique d'amélioration continue et de standardisation des pratiques, u
 
 ---
 
-# Boîte à outils technologique : Python, Git et SharePoint
+## Boîte à outils technologique : Python, Git et SharePoint
 
 Cette nouvelle génération d'outils repose sur une architecture Python modulaire conçue pour améliorer la fiabilité, la maintenabilité et l'évolutivité des traitements.
 
@@ -39,7 +40,7 @@ Cette approche garantit à chaque administrateur de travailler avec les mêmes v
 
 ---
 
-# Une architecture pensée pour la gouvernance
+## Une architecture pensée pour la gouvernance
 
 Au cœur du dispositif se trouve un orchestrateur centralisé capable de piloter l'ensemble des opérations métier.
 
@@ -57,7 +58,7 @@ Les fichiers de configuration sont quant à eux centralisés sur SharePoint afin
 
 ---
 
-# À quoi s'attendre
+## À quoi s'attendre
 
 La plateforme centralise l'ensemble des opérations liées au parcours utilisateur.
 
@@ -76,7 +77,7 @@ L'ensemble des traitements s'appuie sur des processus standardisés afin de gara
 
 ---
 
-# Synchronisation et qualité des données
+## Synchronisation et qualité des données
 
 La fiabilité d'un système d'information repose avant tout sur la qualité de ses données.
 
@@ -94,7 +95,7 @@ L'objectif est de disposer d'une vision fiable et actualisée de chaque collabor
 
 ---
 
-# Des opérations quotidiennes simplifiées
+## Des opérations quotidiennes simplifiées
 
 Imaginez un environnement où l'ensemble des actions liées au cycle de vie des utilisateurs est accessible depuis une interface unique, cohérente et standardisée.
 

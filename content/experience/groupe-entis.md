@@ -1,9 +1,10 @@
 ---
 title: "Responsable Support & Infrastructure IT"
-description: "Groupe Entis (Annecy - France)"
-dateString: Fev 2025 - Aujourd'hui
+description: "Groupe Entis (Annecy) — Responsable Support & Infrastructure IT depuis janvier 2026 ; administrateur systèmes et réseaux de février 2025 à décembre 2025."
+date: 2025-02-01
+dateString: "Fév 2025 – aujourd'hui"
 draft: false
-tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Veeam", "Avaya", "Nginx Proxy Manager", "Automatisation", "Cybersécurité", "Support IT", "Odoo", "Exchange Online", "Windows", "Fortinet", "Cisco", "EDR", "SentinelOne", "Liens internet"]
+tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
 showToc: false
 weight: 300
 ---
@@ -12,16 +13,34 @@ weight: 300
 
 ## Description
 
-Rejoignant Entis Mutuelles en 2025, j'ai progressivement élargi mon périmètre d'intervention de l'administration des infrastructures vers le pilotage du support et l'accompagnement des projets d'évolution du système d'information. Cette évolution s'inscrit dans une démarche centrée sur la qualité de service, la satisfaction des utilisateurs, l'amélioration continue et la sécurisation des environnements numériques.
+### Février 2025 – décembre 2025 — Administrateur systèmes et réseaux
 
-Au quotidien, je veille au bon fonctionnement des services informatiques, au respect des processus et des bonnes pratiques du groupe, tout en accompagnant les équipes dans leurs usages et leurs besoins opérationnels. Mon rôle consiste également à identifier des opportunités d'optimisation et à mettre en œuvre des solutions permettant d'améliorer durablement la performance et la fiabilité du système d'information.
+Rejoignant Entis Mutuelles en février 2025, j'ai administré les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, à la gestion des accès et à l'automatisation des opérations récurrentes. J'ai ensuite déployé et administré les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux.
 
-Parmi les réalisations les plus structurantes figure l'industrialisation du parcours utilisateurs. Initialement basée sur plusieurs scripts PowerShell indépendants, cette solution a été repensée autour d'une architecture Python centralisée intégrant un orchestrateur, des environnements virtuels dédiés, une gestion centralisée des configurations et une synchronisation avec les données RH. Cette plateforme permet aujourd'hui de gérer les arrivées, les mobilités internes, les départs, l'attribution des licences Microsoft 365, les signatures Letsignit ainsi que le suivi du matériel informatique tout en garantissant la cohérence des données.
+### Janvier 2026 – aujourd'hui — Responsable Support & Infrastructure IT
 
-J'interviens également sur l'administration et l'évolution des environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, à la gestion des accès et à l'automatisation des opérations récurrentes. Cette démarche s'accompagne du déploiement et de l'administration des postes Windows et macOS via Microsoft Intune afin d'unifier la gestion des terminaux au sein de l'entreprise.
+Ce poste, obtenu par promotion interne, m'amène à piloter le support et à accompagner les projets d'évolution du système d'information. J'assure le management de proximité d'une équipe support de trois personnes, avec un pilotage par les indicateurs et des bilans trimestriels. Je siège également au comité d'architecture technique.
 
-Dans une logique de supervision proactive, j'ai participé à la mise en place et à l'évolution de plusieurs solutions permettant d'améliorer la visibilité sur l'état du système d'information, notamment à travers Grafana, Uptime Kuma et Zabbix. Ces outils facilitent le suivi des indicateurs techniques, l'anticipation des incidents et l'amélioration continue de la qualité de service.
+Je suis référent désigné de plusieurs domaines :
 
-Mon périmètre couvre également la gestion des sauvegardes, la participation aux projets d'infrastructure et de connectivité des agences, l'administration de la téléphonie Avaya ainsi que la mise en œuvre de solutions telles que Nginx Proxy Manager afin de simplifier et sécuriser la publication des services internes.
+* **Identités et accès** : Active Directory, Microsoft Entra ID, MFA, accès conditionnel, cycle de vie des comptes.
+* **Poste de travail et terminaux** : Microsoft Intune, packaging Windows et macOS, téléphonie mobile.
+* **Gouvernance des systèmes Windows et Linux** : politique des versions, gestion de l'obsolescence, images de référence.
+* **Services d'infrastructure** : DNS, DHCP, contrôleurs de domaine, NTP, administration de la PKI.
+* **Bastion d'accès distant**, supervision et gestion des correctifs serveurs.
 
-Convaincu que la technologie doit avant tout servir les utilisateurs et les métiers, j'inscris chacune de mes actions dans une démarche pragmatique visant à construire un système d'information fiable, sécurisé, évolutif et capable d'accompagner durablement les besoins de l'entreprise. 🚀
+### Industrialisation du parcours utilisateurs
+
+Historiquement portée par plusieurs scripts PowerShell indépendants, la gestion du cycle de vie des utilisateurs a été repensée autour d'une architecture Python centralisée : orchestrateur, environnements virtuels dédiés, gestion centralisée des configurations et synchronisation avec les données RH. Cette plateforme, utilisée par l'équipe, couvre la création, la modification et la désactivation des comptes, l'attribution des licences Microsoft 365, le déploiement des signatures Letsignit et le suivi du matériel informatique.
+
+### Chaîne d'industrialisation
+
+J'ai conçu et mis en production une chaîne de déploiement continue fondée sur Forgejo, Semaphore UI et Ansible, notamment pour les playbooks de durcissement Ubuntu. La gestion des correctifs serveurs s'appuie sur des playbooks de déploiement progressif.
+
+### Supervision
+
+La refonte de la supervision (Zabbix, Grafana, Uptime Kuma) est en cours : la plateforme cible est validée et la migration des éléments existants est engagée.
+
+### Périmètre et contributions
+
+Sur les sujets qui ne relèvent pas de mon périmètre de référent — réseau et pare-feu, sécurité opérationnelle, sauvegardes, virtualisation, pilotage contractuel des prestataires, conformité réglementaire et revues des accès — j'interviens comme contributeur.

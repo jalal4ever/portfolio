@@ -1,7 +1,51 @@
 [build]
-command = "hugo --gc --minify"
+# En production, baseURL reste celui du config.yaml (portfolio.elharda.com).
+# Sur un apercu de deploiement, le site est genere sur l origine de l apercu :
+# les ressources sont alors memes origine, ce qui est requis par la CSP
+# (img-src/style-src self) et permet un rendu faithful de l apercu.
+command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi'
 publish = "public"
 
 [build.environment]
-HUGO_VERSION = "0.123.8"
+# Hugo 0.171.1 : corrige CVE-2026-50135 et CVE-2026-89258 (voir README).
+HUGO_VERSION = "0.171.1"
 HUGO_ENV = "production"
+
+# --------------------------------------------------------------------------- #
+# En-tetes de securite (audit phase 0)
+# La CSP est en mode "hash" : aucun script inline n'est autorise par
+# 'unsafe-inline'. Les hachages sont regeneres par scripts/generate-csp.py
+# apres chaque modification de contenu ou de gabarit.
+# --------------------------------------------------------------------------- #
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()"
+Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-dH+oOZOdDv+MWU0F8bCZOoFHX0jFM4+bwNqOKujbv90='; script-src 'self' 'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=' 'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=' 'sha256-bOIlT+8wbFz3AQtUEup46zzMyMh8mHc3lD1pmMtpJD8=' 'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=' 'sha256-nawmC68LrVTUSJ8W9ADzoVQTftmGe/LwWcKQpw9FQ4M='; upgrade-insecure-requests"
+
+# Les fichiers produits par Hugo sont empreintes : cache long sans risque.
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+# --------------------------------------------------------------------------- #
+# Redirections 301 : URLs renommees en phase 0
+# --------------------------------------------------------------------------- #
+[[redirects]]
+from = "/blog/ms-102-certification/"
+to = "/blog/certification-microsoft/"
+status = 301
+
+[[redirects]]
+from = "/experience/adk-media/"
+to = "/experience/debuts-de-parcours/"
+status = 301
+
+[[redirects]]
+from = "/experience/majorel/"
+to = "/experience/debuts-de-parcours/"
+status = 301
