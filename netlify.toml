@@ -24,7 +24,7 @@ X-Content-Type-Options = "nosniff"
 X-Frame-Options = "DENY"
 Referrer-Policy = "strict-origin-when-cross-origin"
 Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()"
-Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'sha256-TzlBu+Yp5QndAbgUwjajid8QyFloMLEZVV3SLr0syao='; script-src 'self' 'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=' 'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=' 'sha256-bOIlT+8wbFz3AQtUEup46zzMyMh8mHc3lD1pmMtpJD8=' 'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=' 'sha256-nawmC68LrVTUSJ8W9ADzoVQTftmGe/LwWcKQpw9FQ4M='; upgrade-insecure-requests"
+Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-dH+oOZOdDv+MWU0F8bCZOoFHX0jFM4+bwNqOKujbv90='; script-src 'self' 'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=' 'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=' 'sha256-bOIlT+8wbFz3AQtUEup46zzMyMh8mHc3lD1pmMtpJD8=' 'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=' 'sha256-nawmC68LrVTUSJ8W9ADzoVQTftmGe/LwWcKQpw9FQ4M='; upgrade-insecure-requests"
 
 # Les fichiers produits par Hugo sont empreintes : cache long sans risque.
 [[headers]]
