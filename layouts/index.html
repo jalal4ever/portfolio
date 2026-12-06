@@ -8,8 +8,8 @@
 {{- $prj = sort $prj "Date" "desc" -}}
 {{- $email := "jalal@elharda.com" -}}
 {{- $linkedin := "https://www.linkedin.com/in/jalalelharda" -}}
-{{- $cv := "" -}}
-{{- with (index site.Params.socialIcons 2) }}{{ $cv = .url }}{{ end -}}
+{{- /* CV public : bouton present uniquement si params.cv_url est renseigne. */ -}}
+{{- $cv := site.Params.cv_url | default "" -}}
 
 <section class="hero" aria-labelledby="hero-name">
     <div class="hero__intro">
@@ -52,7 +52,7 @@
         </div>
         <div class="console__row">
             <dt class="console__key">contact</dt>
-            <dd class="console__val"><a href="{{ $linkedin }}">LinkedIn</a> &middot; <a href="{{ $cv }}">CV (PDF)</a></dd>
+            <dd class="console__val"><a href="{{ $linkedin }}">LinkedIn</a>{{ with $cv }} &middot; <a href="{{ . }}">CV (PDF)</a>{{ end }}</dd>
         </div>
     </dl>
 </section>

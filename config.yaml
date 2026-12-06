@@ -88,8 +88,11 @@ params:
       url: mailto:jalal@elharda.com
     - name: "linkedin"
       url: "https://www.linkedin.com/in/jalalelharda"
-    - name: "cv"
-      url: "https://drive.google.com/file/d/1dUIndF4NM4ANwPGiZncKD7NwhZQEi8h4/view"
+
+  # CV public : vide tant qu'un PDF public corrige n'est pas fourni.
+  # Renseigner une URL reactive le bouton « CV (PDF) » (accueil et console) ;
+  # une valeur vide le masque partout, sans toucher aux gabarits.
+  cv_url: ""
 
   # text search
   fuseOpts:

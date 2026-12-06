@@ -64,6 +64,14 @@ les points d'extension prevus par PaperMod :
 * `assets/css/extended/custom.css` : charte graphique complete (voir ci-dessous).
 * `assets/css/extended/00-fonts.css` : declarations `@font-face` des polices auto-hebergees.
 * `layouts/index.html` : page d'accueil sur mesure (identite, console de poste, journal, index des projets, contact).
+
+### Bouton « CV (PDF) »
+
+Le lien vers le CV public est pilote par un seul parametre : `params.cv_url`
+(dans `config.yaml`). **Tant qu'il est vide, aucun bouton CV n'est affiche**
+(console de poste et bloc contact de l'accueil) ; renseigner une URL le reactive
+partout, sans modifier aucun gabarit. L'ancien lien Drive a ete retire de
+`params.socialIcons`.
 * `layouts/_partials/extend_head.html` : prechargement des deux polices critiques.
 
 ### Charte graphique (phase 1)
