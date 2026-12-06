@@ -52,3 +52,15 @@ status = 301
 from = "/experience/majorel/"
 to = "/experience/debuts-de-parcours/"
 status = 301
+
+# Page VAE : l'adresse a change (plus de reference a un Master).
+[[redirects]]
+from = "/blog/vae-master-architect/"
+to = "/blog/vae-architecte-si/"
+status = 301
+
+# Le tag "Master" n'existe plus : l'ancienne page de tags redirige vers le tag VAE.
+[[redirects]]
+from = "/tags/master/"
+to = "/tags/vae/"
+status = 301
