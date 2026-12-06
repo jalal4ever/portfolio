@@ -9,7 +9,7 @@ showToc: false
 weight: 303
 ---
 
-### [Kang](https://www.kang.fr/)
+<p class="article__org"><a href="https://www.kang.fr/">Kang</a></p>
 
 ## Description
 

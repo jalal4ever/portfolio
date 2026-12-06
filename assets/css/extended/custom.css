@@ -887,6 +887,26 @@ code, kbd, pre, samp {
     margin: 0.25rem 0 0.75rem;
 }
 
+/* Sur-titre de l employeur : un paragraphe, pas un titre — la hierarchie
+   des titres reste H1 > H2 > H3 sur toutes les fiches. */
+.article__org {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin: 0 0 0.75rem;
+}
+
+.article__org a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.article__org a:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
 .article__desc {
     color: var(--muted);
     font-size: 1.05rem;
