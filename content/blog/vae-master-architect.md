@@ -1,6 +1,7 @@
 ---
 title: "Préparation au Master VAE - Architecte Systèmes et Réseaux"
 description: "Vers la Voie du Succès : Préparation de mon master via la VAE en tant qu'Architecte Systèmes et Réseaux"
+date: 2024-01-01
 dateString: Jan 2024
 draft: false
 tags: ["VAE", "Master", "Architect", "System"]
