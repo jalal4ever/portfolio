@@ -1,8 +1,8 @@
 ---
 title: "Responsable Support & Infrastructure IT"
 description: "Groupe Entis (Annecy) — Responsable Support & Infrastructure IT depuis janvier 2026 ; administrateur systèmes et réseaux de février 2025 à décembre 2025."
-date: 2025-02-01
-dateString: "Fév 2025 – aujourd'hui"
+date: 2026-01-01
+dateString: "Janv. 2026 – aujourd'hui"
 draft: false
 tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
 showToc: false

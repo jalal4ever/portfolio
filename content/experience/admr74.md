@@ -34,4 +34,4 @@ Gestion des sauvegardes centralisées de données pour 50 associations avec Iper
 
 ### Support et périmètre
 
-Support utilisateur de niveau 2 et 3 ; gestion de [À COMPLÉTER : périmètre de la téléphonie IP] ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones Android** via Telelogos.
+Support utilisateur de niveau 2 et 3 ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones Android** via Telelogos.
