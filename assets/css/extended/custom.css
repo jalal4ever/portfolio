@@ -1,8 +1,18 @@
 /* ==========================================================================
-   Charte graphique du site — phase 1 (refonte).
-   Identite : "poste de supervision" — papier technique clair, filet d'un
-   pixel, un seul accent vert-de-gris, et une console monospace qui porte
-   la signature du site. Tout le reste reste calme.
+   Charte graphique du site — phase 2 (evolution de la charte "poste de
+   supervision" validee en phase 1).
+
+   Ce qui change par rapport a la phase 1 :
+   - le contact devient un bouton primaire dans le hero (au lieu de liens
+     texte disperses) ;
+   - le journal d'exploitation devient une frise (date a gauche, poste
+     cliquable, contexte, technologies en puces) ;
+   - les projets deviennent des cartes avec couverture ;
+   - le contact de fin de page est regroupe dans un encadre ;
+   - la navigation est en police body, lisible sur mobile ;
+   - toutes les cibles interactives font au moins 44 px sur pointeur
+     grossier, et le focus reste visible au clavier.
+
    Polices : Bricolage Grotesque (titres), IBM Plex Sans (texte),
    IBM Plex Mono (console, journal, etiquettes) — auto-hebergees, voir
    assets/css/extended/00-fonts.css.
@@ -20,10 +30,11 @@
     --paper: #f1f2ef;
     --surface: #ffffff;
     --ink: #14181b;
-    --muted: #5a646c;
+    --muted: #55606a;
     --rule: #dbdfe1;
     --signal: #0b6e4f;
-    --signal-wash: rgba(11, 110, 79, 0.08);
+    --signal-wash: rgba(11, 110, 79, 0.09);
+    --signal-ink: #ffffff;
     --console-bg: #14181b;
     --console-ink: #e7eae8;
     --console-muted: #8b959c;
@@ -49,10 +60,11 @@
     --paper: #101416;
     --surface: #171c1f;
     --ink: #e7eae8;
-    --muted: #9aa4ab;
+    --muted: #a2acb3;
     --rule: #272e32;
     --signal: #45c295;
     --signal-wash: rgba(69, 194, 149, 0.12);
+    --signal-ink: #0c1512;
     --console-bg: #080b0d;
     --console-ink: #e7eae8;
     --console-muted: #8b959c;
@@ -108,13 +120,33 @@ a:hover {
 }
 
 :focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 3px solid var(--signal);
     outline-offset: 3px;
+    border-radius: 2px;
 }
 
 code, kbd, pre, samp {
     font-family: var(--font-mono);
     font-size: 0.9em;
+}
+
+/* Lien d'evitement : visible des la premiere tabulation. */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10000;
+    padding: 12px 18px;
+    background: var(--signal);
+    color: var(--signal-ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 12px;
+    top: 12px;
 }
 
 /* --- En-tete ---------------------------------------------------------- */
@@ -139,6 +171,7 @@ code, kbd, pre, samp {
     letter-spacing: -0.01em;
     text-decoration: none;
     color: var(--ink);
+    white-space: nowrap;
 }
 
 .header .logo a:hover {
@@ -155,7 +188,11 @@ code, kbd, pre, samp {
 .menu a {
     color: var(--muted);
     text-decoration: none;
-    padding: 0 2px;
+    padding: 0 10px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .menu a:hover {
@@ -172,6 +209,11 @@ code, kbd, pre, samp {
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* --- Zone de contenu -------------------------------------------------- */
@@ -180,10 +222,6 @@ code, kbd, pre, samp {
     max-width: var(--main-width);
     padding-top: calc(var(--header-height) + var(--gap) * 2);
     padding-bottom: calc(var(--gap) * 3);
-}
-
-.post-single {
-    max-width: 740px;
 }
 
 .post-content {
@@ -201,14 +239,97 @@ code, kbd, pre, samp {
     color: var(--muted);
 }
 
+/* --- Boutons et puces (composants communs) ------------------------------ */
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 11px 20px;
+    border: 1px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--signal);
+    color: var(--signal-ink);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+    background: var(--signal);
+    color: var(--signal-ink);
+    filter: brightness(1.08);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--signal);
+    border-color: var(--rule);
+}
+
+.btn--ghost:hover {
+    background: var(--signal-wash);
+    color: var(--signal);
+    border-color: var(--signal);
+    filter: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    min-width: 44px;
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-decoration: none;
+}
+
+.chip:hover {
+    color: var(--signal);
+    border-color: var(--signal);
+    background: var(--signal-wash);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 8px;
+    border: 1px solid var(--signal);
+    border-radius: 2px;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
 /* --- Accueil : identite ------------------------------------------------ */
 
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--gap) * 2;
+    gap: calc(var(--gap) * 2);
     align-items: start;
-    padding-bottom: var(--gap) * 2;
+    padding-bottom: calc(var(--gap) * 2);
     border-bottom: 1px solid var(--rule);
 }
 
@@ -244,28 +365,6 @@ code, kbd, pre, samp {
     margin: 0 0 1.4rem;
 }
 
-.hero__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.6rem;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-}
-
-.hero__links a {
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 2px;
-}
-
-.hero__links a:hover {
-    border-bottom-color: var(--signal);
-    background: transparent;
-}
-
 .hero__figure {
     margin: 0;
     padding: 10px;
@@ -285,7 +384,7 @@ code, kbd, pre, samp {
 /* --- Accueil : console de poste (signature) ---------------------------- */
 
 .console {
-    margin: var(--gap) * 1.5 0;
+    margin: calc(var(--gap) * 1.5) 0;
     background: var(--console-bg);
     border-radius: var(--radius);
     border: 1px solid #000;
@@ -361,6 +460,9 @@ code, kbd, pre, samp {
     color: var(--console-key);
     text-decoration: none;
     border-bottom: 1px dotted var(--console-key);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .console__val a:hover {
@@ -368,7 +470,7 @@ code, kbd, pre, samp {
     border-bottom-style: solid;
 }
 
-/* --- Accueil : sections et journal ------------------------------------- */
+/* --- Accueil : sections ------------------------------------------------ */
 
 .section {
     padding-top: calc(var(--gap) * 1.9);
@@ -405,145 +507,186 @@ code, kbd, pre, samp {
     font-size: 0.82rem;
 }
 
-.journal {
+.section__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* --- Accueil : frise du journal --------------------------------------- */
+
+.timeline {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.journal__item {
+.timeline__item {
+    position: relative;
     display: grid;
-    grid-template-columns: 12ch minmax(0, 1fr);
-    grid-template-areas:
-        "period role"
-        "period ctx";
-    gap: 0.1rem 1.4rem;
+    grid-template-columns: 13ch minmax(0, 1fr);
+    gap: 0.2rem 1.4rem;
     padding: 1.05rem 0 1.05rem 1rem;
     border-bottom: 1px solid var(--rule);
-    position: relative;
 }
 
-.journal__item::before {
+.timeline__item::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 1.05rem;
-    bottom: 1.05rem;
-    width: 2px;
-    background: transparent;
+    top: 1.35rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rule);
 }
 
-.journal__item--ongoing::before {
+.timeline__item--ongoing::before {
     background: var(--signal);
 }
 
-.journal__period {
-    grid-area: period;
+.timeline__period {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--muted);
     padding-top: 0.28rem;
 }
 
-.journal__role {
-    grid-area: role;
+.timeline__role {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.12rem;
     line-height: 1.35;
+    margin: 0;
 }
 
-.journal__ctx {
-    grid-area: ctx;
-    color: var(--muted);
-    font-size: 0.98rem;
+.timeline__role a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
-/* Intitule de poste non valide : la description fait office d'intitule. */
-.journal__role--long {
+.timeline__role a:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
+.timeline__role--long {
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 1.02rem;
-    color: var(--ink);
 }
 
-.journal__state {
-    position: absolute;
-    right: 0;
-    top: 1.15rem;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--signal);
-    border: 1px solid var(--signal);
-    border-radius: 2px;
-    padding: 0.1rem 0.45rem;
+.timeline__ctx {
+    color: var(--muted);
+    font-size: 0.98rem;
+    margin: 0;
+    max-width: 70ch;
 }
 
-/* --- Accueil : index des projets --------------------------------------- */
+.timeline__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 0.9rem;
+}
 
-.idx {
+/* --- Accueil : cartes projets ------------------------------------------ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--rule);
 }
 
-.idx__item {
-    border-bottom: 1px solid var(--rule);
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.idx__link {
-    display: grid;
-    grid-template-columns: 12ch minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 0 1.4rem;
-    padding: 1.1rem 0.6rem 1.1rem 0;
-    text-decoration: none;
-    color: inherit;
-    transition: background-color 0.15s ease;
+.card:hover {
+    border-color: var(--signal);
+    transform: translateY(-2px);
 }
 
-.idx__link:hover {
-    background: var(--signal-wash);
+.card__cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--rule);
 }
 
-.idx__meta {
+.card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.1rem 1.2rem 1.3rem;
+    flex: 1;
+}
+
+.card__date {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--muted);
-    padding-top: 0.3rem;
 }
 
-.idx__title {
+.card__title {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.08rem;
     line-height: 1.35;
-    color: var(--ink);
+    margin: 0;
 }
 
-.idx__desc {
+.card__title a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.card__title a:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
+.card__desc {
     color: var(--muted);
     font-size: 0.95rem;
+    margin: 0;
 }
 
 /* --- Accueil : contact --------------------------------------------------- */
 
+.contact {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--signal);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.7rem;
+}
+
 .contact__text {
     color: var(--muted);
     margin: 0 0 1rem;
-}
-
-.contact__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 2rem;
-    font-family: var(--font-mono);
-    font-size: 0.92rem;
 }
 
 /* --- Listes de section (experiences, projets, tags) ------------------------ */
@@ -570,6 +713,9 @@ code, kbd, pre, samp {
 .breadcrumbs a {
     color: var(--muted);
     text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .breadcrumbs a:hover {
@@ -611,12 +757,20 @@ code, kbd, pre, samp {
 .post-entry .entry-title-link {
     color: inherit;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .post-entry:hover .entry-title-link,
 .post-entry .entry-title-link:hover {
     color: var(--signal);
     background: transparent;
+}
+
+/* Intitule non valide : la description fait office d'intitule. */
+.post-entry .entry-title-fallback {
+    margin: 0;
 }
 
 /* Visuels de couverture : hauteur bornee, cadrage cover, pour une lecture
@@ -633,18 +787,37 @@ code, kbd, pre, samp {
     object-fit: cover;
 }
 
+.entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.entry__date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
 .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     font-family: var(--font-mono);
     font-size: 0.7rem;
     letter-spacing: 0.04em;
 }
 
 .tags a {
-    display: inline-block;
-    padding: 0.1rem 0.45rem;
-    margin: 0 0.25rem 0.25rem 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    min-width: 44px;
+    padding: 0.1rem 0.6rem;
     border: 1px solid var(--rule);
-    border-radius: 2px;
+    border-radius: 999px;
     color: var(--muted);
     text-decoration: none;
     background: transparent;
@@ -660,6 +833,71 @@ code, kbd, pre, samp {
     margin-bottom: 0.6rem;
 }
 
+/* --- Fiche (experience, projet) ------------------------------------------- */
+
+.article {
+    max-width: 760px;
+    padding-top: calc(var(--gap) * 1.6);
+}
+
+.article__title {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0.3rem 0 0.7rem;
+}
+
+.article__desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 0.7rem;
+    max-width: 62ch;
+}
+
+.article__meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.6rem;
+}
+
+.article .entry-cover {
+    margin: 0 0 2rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.article .entry-cover img {
+    width: 100%;
+    display: block;
+}
+
+.article__content h2 {
+    font-size: 1.4rem;
+    margin: 2.2rem 0 0.8rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+}
+
+.article__content h3 {
+    font-size: 1.12rem;
+    margin: 1.6rem 0 0.5rem;
+}
+
+.article__content ul {
+    padding-left: 1.3rem;
+}
+
+.article__content li {
+    margin-bottom: 0.35rem;
+}
+
+.article__footer {
+    margin-top: 2.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+}
+
 /* --- Pied de page --------------------------------------------------------- */
 
 .footer {
@@ -672,6 +910,9 @@ code, kbd, pre, samp {
 
 .footer a {
     color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .footer a:hover {
@@ -684,6 +925,11 @@ code, kbd, pre, samp {
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* --- Recherche ------------------------------------------------------------- */
@@ -697,6 +943,7 @@ code, kbd, pre, samp {
     font-size: 0.95rem;
     padding: 0.7rem 0.9rem;
     width: 100%;
+    min-height: 44px;
 }
 
 .searchbox input:focus {
@@ -721,6 +968,9 @@ code, kbd, pre, samp {
     color: var(--ink);
     font-family: var(--font-display);
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .searchResults li a:hover {
@@ -730,19 +980,24 @@ code, kbd, pre, samp {
 
 /* --- Adaptation mobile ------------------------------------------------------ */
 
+@media screen and (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media screen and (max-width: 900px) {
     .hero {
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .hero__figure {
+        order: -1;
+    }
+
     .hero__figure img {
         width: 150px;
         height: 150px;
-    }
-
-    .idx__link {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.25rem;
     }
 }
 
@@ -759,22 +1014,20 @@ code, kbd, pre, samp {
         flex-wrap: wrap;
         white-space: normal;
         overflow-x: visible;
+        font-size: 0.86rem;
     }
 
-    .journal__item {
+    .menu a {
+        padding: 0 6px;
+    }
+
+    .timeline__item {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "period"
-            "role"
-            "ctx";
         gap: 0.2rem;
     }
 
-    .journal__state {
-        position: static;
-        display: inline-block;
-        justify-self: start;
-        margin-top: 0.5rem;
+    .timeline__item::before {
+        display: none;
     }
 
     .console__row {
@@ -783,6 +1036,60 @@ code, kbd, pre, samp {
 
     .console__key {
         margin-top: 0.6rem;
+    }
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .header .logo a {
+        font-size: 0.95rem;
+    }
+
+    /* Le menu reste sur une seule ligne et defile horizontalement :
+       le bandeau ne gagne pas deux rangs sur petit ecran. */
+    .menu {
+        font-size: 0.74rem;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu a {
+        padding: 0 6px;
+        min-width: 40px;
+    }
+
+    .hero__name {
+        font-size: 2.1rem;
+    }
+}
+
+/* --- Cibles tactiles (pointeur grossier) ----------------------------------- */
+
+@media (pointer: coarse) {
+    .btn,
+    .chip,
+    .tags a,
+    .menu a,
+    .header .logo a,
+    .section__more a,
+    .footer a,
+    .top-link,
+    .breadcrumbs a {
+        min-height: 44px;
+    }
+
+    .chip,
+    .tags a {
+        min-height: 44px;
     }
 }
 
@@ -793,7 +1100,30 @@ code, kbd, pre, samp {
         animation: none;
     }
 
-    a, .post-entry {
+    a, .post-entry, .card, .btn {
         transition: none;
+    }
+
+    .post-entry:hover,
+    .card:hover {
+        transform: none;
+    }
+}
+
+/* --- Impression ---------------------------------------------------------------- */
+
+@media print {
+    .header, .footer, .top-link, .console, .cta, .skip-link {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    .main {
+        padding-top: 0;
+        max-width: 100%;
     }
 }

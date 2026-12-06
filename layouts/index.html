@@ -1,7 +1,8 @@
 {{- define "main" }}
 
-{{- /* Accueil : composition sur mesure (phase 1 - refonte graphique).
-       Structure : identite -> console de poste -> journal d'exploitation -> index des projets -> contact. */ -}}
+{{- /* Accueil : composition sur mesure (phase 2 - evolution de la charte).
+       Structure : identite + contact -> console de poste -> journal d'exploitation
+       -> livrables -> contact. Chaque poste et projet est un lien. */ -}}
 {{- $exp := where site.RegularPages "Section" "experience" -}}
 {{- $exp = sort $exp "Weight" -}}
 {{- $prj := where site.RegularPages "Section" "projects" -}}
@@ -32,10 +33,12 @@
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
         <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure et les syst&egrave;mes d'information.</p>
         <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information gr&acirc;ce &agrave; l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
-        <ul class="hero__links">
-            <li><a href="{{ "/experience/" | absLangURL }}">Exp&eacute;riences</a></li>
-            <li><a href="{{ "/projects/" | absLangURL }}">Projets</a></li>
-            <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
+        <ul class="cta">
+            <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
+            <li><a class="btn btn--ghost" href="{{ $linkedin }}">LinkedIn</a></li>
+            {{- with $cv }}
+            <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
+            {{- end }}
         </ul>
     </div>
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
@@ -67,7 +70,7 @@
         </div>
         <div class="console__row">
             <dt class="console__key">contact</dt>
-            <dd class="console__val"><a href="{{ $linkedin }}">LinkedIn</a>{{ with $cv }} &middot; <a href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a>{{ end }}</dd>
+            <dd class="console__val"><a href="mailto:{{ $email }}">{{ $email }}</a> &middot; <a href="{{ $linkedin }}">LinkedIn</a>{{ with $cv }} &middot; <a href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a>{{ end }}</dd>
         </div>
     </dl>
 </section>
@@ -77,17 +80,24 @@
         <p class="section__eyebrow">Journal</p>
         <h2 class="section__title" id="journal-title">Journal d'exploitation</h2>
     </div>
-    <ol class="journal">
+    <ol class="timeline">
         {{- range $exp }}
         {{- $pending := strings.Contains .Title "[" -}}
         {{- $role := .Title -}}
         {{- if $pending -}}{{- $role = .Description -}}{{- end -}}
         {{- $ongoing := strings.Contains (.Params.dateString | default "") "aujourd'hui" -}}
-        <li class="journal__item{{ if $ongoing }} journal__item--ongoing{{ end }}">
-            <span class="journal__period">{{ .Params.dateString | default "" }}</span>
-            <span class="journal__role{{ if $pending }} journal__role--long{{ end }}">{{ $role }}</span>
-            {{- if not $pending }}<span class="journal__ctx">{{ .Description }}</span>{{ end }}
-            {{- if $ongoing }}<span class="journal__state">en cours</span>{{ end }}
+        <li class="timeline__item{{ if $ongoing }} timeline__item--ongoing{{ end }}">
+            <span class="timeline__period">{{ .Params.dateString | default "" }}</span>
+            <div class="timeline__main">
+                <p class="timeline__role{{ if $pending }} timeline__role--long{{ end }}"><a href="{{ .RelPermalink }}">{{ $role }}</a></p>
+                {{- if not $pending }}<p class="timeline__ctx">{{ .Description }}</p>{{ end }}
+                <div class="timeline__meta">
+                    {{- if $ongoing }}<span class="badge">en cours</span>{{ end }}
+                    {{- range first 8 (.GetTerms "tags") }}
+                    <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+                    {{- end }}
+                </div>
+            </div>
         </li>
         {{- end }}
     </ol>
@@ -99,14 +109,17 @@
         <p class="section__eyebrow">Livrables</p>
         <h2 class="section__title" id="projects-title">Projets</h2>
     </div>
-    <ul class="idx">
+    <ul class="cards">
         {{- range $prj }}
-        <li class="idx__item">
-            <a class="idx__link" href="{{ .RelPermalink }}">
-                <span class="idx__meta">{{ .Params.dateString | default "" }}</span>
-                <span class="idx__title">{{ .Title }}</span>
-                <span class="idx__desc">{{ .Description }}</span>
-            </a>
+        <li class="card">
+            {{- with .Params.cover.image }}
+            <div class="card__cover"><img src="{{ . | absURL }}" alt="" loading="lazy"></div>
+            {{- end }}
+            <div class="card__body">
+                <span class="card__date">{{ .Params.dateString | default "" }}</span>
+                <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p class="card__desc">{{ .Description }}</p>
+            </div>
         </li>
         {{- end }}
     </ul>
@@ -118,14 +131,16 @@
         <p class="section__eyebrow">Contact</p>
         <h2 class="section__title" id="contact-title">&Eacute;crire ou appeler</h2>
     </div>
-    <p class="contact__text">Pour une mission d'infrastructure, de poste de travail ou d'identit&eacute;s&nbsp;:</p>
-    <ul class="contact__list">
-        <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
-        <li><a href="{{ $linkedin }}">LinkedIn</a></li>
-        {{- with $cv }}
-        <li><a href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
-        {{- end }}
-    </ul>
+    <div class="contact">
+        <p class="contact__text">Pour une mission d'infrastructure, de poste de travail ou d'identit&eacute;s&nbsp;:</p>
+        <ul class="cta">
+            <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
+            <li><a class="btn btn--ghost" href="{{ $linkedin }}">LinkedIn</a></li>
+            {{- with $cv }}
+            <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
+            {{- end }}
+        </ul>
+    </div>
 </section>
 
 {{- end }}

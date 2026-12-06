@@ -64,6 +64,7 @@ les points d'extension prevus par PaperMod :
 * `assets/css/extended/custom.css` : charte graphique complete (voir ci-dessous).
 * `assets/css/extended/00-fonts.css` : declarations `@font-face` des polices auto-hebergees.
 * `layouts/index.html` : page d'accueil sur mesure (identite, console de poste, journal, index des projets, contact).
+* `layouts/single.html` : gabarit de fiche (experience ou projet) — titre, chapo, date, couverture, contenu, technologies.
 
 ### Bouton « CV (PDF) »
 
@@ -74,6 +75,7 @@ l'accueil) ; renseigner une URL le reactive partout, sans modifier aucun
 gabarit. Le fichier est versionne dans `static/cv/` (il est servi tel quel,
 avec les en-tetes `/cv/*` de `netlify.toml`) ; la taille affichee sur le
 bouton est calculee au build (`readFile`), sans aucun script.
+* `layouts/baseof.html` : ajout d'un lien d'evitement (`skip link`) vers le contenu principal.
 * `layouts/_partials/extend_head.html` : prechargement des deux polices critiques.
 
 ### Charte graphique (phase 1)
@@ -92,6 +94,33 @@ site. Le reste reste calme.
   `font-display: swap` s'applique des le premier rendu.
 * Le portrait est genere par Hugo Pipes (240x240, WebP + PNG de repli) :
   `741 Ko` -> `7 Ko`.
+
+### Charte graphique (phase 2)
+
+La charte « poste de supervision » est conservee (filets d'un pixel, accent
+vert-de-gris, console monospace, memes polices). La phase 2 ne change pas
+l'identite : elle reoritente la hierarchie visuelle pour que le visiteur
+comprenne en 10 secondes qui je suis, ce que je fais, et comment me contacter.
+
+* **Contact en bouton primaire** : l'e-mail devient un bouton dans le hero
+  (`.btn`), aux cotes de LinkedIn et du CV (PDF). Le contact n'existe plus
+  qu'une seule fois en haut de page.
+* **Journal d'exploitation en frise** : date en colonne fixe, poste cliquable
+  vers sa fiche, contexte, pastille « en cours » et technologies en puces.
+* **Projets en cartes** avec couverture, date, titre et description.
+* **Encadre de contact** en fin de page (filet accent a gauche).
+* **Navigation** : police body (plus lisible que le mono), element actif
+  souligne, menu sur une seule ligne defilante a 390 px.
+* **Lien d'evitement** (`skip link`) : la premiere tabulation donne accès
+  direct au contenu (`layouts/baseof.html`).
+* **Cibles tactiles** : regle `@media (pointer: coarse)` — boutons, puces,
+  liens de menu et liens de pied de page font au moins 44 px.
+* **Focus clavier** : contour de 3 px a l'offset de 3 px, sur fond sombre
+  comme sur fond clair.
+* **Style d'impression** : en-tete, pied de page, console et boutons sont
+  masques, la mise en page passe sur fond blanc.
+* Aucune animation ajoutee ; le curseur de la console reste la seule animation
+  et respecte `prefers-reduced-motion`.
 
 ## Technologies affichees
 
