@@ -1,0 +1,52 @@
+{{- define "main" }}
+
+<article class="article">
+  <header class="article__header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="article__title">{{ .Title }}</h1>
+    {{- if .Description }}
+    <p class="article__desc">{{ .Description }}</p>
+    {{- end }}
+    {{- if not (.Param "hideMeta") }}
+    <div class="article__meta">
+      {{- with .Params.dateString }}
+      <span>{{ . }}</span>
+      {{- end }}
+    </div>
+    {{- end }}
+  </header>
+
+  {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
+
+  {{- if (.Param "ShowToc") }}
+  {{- partial "toc.html" . }}
+  {{- end }}
+
+  {{- if .Content }}
+  <div class="post-content md-content article__content">
+    {{- if not (.Param "disableAnchoredHeadings") }}
+    {{- partial "anchored_headings.html" .Content -}}
+    {{- else }}{{ .Content }}{{ end }}
+  </div>
+  {{- end }}
+
+  {{- partial "extend_post_content.html" . }}
+
+  <footer class="article__footer">
+    <div class="tags">
+      {{- range .GetTerms "tags" }}
+      <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+      {{- end }}
+    </div>
+    {{- if (.Param "ShowPostNavLinks") }}
+    {{- partial "post_nav_links.html" . }}
+    {{- end }}
+  </footer>
+
+  {{- if (.Param "comments") }}
+  {{- partial "comments.html" . }}
+  {{- end }}
+</article>
+
+{{- end }}
