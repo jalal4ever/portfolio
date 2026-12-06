@@ -27,5 +27,5 @@ L'interface web permettra aux administrateurs d'accomplir des tâches de provisi
 
 Imaginez un monde où la gestion de la provision des machines virtuelles sur les ESX de l'entreprise se résume à quelques clics. C'est le futur que nous construisons. Cette interface web n'est pas seulement un outil ; c'est un catalyseur pour simplifier les tâches quotidiennes des administrateurs IT. Grâce à cette plateforme centralisée et unifiée, des provisionnements rapides et efficaces deviennent accessibles à tous, garantissant un parcours utilisateur plus intuitif et simplifié pour l'ensemble des intervenants.
 
-Simplifiant le processus complexe et facilitant la navigation dans la gestion des machines virtuelles sur les ESX de l'entreprise. 🚀💻
+Simplifiant le processus complexe et facilitant la navigation dans la gestion des machines virtuelles sur les ESX de l'entreprise.
 

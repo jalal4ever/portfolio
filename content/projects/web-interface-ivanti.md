@@ -27,4 +27,4 @@ L'interface web permettra aux utilisateurs d'accomplir des tâches telles que le
 
 Imaginez un monde où la gestion de Ivanti Endpoint Manager se résume à quelques clics. C'est le futur que nous construisons. Cette interface web n'est pas seulement un outil; c'est un catalyseur pour simplifier les tâches quotidiennes de toutes les parties concernées. Des administrateurs IT aux utilisateurs finaux, tout le monde vivra un parcours Ivanti Endpoint Manager plus intuitif et simplifié
 
-Transformant le complexe en accessible, et rendant la navigation dans Ivanti Endpoint Manager un jeu d'enfant. 🚀💻
+Transformant le complexe en accessible, et rendant la navigation dans Ivanti Endpoint Manager un jeu d'enfant.
