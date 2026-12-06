@@ -99,6 +99,8 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
     letter-spacing: -0.015em;
     color: var(--ink);
+    /* Le bandeau est fixe : les ancres doivent laisser la place. */
+    scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 a {
@@ -1012,9 +1014,11 @@ code, kbd, pre, samp {
     min-height: 44px;
 }
 
+/* Le focus reste visible au clavier : contour + halo, jamais neutralise. */
 .searchbox input:focus {
     border-color: var(--signal);
-    outline: none;
+    outline: 3px solid var(--signal);
+    outline-offset: 2px;
     box-shadow: 0 0 0 3px var(--signal-wash);
 }
 
@@ -1152,6 +1156,13 @@ code, kbd, pre, samp {
 
     .chip,
     .tags a {
+        min-height: 44px;
+    }
+
+    /* Le sur-titre de l employeur reste une cible tactile de 44 px. */
+    .article__org a {
+        display: inline-flex;
+        align-items: center;
         min-height: 44px;
     }
 }
