@@ -57,7 +57,28 @@ les points d'extension prevus par PaperMod :
 * `layouts/_partials/footer.html` : retrait du bloc « Powered by » (credit deplace dans `params.footer.text`).
 * `layouts/_partials/post_meta.html` : affichage du champ `dateString` (les pages n'ont pas de date Hugo).
 * `layouts/list.html` : parametre `hideDescriptionInList`, affichage de `description` plutot que du resume auto.
-* `assets/css/extended/custom.css` : largeur de colonne, tailles de police, focus visible, menu mobile.
+* `layouts/list.html` : section `experiences`, `projets` et `tags` en listes de cartes.
+* `assets/css/extended/custom.css` : charte graphique complete (voir ci-dessous).
+* `assets/css/extended/00-fonts.css` : declarations `@font-face` des polices auto-hebergees.
+* `layouts/index.html` : page d'accueil sur mesure (identite, console de poste, journal, index des projets, contact).
+* `layouts/_partials/extend_head.html` : prechargement des deux polices critiques.
+
+### Charte graphique (phase 1)
+
+Identite : **« poste de supervision »** — papier technique clair, filets d'un pixel,
+un accent vert-de-gris unique, et une console monospace qui porte la signature du
+site. Le reste reste calme.
+
+* Polices : **Bricolage Grotesque** (titres), **IBM Plex Sans** (texte),
+  **IBM Plex Mono** (console, journal, etiquettes). Sous-ensembles latin et
+  latin-ext servis depuis `static/fonts/` : **aucune requete vers un tiers**,
+  la CSP reste inchangee (`font-src 'self'`).
+* Palette : `--paper`, `--surface`, `--ink`, `--muted`, `--rule`, `--signal`
+  (variante sombre dans `:root[data-theme="dark"]`).
+* Les polices sont declarees avant `custom.css` (`00-` prefixe) afin que
+  `font-display: swap` s'applique des le premier rendu.
+* Le portrait est genere par Hugo Pipes (240x240, WebP + PNG de repli) :
+  `741 Ko` -> `7 Ko`.
 
 ## Securite
 

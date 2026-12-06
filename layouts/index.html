@@ -1,0 +1,122 @@
+{{- define "main" }}
+
+{{- /* Accueil : composition sur mesure (phase 1 - refonte graphique).
+       Structure : identite -> console de poste -> journal d'exploitation -> index des projets -> contact. */ -}}
+{{- $exp := where site.RegularPages "Section" "experience" -}}
+{{- $exp = sort $exp "Weight" -}}
+{{- $prj := where site.RegularPages "Section" "projects" -}}
+{{- $prj = sort $prj "Date" "desc" -}}
+{{- $email := "jalal@elharda.com" -}}
+{{- $linkedin := "https://www.linkedin.com/in/jalalelharda" -}}
+
+<section class="hero" aria-labelledby="hero-name">
+    <div class="hero__intro">
+        <p class="eyebrow">Infrastructure &amp; syst&egrave;mes d'information</p>
+        <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
+        <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure et les syst&egrave;mes d'information.</p>
+        <p class="hero__text">Professionnel de l'infrastructure IT, j'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information gr&acirc;ce &agrave; l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
+        <ul class="hero__links">
+            <li><a href="{{ "/experience/" | absLangURL }}">Exp&eacute;riences</a></li>
+            <li><a href="{{ "/projects/" | absLangURL }}">Projets</a></li>
+            <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
+        </ul>
+    </div>
+    {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
+    {{- $res := resources.Get $imgPath -}}
+    {{- $src := $imgPath | absURL -}}
+    {{- $webp := "" -}}
+    {{- with $res -}}
+        {{- $src = (.Resize "240x240").RelPermalink -}}
+        {{- $webp = (.Resize "240x240 webp").RelPermalink -}}
+    {{- end -}}
+    <figure class="hero__figure">
+        {{- with $webp }}
+        <picture>
+            <source srcset="{{ . }}" type="image/webp">
+        {{- end }}
+            <img src="{{ $src }}" alt="Portrait de Jalal EL HARDA" width="240" height="240" loading="eager" decoding="async">
+        {{- with $webp }}
+        </picture>
+        {{- end }}
+    </figure>
+</section>
+
+<section class="console" aria-label="Console de poste">
+    <p class="console__bar">$ jalal --profile</p>
+    <dl class="console__body">
+        <div class="console__row">
+            <dt class="console__key">poste</dt>
+            <dd class="console__val">Responsable Support &amp; Infrastructure IT</dd>
+        </div>
+        <div class="console__row">
+            <dt class="console__key">experience</dt>
+            <dd class="console__val">18 ans IT &middot; 12 ans infrastructure et SI</dd>
+        </div>
+        <div class="console__row">
+            <dt class="console__key">socle</dt>
+            <dd class="console__val">Windows &middot; Linux &middot; Active Directory &middot; VMware &middot; Ansible &middot; Terraform</dd>
+        </div>
+        <div class="console__row">
+            <dt class="console__key">contact</dt>
+            <dd class="console__val">{{ $email }} &middot; <a href="{{ $linkedin }}">LinkedIn</a></dd>
+        </div>
+    </dl>
+</section>
+
+<section class="section" aria-labelledby="journal-title">
+    <div class="section__head">
+        <p class="section__eyebrow">Journal</p>
+        <h2 class="section__title" id="journal-title">Journal d'exploitation</h2>
+    </div>
+    <ol class="journal">
+        {{- range $exp }}
+        {{- $pending := strings.Contains .Title "[" -}}
+        {{- $role := .Title -}}
+        {{- if $pending -}}{{- $role = .Description -}}{{- end -}}
+        {{- $ongoing := strings.Contains (.Params.dateString | default "") "aujourd'hui" -}}
+        <li class="journal__item{{ if $ongoing }} journal__item--ongoing{{ end }}">
+            <span class="journal__period">{{ .Params.dateString | default "" }}</span>
+            <span class="journal__role{{ if $pending }} journal__role--long{{ end }}">{{ $role }}</span>
+            {{- if not $pending }}<span class="journal__ctx">{{ .Description }}</span>{{ end }}
+            {{- if $ongoing }}<span class="journal__state">en cours</span>{{ end }}
+        </li>
+        {{- end }}
+    </ol>
+    <p class="section__more"><a href="{{ "/experience/" | absLangURL }}">D&eacute;tail des exp&eacute;riences</a></p>
+</section>
+
+<section class="section" aria-labelledby="projects-title">
+    <div class="section__head">
+        <p class="section__eyebrow">Livrables</p>
+        <h2 class="section__title" id="projects-title">Projets</h2>
+    </div>
+    <ul class="idx">
+        {{- range $prj }}
+        <li class="idx__item">
+            <a class="idx__link" href="{{ .RelPermalink }}">
+                <span class="idx__meta">{{ .Params.dateString | default "" }}</span>
+                <span class="idx__title">{{ .Title }}</span>
+                <span class="idx__desc">{{ .Description }}</span>
+            </a>
+        </li>
+        {{- end }}
+    </ul>
+    <p class="section__more"><a href="{{ "/projects/" | absLangURL }}">Tous les projets</a></p>
+</section>
+
+<section class="section section--contact" aria-labelledby="contact-title">
+    <div class="section__head">
+        <p class="section__eyebrow">Contact</p>
+        <h2 class="section__title" id="contact-title">&Eacute;crire ou appeler</h2>
+    </div>
+    <p class="contact__text">Pour une mission d'infrastructure, de poste de travail ou d'identit&eacute;s&nbsp;:</p>
+    <ul class="contact__list">
+        <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
+        <li><a href="{{ $linkedin }}">LinkedIn</a></li>
+        {{- with (index site.Params.socialIcons 2) }}
+        <li><a href="{{ .url }}">CV (PDF)</a></li>
+        {{- end }}
+    </ul>
+</section>
+
+{{- end }}
