@@ -9,7 +9,7 @@ showToc: false
 weight: 300
 ---
 
-### [Groupe Entis](https://groupe-entis.fr)
+<p class="article__org"><a href="https://groupe-entis.fr">Groupe Entis</a></p>
 
 ## Description
 
