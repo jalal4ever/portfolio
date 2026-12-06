@@ -8,7 +8,7 @@ tags: ["Powershell", "PHP", "Python", "Ivanti", "HTML", "CSS"]
 showToc: false
 weight: 201
 cover:
-    image: "projects/web-interface-ivanti/Cover.png"
+    image: "projects/web-interface-ivanti/Cover.webp"
 --- 
 
 ## Vue d'ensemble du projet

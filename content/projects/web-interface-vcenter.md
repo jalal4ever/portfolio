@@ -8,7 +8,7 @@ tags: ["Powershell", "Batch", "PHP", "Ansible", "Vagrant", "VMWare", "Vcenter", 
 showToc: false
 weight: 201
 cover:
-    image: "projects/web-interface-vmware/Cover.png"
+    image: "projects/web-interface-vcenter/Cover.webp"
 --- 
 
 ## Vue d'ensemble du projet
