@@ -16,7 +16,7 @@ defaultContentLanguage: fr
 languages:
   fr:
     locale: fr-FR
-    languageName: Français
+    label: Français
     weight: 1
 
 menu:
