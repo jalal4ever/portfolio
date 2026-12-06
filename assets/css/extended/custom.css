@@ -48,7 +48,7 @@
     --console-bar: #000000;
     --console-edge: #000000;
 
-    --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+    --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", monospace;
 
@@ -106,8 +106,8 @@
 
 body {
     font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.75;
     color: var(--ink);
     background: var(--paper);
     -webkit-font-smoothing: antialiased;
@@ -208,7 +208,7 @@ code, kbd, pre, samp {
 
 .menu {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     letter-spacing: 0.02em;
 }
 
@@ -252,7 +252,7 @@ code, kbd, pre, samp {
 }
 
 .post-content {
-    font-size: 1.0625rem;
+    font-size: 1rem;
     margin: 0 0 1.5rem;
 }
 
@@ -290,7 +290,7 @@ code, kbd, pre, samp {
     background: var(--signal);
     color: var(--signal-ink);
     font-family: var(--font-mono);
-    font-size: 0.88rem;
+    font-size: 0.875rem;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -336,7 +336,7 @@ code, kbd, pre, samp {
     background: transparent;
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     text-decoration: none;
 }
 
@@ -361,7 +361,7 @@ code, kbd, pre, samp {
     border-radius: 2px;
     color: var(--signal);
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.625rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
@@ -435,7 +435,7 @@ code, kbd, pre, samp {
 
 .console__bar {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--console-muted);
     background: var(--console-bar);
     border-bottom: 1px solid var(--console-edge);
@@ -472,7 +472,7 @@ code, kbd, pre, samp {
     margin: 0;
     padding: 1rem 1.25rem 1.25rem;
     font-family: var(--font-mono);
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     line-height: 1.75;
     color: var(--console-ink);
 }
@@ -529,7 +529,7 @@ code, kbd, pre, samp {
 
 .section__eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -546,7 +546,7 @@ code, kbd, pre, samp {
 .section__more {
     margin: 1.5rem 0 0;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
 }
 
 .section__more a {
@@ -615,7 +615,7 @@ code, kbd, pre, samp {
 
 .journal__period {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     color: var(--muted);
 }
@@ -664,17 +664,17 @@ code, kbd, pre, samp {
 .journal__role--past {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     color: var(--muted);
     margin-top: 0.25rem;
 }
 
 .journal__ctx {
     color: var(--muted);
-    font-size: 0.98rem;
+    font-size: 1rem;
     line-height: 1.6;
     margin: 0.25rem 0 0;
-    max-width: 70ch;
+    max-width: 60ch;
 }
 
 .journal__meta {
@@ -739,14 +739,14 @@ code, kbd, pre, samp {
 
 .card__date {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--muted);
 }
 
 .card__title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     line-height: 1.35;
     margin: 0;
 }
@@ -766,7 +766,7 @@ code, kbd, pre, samp {
 
 .card__desc {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 1rem;
     margin: 0;
 }
 
@@ -800,7 +800,7 @@ code, kbd, pre, samp {
 
 .breadcrumbs {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -904,7 +904,7 @@ code, kbd, pre, samp {
 
 .entry__date {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--muted);
 }
 
@@ -913,7 +913,7 @@ code, kbd, pre, samp {
     flex-wrap: wrap;
     gap: 8px;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
 }
 
@@ -973,7 +973,7 @@ code, kbd, pre, samp {
 .certs__name {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.4;
     margin: 0;
     max-width: 56ch;
@@ -981,7 +981,7 @@ code, kbd, pre, samp {
 
 .certs__meta {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     line-height: 1.5;
     color: var(--muted);
     margin: 0;
@@ -1024,14 +1024,14 @@ code, kbd, pre, samp {
 
 .article__desc {
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: 1rem;
     margin: 0 0 0.75rem;
-    max-width: 62ch;
+    max-width: 52ch;
 }
 
 .article__meta {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: var(--muted);
     margin-bottom: 1.5rem;
 }
@@ -1051,6 +1051,14 @@ code, kbd, pre, samp {
     height: auto;
     display: block;
     object-fit: cover;
+}
+
+/* Longueur de ligne des fiches : environ 70 caracteres (la chasse
+   moyenne d'IBM Plex Sans a 16 px est de 7 px, soit 52ch). */
+.article__content p,
+.article__content ul,
+.article__content ol {
+    max-width: 52ch;
 }
 
 .article__content h2 {
@@ -1084,7 +1092,7 @@ code, kbd, pre, samp {
 .footer {
     border-top: 1px solid var(--rule);
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--muted);
     padding: 1.25rem 0;
 }
@@ -1121,7 +1129,7 @@ code, kbd, pre, samp {
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.95rem;
+    font-size: 1rem;
     padding: 0.75rem 1rem;
     width: 100%;
     min-height: 44px;
