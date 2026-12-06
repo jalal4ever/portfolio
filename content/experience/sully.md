@@ -1,17 +1,22 @@
 ---
-title: "Administrateur Systèmes et Réseaux Télécoms"
-description: "Sully Group (Rhône Alpes)"
-dateString: Nov 2019 - Jan 2025
+title: "[INTITULÉ RETENU — identique à LinkedIn et Indeed]"
+description: "Sully Group — mission chez NTN Europe (Annecy), de novembre 2019 à janvier 2025."
+date: 2019-11-01
+dateString: "Nov 2019 – Jan 2025"
 draft: false
-tags: ["Windows OS", "Linux", "Azure Entra ID", "Docker", "GPO", "Microsoft 365", "Exchange", "Teams", "SCCM", "Cacti", "Ivanti Endpoint Manager", "Exchange", "Sharepoint", "OneDrive", "VMWare", "Veeam", "Zabbix", "Passbolt", "Sharegate", "VSphere", "Ansible", "Vagrant", "Packer", "Terraform", "Powershell", "Apache Guacamole", "Intune", "Forcepoint", "Fortinet", "DNS", "Checkpoint", "OpenVPN", "IA", "Copilot" ]
+tags: ["Windows", "Linux", "Ivanti Endpoint Manager", "Microsoft 365", "Exchange", "Teams", "SCCM", "Intune", "VMware", "Veeam", "Zabbix", "Ansible", "Packer", "Terraform", "PowerShell", "Azure Entra ID", "Docker", "Apache Guacamole", "Passbolt", "ShareGate", "Vagrant"]
 showToc: false
 weight: 301
---- 
+---
 
-### Description
+## Description
 
-En tant qu'Administrateur Système chez NTN Europe, j'emploie activement Ivanti Endpoint Manager pour concevoir, maintenir les images du système d'exploitation Microsoft Windows. Cette démarche inclut la distribution stratégique des logiciels clés ainsi que la gestion des mises à jour (patch management) pour l'ensemble des ordinateurs et serveurs de l'entreprise. Mon engagement vise à garantir un environnement informatique optimal, assurant que chaque système fonctionne de manière sécurisée et efficace.
+De novembre 2019 à janvier 2025, j'ai exercé au sein de **Sully Group** (ESN) en tant qu'administrateur systèmes et réseaux, **en mission chez NTN Europe** à Annecy. Sully Group recruiting et portait la relation contractuelle avec le client ; j'étais intégré dans l'équipe informatique de NTN Europe et rattaché aux référents de Sully Group.
 
-Au-delà de ces aspects, je supervise avec vigilance les serveurs Windows, veille au fonctionnement optimal de la plateforme de virtualisation VMware, et assure la sauvegarde efficace des machines virtuelles via Veeam Backup & Replication. Mon implication se poursuit dans la résolution d'incidents complexes, la gestion des sauvegardes centralisées avec Arcserve, et ma contribution active aux projets, participant ainsi aux évolutions techniques du périmètre.
+### Poste de travail et systèmes
 
-Partisan de l'excellence opérationnelle, je documente minutieusement les processus et les procédures fonctionnelles pour optimiser l'expérience des utilisateurs. Mon engagement est résolument orienté vers la recherche de solutions et l'amélioration continue. 🚀✨
+J'ai conçu, déployé et maintenu les images système Microsoft Windows avec Ivanti Endpoint Manager, en assurant la distribution des logiciels et la gestion des correctifs sur l'ensemble des postes et des serveurs de l'entreprise. J'ai supervisé les serveurs Windows et la plateforme de virtualisation VMware, et assuré la sauvegarde des machines virtuelles avec Veeam Backup & Replication, dans un contexte de résolution d'incidents complexes et de gestion de sauvegardes centralisées avec Arcserve.
+
+### Documentation et amélioration continue
+
+Partisan de l'excellence opérationnelle, j'ai documenté les processus et procédures fonctionnels du système d'information, et contribué à l'amélioration continue de l'expérience des utilisateurs sur le périmètre de la mission.

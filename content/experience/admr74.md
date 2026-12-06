@@ -1,19 +1,37 @@
 ---
 title: "Responsable du système d'information"
-description: "Fédération ADMR de Haute-Savoie (Argonay - France)"
-dateString: Août 2014 - Mai 2019
+description: "Fédération ADMR de Haute-Savoie (Argonay) — seul responsable informatique, rattaché à la direction, d'août 2014 à mai 2019."
+date: 2014-08-01
+dateString: "Août 2014 – Mai 2019"
 draft: false
-tags: ["Windows OS", "GPO", "RDS", "Powershell", "Hotline", "Powershell", "Batch", "Zabbix", "PFSense", "IIS", "MDM", "SCCM", "MDT", "Linux", "Exchange", "Iperius Backup", "GLPI", "RGPD", "Veeam", "VMWare", "VSphere"]
+tags: ["Windows", "Linux", "Active Directory", "GPO", "RDS", "Exchange", "SCCM", "MDT", "Iperius Backup", "Veeam", "VMware", "GLPI", "Zabbix", "PFSense", "IIS", "RGPD", "Google Workspace", "ChromeOS", "Telelogos", "PowerShell"]
 showToc: false
 weight: 302
---- 
+---
 
-### Description
+## Description
 
-En tant que Responsable du système d'information à la Fédération ADMR de Haute-Savoie de 2014 à 2019, j'ai acquis une expertise étendue en administration et gestion de systèmes informatiques complexes. Mes responsabilités englobaient l'administration de 5 serveurs Windows (2008R2, 2012, 2012R2 et 2016) et 2 serveurs Linux (CentOS et Fedora), ainsi que la supervision de la plateforme de virtualisation VMware.
+Seul responsable informatique de la Fédération ADMR de Haute-Savoie, rattaché à la direction, j'ai assuré de août 2014 à mai 2019 l'exploitation et l'évolution du système d'information d'un périmètre de **500 utilisateurs et 50 structures**.
 
-Parmi mes réalisations notables, j'ai administré un serveur RDS (Windows Server 2012R2) et un serveur Exchange 2013, supervisant 320 boîtes aux lettres et 52 groupes de distribution. J'ai également pris en charge la gestion des sauvegardes centralisées de données pour 50 associations via Iperius Backup et des serveurs virtualisés via Veeam Backup & Replication.
+### Administration des postes et des serveurs
 
-Mon expertise s'étend à l'administration des comptes, droits des utilisateurs, et GPO sous Active Directory, couvrant 500 utilisateurs répartis sur 50 sites. J'ai supervisé et administré 250 postes Windows 7, 10, et clients légers, et ai piloté des projets clés tels que le déploiement des applications métiers via SCCM 2012R2, la migration de Windows 7 à Windows 10 (110 postes), et la mise en place de VPN IPsec pour les utilisateurs du SI.
+Gestion des comptes, des droits et des GPO Active Directory ; administration de [À COMPLÉTER : nombre et versions des serveurs Windows et Linux] ; supervision de la plateforme de virtualisation VMware. J'ai piloté le déploiement des applications métiers via SCCM et conçu l'image SCCM (image, packages, séquences de tâches) pour la migration de Windows 7 vers Windows 10 : **103 postes ont été migrés en un an**, l'exécution ayant été réalisée avec un prestataire et un alternant.
 
-Mon rôle englobait également le support utilisateur de niveau 2 et 3, l'administration de la téléphonie IP pour 45 postes, la gestion de l'approvisionnement en matériels informatiques pour 50 structures, et la coordination de la mise en conformité RGPD. J'ai également initié des projets tels que la mise en place d'une solution Open Source pour la gestion des incidents et demandes informatiques (Glpi) et la création d'un site extranet pour la Fédération ADMR Haute-Savoie. Ma contribution a été renforcée par la rédaction de processus et procédures fonctionnelles pour le système d'information. Enfin, j'ai administré, géré et suivi un parc de 1400 téléphones portables dotés des applications métiers ADMR.
+### Messagerie et applications
+
+Administration d'un serveur Exchange 2013 (320 boîtes aux lettres, [À COMPLÉTER : nombre de groupes de distribution]) et d'un serveur RDS Windows Server 2012 R2.
+
+### Sauvegardes
+
+Gestion des sauvegardes centralisées de données pour 50 associations avec Iperius Backup, et des serveurs virtualisés avec Veeam Backup & Replication.
+
+### Projets
+
+* **Migration Windows 10 avec SCCM** : conception de l'image, des packages et des séquences de tâches, et pilotage de la migration de 103 postes.
+* **Google Workspace et ChromeOS pour les services de soins à domicile** : projet mené de bout en bout, 50 comptes et 20 Chromebooks, avec définition des stratégies de gestion ChromeOS.
+* **Mise en place d'une solution open source de gestion des incidents et demandes informatiques (GLPI)** et création d'un site extranet pour la Fédération.
+* **Répartition des applications métiers sur le parc** et gestion de l'approvisionnement en matériel informatique pour 50 structures.
+
+### Support et périmètre
+
+Support utilisateur de niveau 2 et 3 ; gestion de [À COMPLÉTER : périmètre de la téléphonie IP] ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones Android** via Telelogos.
