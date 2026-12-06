@@ -607,6 +607,18 @@ code, kbd, pre, samp {
     text-decoration: none;
 }
 
+/* Le titre est le lien : plus de <a> vide pose sur toute la carte. */
+.post-entry .entry-title-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.post-entry:hover .entry-title-link,
+.post-entry .entry-title-link:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
 /* Visuels de couverture : hauteur bornee, cadrage cover, pour une lecture
    en liste qui reste sobre. */
 .post-entry .entry-cover {
