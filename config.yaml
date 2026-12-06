@@ -5,6 +5,11 @@ baseURL: "https://portfolio.elharda.com"
 title: Jalal EL HARDA
 theme: PaperMod
 
+# URL de ressources relatives a l origine : le site fonctionne ainsi a l identique
+# sur le domaine de production et sur les apercus de deploiement Netlify
+# (les URL canoniques, sitemap et RSS restent eux sur le domaine de production).
+canonifyURLs: false
+
 # Site en français uniquement (audit phase 0).
 # La cle "locale" remplace "languageCode", deprecie depuis Hugo v0.158.
 defaultContentLanguage: fr

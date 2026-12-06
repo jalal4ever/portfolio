@@ -1,5 +1,9 @@
 [build]
-command = "hugo --gc --minify"
+# En production, baseURL reste celui du config.yaml (portfolio.elharda.com).
+# Sur un apercu de deploiement, le site est genere sur l origine de l apercu :
+# les ressources sont alors memes origine, ce qui est requis par la CSP
+# (img-src/style-src self) et permet un rendu faithful de l apercu.
+command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi'
 publish = "public"
 
 [build.environment]
