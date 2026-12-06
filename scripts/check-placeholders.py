@@ -16,6 +16,7 @@ Sortie :
 Marqueurs detectes :
     [À COMPLÉTER      (information manquante)
     [INTITULÉ RETENU   (intitulé de poste non confirmé)
+    [NOM À CONFIRMER   (nom de certification non confirmé)
 
 Le controle porte sur l'ensemble du site genere : pages HTML (y compris le
 balisage <title> et og:title), flux RSS, sitemap et index de recherche.
@@ -31,7 +32,7 @@ import re
 import sys
 from pathlib import Path
 
-MARKERS = ("[À COMPLÉTER", "[INTITULÉ RETENU")
+MARKERS = ("[À COMPLÉTER", "[INTITULÉ RETENU", "[NOM À CONFIRMER")
 PRODUCTION = "production"
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)

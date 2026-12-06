@@ -360,30 +360,26 @@ code, kbd, pre, samp {
     border-bottom: 1px solid var(--rule);
 }
 
-.eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--signal);
-    margin: 0 0 0.5rem;
-}
-
 .hero__name {
     font-size: clamp(2.5rem, 6vw, 3.5rem);
     line-height: 1.04;
     margin: 0 0 0.75rem;
 }
 
+/* Accroche : une seule phrase-souris, lisible jusqu'a 60 caracteres. */
 .hero__lede {
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--ink);
-    margin: 0 0 0.75rem;
-    max-width: 34ch;
+    margin: 0 0 1rem;
+    max-width: 62ch;
+}
+
+/* Le role ouvre l accroche : meme accent que l ancien sur-titre. */
+.hero__lede-key {
+    color: var(--signal);
 }
 
 .hero__text {
@@ -877,6 +873,54 @@ code, kbd, pre, samp {
     margin-bottom: 0.5rem;
 }
 
+/* --- Bloc certifications (fin de la page Experiences) ------------------ */
+
+/* Registre sobre : filets 1 px, intitules en display, mention en mono. */
+.certs {
+    margin-top: calc(var(--gap) * 2);
+    padding-top: calc(var(--gap) * 1.5);
+    border-top: 1px solid var(--rule);
+}
+
+.certs__title {
+    font-size: 1.75rem;
+    margin: 0 0 1.5rem;
+}
+
+.certs__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.certs__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.certs__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin: 0;
+    max-width: 56ch;
+}
+
+.certs__meta {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
 /* --- Fiche (experience, projet) ------------------------------------------- */
 
 .article {
@@ -1137,6 +1181,24 @@ code, kbd, pre, samp {
 
     .hero__name {
         font-size: 2.25rem;
+    }
+
+    /* L accroche est un paragraphe : sur petit ecran il se resserre
+       pour que les boutons du hero restent dans le premier ecran. */
+    .hero__lede {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+
+    /* Bloc certifications : intitule puis mention, empiles sur une
+       colonne (la mention peut etre longue). */
+    .certs__item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .certs__meta {
+        text-align: left;
+        white-space: normal;
     }
 }
 

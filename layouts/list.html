@@ -130,6 +130,11 @@
 </footer>
 {{- end }}
 
+{{- /* Bloc de fin de page (certifications) : apres la liste des pages. */ -}}
+{{- if .Params.certifications }}
+{{- partial "certifications.html" . }}
+{{- end }}
+
 {{- end }}{{/* end profileMode */}}
 
 {{- end }}{{- /* end main */ -}}

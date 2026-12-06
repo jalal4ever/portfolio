@@ -1,0 +1,18 @@
+{{- /* Bloc "Certifications et formation" en bas de la page Experiences.
+       Intitules, ordre et mentions fournis : aucune donnee ajoutee ici.
+       Le nom de la certification Microsoft reste un marqueur : le
+       garde-fou de build bloque la production tant qu il n est pas confirme. */ -}}
+<section class="certs" aria-labelledby="certs-title">
+    <h2 class="certs__title" id="certs-title">Certifications et formation</h2>
+    <ul class="certs__list">
+        {{- range .Params.certifications }}
+        {{- $parts := split . " — " }}
+        <li class="certs__item">
+            <p class="certs__name">{{ index $parts 0 }}</p>
+            {{- if gt (len $parts) 1 }}
+            <p class="certs__meta">&mdash; {{ index $parts 1 }}</p>
+            {{- end }}
+        </li>
+        {{- end }}
+    </ul>
+</section>

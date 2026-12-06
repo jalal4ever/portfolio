@@ -15,7 +15,11 @@ Les premières années du parcours, entre 2008 et 2012, ont été consacrées à
 
 ### LABENCO — technicien informatique et réseaux, janvier 2008 – février 2010
 
+Réseau local, installation des postes, mises à jour Windows et procédures.
+
 ### SANT (Société Africaine de Nouvelles Technologies) — développeur site web, février 2010 – avril 2011
+
+Analyse des besoins, développement web, référencement et formation.
 
 ### ADK Media (El Jadida, Maroc) — développeur de sites web, avril 2011 – mars 2012
 
