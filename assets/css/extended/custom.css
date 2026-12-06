@@ -676,21 +676,43 @@ code, kbd, pre, samp {
 
 /* --- Recherche ------------------------------------------------------------- */
 
-.search input {
+.searchbox input {
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font-mono);
-    padding: 0.6rem 0.8rem;
+    font-size: 0.95rem;
+    padding: 0.7rem 0.9rem;
     width: 100%;
 }
 
-.search input:focus {
+.searchbox input:focus {
     border-color: var(--signal);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--signal-wash);
 }
 
-#search-result .post-entry {
+.searchResults {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.searchResults li {
+    border-bottom: 1px solid var(--rule);
+    padding: 0.8rem 0;
+}
+
+.searchResults li a {
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.searchResults li a:hover {
+    color: var(--signal);
     background: transparent;
 }
 
