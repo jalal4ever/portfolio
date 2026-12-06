@@ -536,54 +536,99 @@ code, kbd, pre, samp {
     min-height: 44px;
 }
 
-/* --- Accueil : frise du journal --------------------------------------- */
+/* --- Journal d'exploitation (accueil et page Experiences) ------------- */
 
-.timeline {
+/* Composant partage : la meme frise sur les deux pages. */
+
+.journal {
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
-.timeline__item {
+.journal__item {
+    /* Diametre du point : la ligne verticale passe exactement en son centre. */
+    --journal-dot: 8px;
     position: relative;
     display: grid;
-    grid-template-columns: 13ch minmax(0, 1fr);
-    gap: 0.25rem 1.5rem;
-    padding: 1rem 0 1rem 1rem;
+    /* Colonne des dates de largeur fixe : toutes les entrees partagent
+       la meme grille. */
+    grid-template-columns: 32ch minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding: 1rem 0;
     border-bottom: 1px solid var(--rule);
 }
 
-.timeline__item::before {
+/* Filet vertical d'un pixel, continu d'un point au suivant. */
+.journal__item::before {
     content: "";
     position: absolute;
+    left: calc(var(--journal-dot) / 2 - 0.5px);
+    top: 1.8125rem;
+    bottom: -1.875rem;
+    width: 1px;
+    background: var(--rule);
+}
+
+.journal__item:last-child::before {
+    display: none;
+}
+
+/* Le point precede la periode. */
+.journal__date {
+    position: relative;
+    padding-left: 1.25rem;
+}
+
+.journal__dot {
+    position: absolute;
     left: 0;
-    top: 1.35rem;
-    width: 8px;
-    height: 8px;
+    top: 0.5625rem;
+    width: var(--journal-dot);
+    height: var(--journal-dot);
     border-radius: 50%;
     background: var(--rule);
 }
 
-.timeline__item--ongoing::before {
+.journal__item--ongoing .journal__dot {
     background: var(--signal);
 }
 
-.timeline__period {
+.journal__period {
     font-family: var(--font-mono);
     font-size: 0.8rem;
+    line-height: 1.5;
     color: var(--muted);
-    padding-top: 0.25rem;
 }
 
-.timeline__role {
+.journal__main {
+    min-width: 0;
+}
+
+/* Intitule et badge sur la meme ligne ; le badge reste a droite tant
+   qu il y a la place, sinon il passe sous l intitule, aligne a gauche. */
+.journal__role {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.25rem;
     line-height: 1.35;
-    margin: 0;
 }
 
-.timeline__role a {
+.journal__role__text {
+    margin-right: auto;
+    min-width: 0;
+}
+
+.journal__role .badge {
+    flex: none;
+}
+
+.journal__role a {
     color: inherit;
     text-decoration: none;
     display: inline-flex;
@@ -591,25 +636,29 @@ code, kbd, pre, samp {
     min-height: 44px;
 }
 
-.timeline__role a:hover {
+.journal__role a:hover {
     color: var(--signal);
     background: transparent;
 }
 
-.timeline__role--long {
+/* Poste anterieur : secondaire, sans lien. */
+.journal__role--past {
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 1.125rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
 }
 
-.timeline__ctx {
+.journal__ctx {
     color: var(--muted);
     font-size: 0.98rem;
-    margin: 0;
+    line-height: 1.6;
+    margin: 0.25rem 0 0;
     max-width: 70ch;
 }
 
-.timeline__meta {
+.journal__meta {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -1145,13 +1194,11 @@ code, kbd, pre, samp {
         min-width: 40px;
     }
 
-    .timeline__item {
+    /* Sur petit ecran la periode passe au-dessus de l intitule ; le
+       point et le filet vertical sont conserves. */
+    .journal__item {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.25rem;
-    }
-
-    .timeline__item::before {
-        display: none;
     }
 
     .console__row {

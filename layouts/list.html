@@ -52,6 +52,11 @@
 {{- end }}
 
 {{- $term := .Data.Term }}
+{{- if eq .Section "experience" }}
+{{- /* Journal d exploitation : meme frise que sur l accueil, avec les
+       deux lignes de poste de l entree Groupe Entis. */ -}}
+{{- partial "journal.html" (sort (where site.RegularPages "Section" "experience") "Weight") }}
+{{- else }}
 {{- range $index, $page := $paginator.Pages }}
 
 {{- $class := "post-entry" }}
@@ -105,6 +110,7 @@
   </footer>
   {{- end }}
 </article>
+{{- end }}
 {{- end }}
 
 {{- if gt $paginator.TotalPages 1 }}

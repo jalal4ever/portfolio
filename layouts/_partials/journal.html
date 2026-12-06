@@ -1,0 +1,44 @@
+{{- /* Journal d exploitation : frise partagee par l accueil et la page
+       Experiences. Chaque entree : point, periode, poste(s), contexte et
+       technologies. Les periodes sont portees par dateString, les postes
+       successifs par la liste roles du front matter. */ -}}
+<ol class="journal">
+    {{- range . }}
+    {{- $page := . -}}
+    {{- $ongoing := or (eq .Params.ongoing true) (strings.Contains (.Params.dateString | default "") "aujourd hui") -}}
+    {{- $ctx := .Params.ctx | default .Description -}}
+    <li class="journal__item{{ if $ongoing }} journal__item--ongoing{{ end }}">
+        <div class="journal__date">
+            <span class="journal__dot" aria-hidden="true"></span>
+            <span class="journal__period">{{ .Params.dateString | default "" }}</span>
+        </div>
+        <div class="journal__main">
+            {{- if .Params.roles }}
+            {{- range $i, $role := .Params.roles }}
+            <p class="journal__role{{ if gt $i 0 }} journal__role--past{{ end }}">
+                <span class="journal__role__text">
+                    {{- if eq $i 0 -}}
+                    <a href="{{ $page.RelPermalink }}">{{ $role }}</a>
+                    {{- else -}}
+                    {{ $role }}
+                    {{- end -}}
+                </span>
+                {{- if and (eq $i 0) $ongoing }}<span class="badge">En cours</span>{{ end }}
+            </p>
+            {{- end }}
+            {{- else }}
+            <p class="journal__role">
+                <span class="journal__role__text"><a href="{{ $page.RelPermalink }}">{{ .Title }}</a></span>
+                {{- if $ongoing }}<span class="badge">En cours</span>{{ end }}
+            </p>
+            {{- end }}
+            {{- with $ctx }}<p class="journal__ctx">{{ . }}</p>{{ end }}
+            <div class="journal__meta">
+                {{- range first 8 ($page.GetTerms "tags") }}
+                <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+                {{- end }}
+            </div>
+        </div>
+    </li>
+    {{- end }}
+</ol>
