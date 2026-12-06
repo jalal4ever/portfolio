@@ -4,7 +4,7 @@ description: "Sully Group — mission chez NTN Europe (Annecy), de novembre 2019
 date: 2019-11-01
 dateString: "Nov 2019 – Jan 2025"
 draft: false
-tags: ["Windows", "Linux", "Ivanti Endpoint Manager", "Microsoft 365", "Exchange", "Teams", "SCCM", "Intune", "VMware", "Veeam", "Zabbix", "Ansible", "Packer", "Terraform", "PowerShell", "Azure Entra ID", "Docker", "Apache Guacamole", "Passbolt", "ShareGate", "Vagrant"]
+tags: ["Windows", "Linux", "Ivanti Endpoint Manager", "Microsoft 365", "Exchange", "Teams", "SCCM", "Intune", "VMware", "Veeam", "Zabbix", "Ansible", "PowerShell", "Azure Entra ID", "Docker", "Apache Guacamole", "Passbolt", "ShareGate", "Vagrant"]
 showToc: false
 weight: 301
 ---
