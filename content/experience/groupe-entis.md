@@ -13,6 +13,31 @@ roles:
 ctx: "Groupe Entis (Annecy)"
 draft: false
 tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
+etiquettes:
+  - "Microsoft Intune"
+  - "Microsoft Entra ID"
+  - "Active Directory"
+  - "Python"
+  - "Ansible"
+  - "Zabbix"
+  - "Apache Guacamole"
+  - "Management d'équipe"
+  - "MFA"
+  - "Accès conditionnel"
+  - "Apple Business Manager"
+  - "macOS"
+  - "Packaging"
+  - "Semaphore UI"
+  - "Forgejo"
+  - "Grafana"
+  - "Uptime Kuma"
+  - "PKI"
+  - "DNS"
+  - "DHCP"
+  - "Windows Server"
+  - "Linux"
+  - "Comité d'architecture"
+  - "Pilotage par indicateurs"
 showToc: false
 weight: 300
 ---

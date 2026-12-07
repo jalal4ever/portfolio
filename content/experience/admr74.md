@@ -5,6 +5,21 @@ date: 2014-08-01
 dateString: "D'août 2014 à mai 2019"
 draft: false
 tags: ["Windows", "Linux", "Active Directory", "GPO", "RDS", "Exchange", "SCCM", "MDT", "Iperius Backup", "Veeam", "VMware", "GLPI", "Zabbix", "PFSense", "IIS", "RGPD", "Google Workspace", "ChromeOS", "Telelogos", "PowerShell"]
+etiquettes:
+  - "SCCM"
+  - "Windows Server"
+  - "Active Directory"
+  - "Exchange"
+  - "RDS"
+  - "VMware"
+  - "Google Workspace"
+  - "GLPI"
+  - "GPO"
+  - "ChromeOS"
+  - "Linux"
+  - "Telelogos"
+  - "RGPD"
+  - "Tutorat"
 showToc: false
 weight: 302
 ---

@@ -5,6 +5,12 @@ date: 2013-01-01
 dateString: "De janvier 2013 à août 2014"
 draft: false
 tags: ["PHP", "WordPress", "Drupal", "HTML", "CSS"]
+etiquettes:
+  - "WordPress"
+  - "PHP"
+  - "HTML"
+  - "CSS"
+  - "Formation"
 showToc: false
 weight: 303
 ---

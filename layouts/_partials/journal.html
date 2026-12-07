@@ -34,8 +34,17 @@
             {{- end }}
             {{- with $ctx }}<p class="journal__ctx">{{ . }}</p>{{ end }}
             <div class="journal__meta">
-                {{- range first 8 ($page.GetTerms "tags") }}
-                <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+                {{- /* Etiquettes de la frise : huit au maximum, dans l ordre
+                       donne par le front matter (etiquettes). */ -}}
+                {{- $labels := $page.Params.etiquettes | default (slice) }}
+                {{- range first 8 $labels }}
+                {{- $label := . }}
+                {{- $term := site.GetPage (printf "/tags/%s" (urlize $label)) }}
+                {{- with $term }}
+                <a class="chip" href="{{ .RelPermalink }}">{{ $label }}</a>
+                {{- else }}
+                <span class="chip">{{ $label }}</span>
+                {{- end }}
                 {{- end }}
             </div>
         </div>

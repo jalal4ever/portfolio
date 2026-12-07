@@ -34,9 +34,24 @@
   {{- partial "extend_post_content.html" . }}
 
   <footer class="article__footer">
+    {{- /* Liste complete des etiquettes de la fiche. Les pages qui n'ont
+           pas de liste dediee gardent leurs etiquettes de taxonomie. */ -}}
+    {{- $labels := .Params.etiquettes }}
     <div class="tags">
+      {{- if $labels }}
+      {{- range $labels }}
+      {{- $label := . }}
+      {{- $term := site.GetPage (printf "/tags/%s" (urlize $label)) }}
+      {{- with $term }}
+      <a class="chip" href="{{ .RelPermalink }}">{{ $label }}</a>
+      {{- else }}
+      <span class="chip">{{ $label }}</span>
+      {{- end }}
+      {{- end }}
+      {{- else }}
       {{- range .GetTerms "tags" }}
       <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+      {{- end }}
       {{- end }}
     </div>
     {{- if (.Param "ShowPostNavLinks") }}

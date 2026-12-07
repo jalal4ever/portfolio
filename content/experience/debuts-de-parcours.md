@@ -5,6 +5,10 @@ date: 2008-01-01
 dateString: "De 2008 à 2012"
 draft: false
 tags: ["HTML", "CSS", "PHP", "WordPress", "Drupal", "IIS", "Hébergement", "Help desk", "Matériel"]
+etiquettes:
+  - "Support utilisateurs"
+  - "Réseau local"
+  - "Développement web"
 showToc: false
 weight: 304
 ---

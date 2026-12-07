@@ -942,7 +942,7 @@ code, kbd, pre, samp {
     letter-spacing: 0.04em;
 }
 
-.tags a {
+.tags .chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -956,7 +956,7 @@ code, kbd, pre, samp {
     background: transparent;
 }
 
-.tags a:hover {
+.tags .chip:hover {
     color: var(--signal);
     border-color: var(--signal);
     background: var(--signal-wash);
