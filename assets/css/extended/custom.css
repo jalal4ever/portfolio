@@ -556,59 +556,85 @@ code, kbd, pre, samp {
 
 /* --- Journal d'exploitation (accueil et page Experiences) ------------- */
 
-/* Composant partage : la meme frise sur les deux pages. */
+/* Composant partage : la meme frise sur les deux pages.
+
+   Geometrie : un rail vertical d'un pixel a gauche, un point par
+   experience cale sur la ligne de la periode. Le rail se termine sur le
+   dernier point, sans le depasser. Aucun mouvement : la frise est un etat,
+   pas une animation. */
 
 .journal {
+    /* Axe du rail et des points, diametres et reperes de la periode. */
+    --journal-rail: 4px;            /* axe du rail, depuis le bord gauche */
+    --journal-dot: 9px;             /* point des experiences passees */
+    --journal-dot-current: 12px;    /* point du poste en cours */
+    --journal-period-line: 18px;    /* hauteur de ligne de la periode */
+    --journal-item-pad: 1rem;       /* marge haute d'une entree */
+    /* Centre du point : marge haute de l'entree + demi-hauteur de la
+       ligne de la periode. */
+    --journal-dot-center: calc(var(--journal-item-pad) + var(--journal-period-line) / 2);
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .journal__item {
-    /* Diametre du point : la ligne verticale passe exactement en son centre. */
-    --journal-dot: 8px;
     position: relative;
     display: grid;
     /* Colonne des dates de largeur fixe : toutes les entrees partagent
        la meme grille. */
     grid-template-columns: 32ch minmax(0, 1fr);
     gap: 0 1.5rem;
-    padding: 1rem 0;
+    padding: var(--journal-item-pad) 0;
     border-bottom: 1px solid var(--rule);
 }
 
-/* Filet vertical d'un pixel, continu d'un point au suivant. */
+/* Rail vertical d'un pixel : il relie chaque point au suivant et s'arrete
+   sur le dernier point (le dernier article ne le trace pas). */
 .journal__item::before {
     content: "";
     position: absolute;
-    left: calc(var(--journal-dot) / 2 - 0.5px);
-    top: 1.8125rem;
-    bottom: -1.875rem;
+    left: calc(var(--journal-rail) - 0.5px);
+    top: var(--journal-dot-center);
+    bottom: calc(-1 * (var(--journal-item-pad) + var(--journal-period-line) / 2 + 1px));
     width: 1px;
-    background: var(--rule);
+    background: var(--rule-strong);
 }
 
 .journal__item:last-child::before {
     display: none;
 }
 
-/* Le point precede la periode. */
+/* Le point precede la periode. Le bloc impose la hauteur de ligne de la
+   periode : le point se cale sur elle et non sur celle du texte courant. */
 .journal__date {
     position: relative;
     padding-left: 1.25rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
 }
 
+/* Point vide des experiences passees : un cercle de deux pixels, l'interieur
+   reprend la couleur du fond, le trace utilise la couleur de bordure du
+   theme. Le point est centre sur le rail et cale sur la ligne de la periode. */
 .journal__dot {
     position: absolute;
-    left: 0;
-    top: 0.5625rem;
+    left: var(--journal-rail);
+    top: calc(var(--journal-period-line) / 2);
     width: var(--journal-dot);
     height: var(--journal-dot);
+    border: 2px solid var(--rule-strong);
     border-radius: 50%;
-    background: var(--rule);
+    background: var(--paper);
+    transform: translate(-50%, -50%);
 }
 
+/* Poste en cours : point plein, accent vert-de-gris, legerement plus grand
+   que les autres. */
 .journal__item--ongoing .journal__dot {
+    width: var(--journal-dot-current);
+    height: var(--journal-dot-current);
+    border-color: var(--signal);
     background: var(--signal);
 }
 
