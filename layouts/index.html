@@ -31,35 +31,48 @@
 
 <section class="hero" aria-labelledby="hero-name">
     <div class="hero__intro">
+        <p class="hero__role">Responsable Support &amp; Infrastructure IT</p>
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
-        <p class="hero__lede"><span class="hero__lede-key">Responsable Support &amp; Infrastructure IT</span>, 18 ans d'exp&eacute;rience IT dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent du poste de travail, des identit&eacute;s, des standards syst&egrave;mes et des services d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
+        <p class="hero__lede">18 ans d'exp&eacute;rience IT dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent du poste de travail, des identit&eacute;s, des standards syst&egrave;mes et des services d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
         <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
         <ul class="cta">
             <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
-            <li><a class="btn btn--ghost" href="{{ $linkedin }}">LinkedIn</a></li>
             {{- with $cv }}
             <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
             {{- end }}
         </ul>
     </div>
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
-    {{- $res := resources.Get $imgPath -}}
-    {{- $src := $imgPath | absURL -}}
-    {{- $webp := "" -}}
-    {{- with $res -}}
-        {{- $src = (.Resize "240x240").RelPermalink -}}
-        {{- $webp = (.Resize "240x240 webp").RelPermalink -}}
-    {{- end -}}
+    {{- with resources.Get $imgPath -}}
+        {{- /* Portrait : une seule region (le visage, hors disque decoratif de
+               la photo d'origine), declinee en trois tailles affichees et leur
+               version 2x. Le recadrage est genere au build par Hugo Pipes. */ -}}
+        {{- $crop := .Fill "674x674 top" -}}
+        {{- $webp := slice
+            ($crop.Resize "96x96 webp").RelPermalink
+            ($crop.Resize "180x180 webp").RelPermalink
+            ($crop.Resize "192x192 webp").RelPermalink
+            ($crop.Resize "240x240 webp").RelPermalink
+            ($crop.Resize "360x360 webp").RelPermalink
+            ($crop.Resize "480x480 webp").RelPermalink -}}
+        {{- $png := slice
+            ($crop.Resize "96x96").RelPermalink
+            ($crop.Resize "180x180").RelPermalink
+            ($crop.Resize "240x240").RelPermalink -}}
     <figure class="hero__figure">
-        {{- with $webp }}
         <picture>
-            <source srcset="{{ . }}" type="image/webp">
-        {{- end }}
-            <img src="{{ $src }}" alt="Portrait de Jalal EL HARDA" width="240" height="240" loading="eager" decoding="async">
-        {{- with $webp }}
+            <source type="image/webp"
+                srcset="{{ index $webp 0 }} 96w, {{ index $webp 1 }} 180w, {{ index $webp 2 }} 192w, {{ index $webp 3 }} 240w, {{ index $webp 4 }} 360w, {{ index $webp 5 }} 480w"
+                sizes="(max-width: 767px) 96px, (max-width: 1023px) 180px, 240px">
+            <img src="{{ index $png 2 }}"
+                srcset="{{ index $png 0 }} 96w, {{ index $png 1 }} 180w, {{ index $png 2 }} 240w"
+                sizes="(max-width: 767px) 96px, (max-width: 1023px) 180px, 240px"
+                width="240" height="240"
+                alt="Portrait de Jalal EL HARDA"
+                fetchpriority="high" decoding="async">
         </picture>
-        {{- end }}
     </figure>
+    {{- end -}}
 </section>
 
 <section class="console" aria-label="Console de poste">

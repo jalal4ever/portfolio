@@ -63,6 +63,7 @@
        filet d'un pixel, rayons. */
     --size-touch: 44px;
     --size-menu: 72px;
+    --portrait-size: 240px;
     --hairline: 1px;
     --radius: 4px;
     --radius-sm: 2px;
@@ -699,9 +700,20 @@ code, kbd, pre, samp {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-48);
-    align-items: start;
+    /* Le portrait est centre verticalement par rapport au bloc de texte. */
+    align-items: center;
     padding-bottom: var(--space-48);
     border-bottom: var(--hairline) solid var(--rule);
+}
+
+.hero__role {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 var(--space-8);
 }
 
 .hero__name {
@@ -721,11 +733,6 @@ code, kbd, pre, samp {
     max-width: var(--measure-lede);
 }
 
-/* Le role ouvre l accroche : meme accent que l ancien sur-titre. */
-.hero__lede-key {
-    color: var(--signal);
-}
-
 .hero__text {
     color: var(--muted);
     max-width: var(--measure-wide);
@@ -743,11 +750,14 @@ code, kbd, pre, samp {
 
 .hero__figure img {
     display: block;
-    width: 200px;
-    height: 200px;
+    width: var(--portrait-size);
+    height: var(--portrait-size);
+    /* Le recadrage de la photo est deja centre sur le visage. */
     object-fit: cover;
     border-radius: 50%;
     border: var(--hairline) solid var(--rule);
+    background: transparent;
+    box-shadow: none;
 }
 
 /* --- Accueil : console de poste (signature) ---------------------------- */
@@ -1550,18 +1560,39 @@ code, kbd, pre, samp {
     }
 }
 
-@media screen and (max-width: 900px) {
+/* Tablette : deux colonnes, portrait plus petit. */
+@media screen and (max-width: 1023px) {
+    :root {
+        --portrait-size: 180px;
+    }
+}
+
+/* Mobile : une colonne, portrait aligne a gauche au-dessus du nom. */
+@media screen and (max-width: 767px) {
+    :root {
+        --portrait-size: 96px;
+    }
+
     .hero {
         grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-24);
     }
 
     .hero__figure {
         order: -1;
     }
+}
 
-    .hero__figure img {
-        width: 150px;
-        height: 150px;
+/* Sous 400 px : les boutons du hero passent en pleine largeur. */
+@media screen and (max-width: 399px) {
+    .hero .cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero .cta li,
+    .hero .cta a {
+        width: 100%;
     }
 }
 

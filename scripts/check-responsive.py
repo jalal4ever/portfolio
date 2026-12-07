@@ -562,7 +562,7 @@ def main() -> int:
     with rapport.open("w", encoding="utf-8") as f:
         f.write("# Controle responsive du site\n\n")
         f.write("Largeurs : %s px, plus le paysage mobile 844 x 390, themes clair et sombre,\n" % ", ".join(str(x) for x in largeurs))
-        f.write("zoom 200 %% a 1280 px, menu mobile ferme et ouvert.\n\n")
+        f.write("zoom 200 % a 1280 px, menu mobile ferme et ouvert.\n\n")
         f.write("Pages analysees : %d. Anomalies : %d.\n\n" % (len(pages), total))
         if total == 0:
             f.write("## Aucune anomalie\n\n")
