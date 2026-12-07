@@ -5,8 +5,9 @@
    Ce qui change par rapport a la phase 1 :
    - le contact devient un bouton primaire dans le hero (au lieu de liens
      texte disperses) ;
-   - le journal d'exploitation devient une frise (date a gauche, poste
-     cliquable, contexte, technologies en puces) ;
+   - le journal d'exploitation devient une frise : rail vertical d'un pixel,
+     point centre sur la premiere ligne de l'intitule du poste, periode et
+     intitule sur la meme ligne de base, contexte et etiquettes en puces ;
    - les projets deviennent des cartes avec couverture ;
    - le contact de fin de page est regroupe dans un encadre ;
    - la navigation est en police body, lisible sur mobile ;
@@ -558,100 +559,98 @@ code, kbd, pre, samp {
 
 /* Composant partage : la meme frise sur les deux pages.
 
-   Geometrie : un rail vertical d'un pixel a gauche, un point par
-   experience cale sur la ligne de la periode. Le rail se termine sur le
-   dernier point, sans le depasser. Aucun mouvement : la frise est un etat,
-   pas une animation. */
+   Geometrie : un rail vertical d'un pixel a gauche, un point par experience.
+   Le point est centre sur le rail et sur la premiere ligne de l'intitule du
+   poste. Sa position verticale se calcule a partir de --title-line-height :
+   aucune valeur en dur. Aucune animation : la frise est un etat. */
 
 .journal {
-    /* Axe du rail et des points, diametres et reperes de la periode. */
-    --journal-rail: 4px;            /* axe du rail, depuis le bord gauche */
-    --journal-dot: 9px;             /* point des experiences passees */
-    --journal-dot-current: 12px;    /* point du poste en cours */
-    --journal-period-line: 18px;    /* hauteur de ligne de la periode */
-    --journal-item-pad: 1rem;       /* marge haute d'une entree */
-    /* Centre du point : marge haute de l'entree + demi-hauteur de la
-       ligne de la periode. */
-    --journal-dot-center: calc(var(--journal-item-pad) + var(--journal-period-line) / 2);
+    /* Rail et points. */
+    --rail-w: 24px;                 /* largeur de la colonne du rail */
+    --rail-x: 12px;                 /* axe du rail et des points */
+    --dot-size: 10px;               /* diametre du point des postes passes */
+    --title-line-height: 28px;      /* hauteur de ligne de l'intitule */
+    --journal-gap: 32px;            /* espacement vertical entre les entrees */
+    --period-width: 9rem;           /* colonne des dates */
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .journal__item {
-    position: relative;
     display: grid;
-    /* Colonne des dates de largeur fixe : toutes les entrees partagent
-       la meme grille. */
-    grid-template-columns: 32ch minmax(0, 1fr);
-    gap: 0 1.5rem;
-    padding: var(--journal-item-pad) 0;
-    border-bottom: 1px solid var(--rule);
+    /* Rail, puis dates, puis contenu. */
+    grid-template-columns: var(--rail-w) var(--period-width) minmax(0, 1fr);
+    column-gap: 1rem;
+    /* La date et l'intitule partagent la meme ligne de base. */
+    align-items: baseline;
+    padding-bottom: var(--journal-gap);
 }
 
-/* Rail vertical d'un pixel : il relie chaque point au suivant et s'arrete
-   sur le dernier point (le dernier article ne le trace pas). */
-.journal__item::before {
+/* Colonne du rail : elle porte le point et le filet qui relie les entrees. */
+.journal__rail {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    /* La colonne du rail s'aligne sur le haut de la rangee : elle ne
+       participe pas a l'alignement de ligne de base, sinon le point
+       derivait de la premiere ligne de l intitule. */
+    align-self: start;
+    position: relative;
+    display: grid;
+    /* La premiere rangee a la hauteur de l'intitule : le point y est centre. */
+    grid-template-rows: var(--title-line-height) 1fr;
+    align-content: start;
+}
+
+/* Filet d'un pixel, couleur de bordure du theme : il passe par le centre des
+   points, du premier au dernier. Le dernier point ne trace rien. */
+.journal__rail::before {
     content: "";
     position: absolute;
-    left: calc(var(--journal-rail) - 0.5px);
-    top: var(--journal-dot-center);
-    bottom: calc(-1 * (var(--journal-item-pad) + var(--journal-period-line) / 2 + 1px));
+    left: var(--rail-x);
+    top: calc(var(--title-line-height) / 2);
+    bottom: calc(-1 * (var(--journal-gap) + var(--title-line-height) / 2));
     width: 1px;
     background: var(--rule-strong);
 }
 
-.journal__item:last-child::before {
+.journal__item:last-child .journal__rail::before {
     display: none;
 }
 
-/* Le point precede la periode. Le bloc impose la hauteur de ligne de la
-   periode : le point se cale sur elle et non sur celle du texte courant. */
-.journal__date {
-    position: relative;
-    padding-left: 1.25rem;
-    font-size: 0.75rem;
-    line-height: 1.5;
-}
-
-/* Point vide des experiences passees : un cercle de deux pixels, l'interieur
-   reprend la couleur du fond, le trace utilise la couleur de bordure du
-   theme. Le point est centre sur le rail et cale sur la ligne de la periode. */
+/* Point : centre sur le rail, centre sur la premiere ligne de l'intitule. */
 .journal__dot {
-    position: absolute;
-    left: var(--journal-rail);
-    top: calc(var(--journal-period-line) / 2);
-    width: var(--journal-dot);
-    height: var(--journal-dot);
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: center;
+    align-self: center;
+    width: var(--dot-size);
+    height: var(--dot-size);
     border: 2px solid var(--rule-strong);
     border-radius: 50%;
     background: var(--paper);
-    transform: translate(-50%, -50%);
 }
 
-/* Poste en cours : point plein, accent vert-de-gris, legerement plus grand
-   que les autres. */
+/* Poste en cours : point plein accent vert-de-gris, un peu plus grand, avec
+   un anneau de la couleur du fond qui le detache du rail. */
+.journal__item--ongoing {
+    --dot-size: 12px;
+}
+
 .journal__item--ongoing .journal__dot {
-    width: var(--journal-dot-current);
-    height: var(--journal-dot-current);
     border-color: var(--signal);
     background: var(--signal);
+    box-shadow: 0 0 0 3px var(--paper);
 }
 
-.journal__period {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.5;
-    color: var(--muted);
-}
-
-.journal__main {
+/* Intitule du poste. */
+.journal__head {
+    grid-column: 3;
+    grid-row: 1;
     min-width: 0;
 }
 
-/* Intitule et badge sur la meme ligne ; le badge reste a droite tant
-   qu il y a la place, sinon il passe sous l intitule, aligne a gauche. */
-.journal__role {
+.journal__title {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -660,49 +659,69 @@ code, kbd, pre, samp {
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.25rem;
-    line-height: 1.35;
+    line-height: var(--title-line-height);
 }
 
 .journal__role__text {
-    margin-right: auto;
     min-width: 0;
 }
 
-.journal__role .badge {
-    flex: none;
-}
-
-.journal__role a {
+/* Le lien garde sa ligne de texte : la zone tactile est agrandie par une
+   pseudo-boite, sans modifier la position du texte ni celle du point. */
+.journal__title a {
+    position: relative;
     color: inherit;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
 }
 
-.journal__role a:hover {
+.journal__title a::after {
+    content: "";
+    position: absolute;
+    /* Zone tactile de 45 px : la zone cliquable deborde vers le haut, ou
+       l espace libre est grand, et de 4 px vers le bas seulement. */
+    inset: -0.875rem 0 -0.25rem;
+}
+
+.journal__title a:hover {
     color: var(--signal);
     background: transparent;
 }
 
-/* Poste anterieur : secondaire, sans lien. */
+/* Poste anterieur : meme entree, texte secondaire. */
 .journal__role--past {
+    margin: 0.25rem 0 0;
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.5;
     color: var(--muted);
-    margin-top: 0.25rem;
+}
+
+/* Periode : monospace, taille reduite, chiffres a chasse fixe. */
+.journal__period {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
 }
 
 .journal__ctx {
+    grid-column: 3;
+    grid-row: 2;
+    margin: 0.5rem 0 0;
     color: var(--muted);
     font-size: 1rem;
     line-height: 1.6;
-    margin: 0.25rem 0 0;
     max-width: 60ch;
 }
 
 .journal__meta {
+    grid-column: 3;
+    grid-row: 3;
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -1246,12 +1265,6 @@ code, kbd, pre, samp {
         min-width: 40px;
     }
 
-    /* Sur petit ecran la periode passe au-dessus de l intitule ; le
-       point et le filet vertical sont conserves. */
-    .journal__item {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.25rem;
-    }
 
     .console__row {
         grid-template-columns: minmax(0, 1fr);
@@ -1371,3 +1384,42 @@ code, kbd, pre, samp {
         max-width: 100%;
     }
 }
+
+/* --- Frise : variante mobile (moins de 768 px) ------------------------- */
+
+@media screen and (max-width: 767px) {
+    .journal {
+        --rail-w: 20px;
+        --rail-x: 10px;
+        --journal-gap: 24px;
+    }
+
+    .journal__item {
+        /* Rail puis contenu : l intitule passe en tete, la periode suit. */
+        grid-template-columns: var(--rail-w) minmax(0, 1fr);
+        column-gap: 0.75rem;
+        align-items: start;
+    }
+
+    .journal__head {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .journal__period {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 0.5rem;
+    }
+
+    .journal__ctx {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .journal__meta {
+        grid-column: 2;
+        grid-row: 4;
+    }
+}
+
