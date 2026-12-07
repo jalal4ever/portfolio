@@ -34,23 +34,18 @@
   {{- partial "extend_post_content.html" . }}
 
   <footer class="article__footer">
-    {{- /* Liste complete des etiquettes de la fiche. Les pages qui n'ont
-           pas de liste dediee gardent leurs etiquettes de taxonomie. */ -}}
+    {{- /* Liste complete des etiquettes de la fiche, en texte simple : les
+           pages de taxonomie restent publiees et accessibles par leur URL,
+           mais aucune etiquette ne renvoie vers elles. */ -}}
     {{- $labels := .Params.etiquettes }}
     <div class="tags">
       {{- if $labels }}
       {{- range $labels }}
-      {{- $label := . }}
-      {{- $term := site.GetPage (printf "/tags/%s" (urlize $label)) }}
-      {{- with $term }}
-      <a class="chip" href="{{ .RelPermalink }}">{{ $label }}</a>
-      {{- else }}
-      <span class="chip">{{ $label }}</span>
-      {{- end }}
+      <span class="chip">{{ . }}</span>
       {{- end }}
       {{- else }}
       {{- range .GetTerms "tags" }}
-      <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+      <span class="chip">{{ .LinkTitle }}</span>
       {{- end }}
       {{- end }}
     </div>

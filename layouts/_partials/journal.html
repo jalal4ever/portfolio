@@ -35,16 +35,12 @@
             {{- with $ctx }}<p class="journal__ctx">{{ . }}</p>{{ end }}
             <div class="journal__meta">
                 {{- /* Etiquettes de la frise : huit au maximum, dans l ordre
-                       donne par le front matter (etiquettes). */ -}}
+                       donne par le front matter (etiquettes). Elles sont du
+                       texte simple : aucune etiquette ne renvoie vers une
+                       page de taxonomie. */ -}}
                 {{- $labels := $page.Params.etiquettes | default (slice) }}
                 {{- range first 8 $labels }}
-                {{- $label := . }}
-                {{- $term := site.GetPage (printf "/tags/%s" (urlize $label)) }}
-                {{- with $term }}
-                <a class="chip" href="{{ .RelPermalink }}">{{ $label }}</a>
-                {{- else }}
-                <span class="chip">{{ $label }}</span>
-                {{- end }}
+                <span class="chip">{{ . }}</span>
                 {{- end }}
             </div>
         </div>

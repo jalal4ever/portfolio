@@ -104,7 +104,7 @@
       <span class="entry__date">{{ . }}</span>
       {{- end }}
       {{- range .GetTerms "tags" }}
-      <a class="chip" href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+      <span class="chip">{{ .LinkTitle }}</span>
       {{- end }}
     </div>
   </footer>
