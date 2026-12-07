@@ -1,10 +1,10 @@
 ---
 title: "Refonte de la supervision"
-description: "Refonte complète de la supervision autour de Zabbix, Grafana et Uptime Kuma ; plateforme validée, migration d'environ 270 équipements en cours."
-# Date technique : date de publication de la fiche. La date de debut reste
-# a confirmer : le marqueur est visible dans la page et bloque la production.
-date: 2026-12-06
-dateString: "[À COMPLÉTER : mois et année de début], en cours"
+description: "Refonte complète de la supervision autour de Zabbix, Grafana et Uptime Kuma depuis octobre 2026 ; plateforme validée, migration d'environ 270 équipements en cours."
+# Periode confirmee : la refonte a demarre en octobre 2026 et est en cours. La
+# date du front matter est le debut du projet.
+date: 2026-10-01
+dateString: "Depuis octobre 2026, en cours"
 draft: false
 tags: ["Zabbix", "Grafana", "Uptime Kuma", "Supervision"]
 showToc: false
