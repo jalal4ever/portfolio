@@ -19,13 +19,58 @@
    ========================================================================== */
 
 :root {
-    --gap: 24px;
-    --content-gap: 20px;
+    /* Echelle d'espacement : la seule source de valeurs d'espacement du
+       site. Tout espacement passe par l'une de ces neuf variables. */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+    --space-64: 64px;
+    --space-96: 96px;
+
+    /* Alias de compatibilite pour le theme PaperMod, qui lit --gap et
+       --content-gap : ils pointent sur un pas de l'echelle. */
+    --gap: var(--space-24);
+    --content-gap: var(--space-24);
+
+    /* Conteneur : 1120 px de contenu au maximum, marges laterales
+       variables selon la largeur (16 px sous 640, 24 px jusqu'a 1024,
+       32 px au-dela). */
+    --container-max: 1120px;
+    --container-pad: var(--space-16);
+
+    /* Rythme vertical : 64 px entre les sections sur desktop, 48 px sur
+       mobile ; 16 a 24 px entre un titre de section et son contenu. */
+    --section-gap: var(--space-64);
+    --section-title-gap: var(--space-24);
+
+    /* Distance entre le bandeau collant et le haut de chaque page :
+       identique sur toutes les pages. */
+    --page-offset: var(--space-48);
+
+    /* Longueur de ligne : environ 70 caracteres (chasse moyenne de 7 px
+       a 16 px). */
+    --measure: 52ch;
+    --measure-wide: 60ch;
+    --measure-lede: 62ch;
+    --measure-narrow: 56ch;
+    --measure-article: 760px;
+
+    /* Metriques de composants (ni espacement ni texte) : cible tactile,
+       filet d'un pixel, rayons. */
+    --size-touch: 44px;
+    --size-menu: 72px;
+    --hairline: 1px;
+    --radius: 4px;
+    --radius-sm: 2px;
+
     --nav-width: 1120px;
-    --main-width: 1080px;
+    --main-width: 1120px;
     --header-height: 64px;
     --footer-height: 64px;
-    --radius: 4px;
 
     /* Palette unique des deux themes : fond, surface, texte principal,
        texte secondaire, bordure, accent, accent au survol, focus. */
@@ -62,6 +107,18 @@
     --code-bg: #e9ebe7;
     --border: var(--rule);
     color-scheme: light;
+}
+
+@media screen and (min-width: 640px) {
+    :root {
+        --container-pad: var(--space-24);
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    :root {
+        --container-pad: var(--space-32);
+    }
 }
 
 :root[data-theme="dark"] {
@@ -155,7 +212,7 @@ a:active {
 :focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
 }
 
 code, kbd, pre, samp {
@@ -166,10 +223,10 @@ code, kbd, pre, samp {
 /* Lien d'evitement : visible des la premiere tabulation. */
 .skip-link {
     position: absolute;
-    left: -9999px;
+    left: -9999px; /* hors ecran : technique, pas un espacement */
     top: 0;
     z-index: 10000;
-    padding: 12px 18px;
+    padding: var(--space-12) var(--space-16);
     background: var(--signal);
     color: var(--signal-ink);
     font-family: var(--font-mono);
@@ -178,8 +235,8 @@ code, kbd, pre, samp {
 }
 
 .skip-link:focus {
-    left: 12px;
-    top: 12px;
+    left: var(--space-12);
+    top: var(--space-12);
 }
 
 /* --- En-tete ---------------------------------------------------------- */
@@ -193,18 +250,20 @@ code, kbd, pre, samp {
     z-index: 9999;
     height: var(--header-height);
     background: var(--paper);
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--hairline) solid var(--rule);
 }
 
 .header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--gap);
+    gap: var(--space-24);
     height: 100%;
-    max-width: calc(var(--nav-width) + var(--gap) * 2);
+    /* Meme conteneur que le contenu : le nom du site et les liens sont
+       alignes sur les colonnes du texte. */
+    max-width: calc(var(--container-max) + var(--container-pad) * 2);
     margin: 0 auto;
-    padding: 0 var(--gap);
+    padding: 0 var(--container-pad);
 }
 
 /* Nom a gauche : lien vers l'accueil, sans logo ni icone. */
@@ -229,7 +288,7 @@ code, kbd, pre, samp {
 .header__right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-8);
 }
 
 /* Liens du menu : texte secondaire au repos, texte principal au survol.
@@ -242,7 +301,7 @@ code, kbd, pre, samp {
 }
 
 .header__list {
-    gap: 4px;
+    gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -251,8 +310,8 @@ code, kbd, pre, samp {
 .header__link {
     display: inline-flex;
     align-items: center;
-    height: 44px;
-    padding: 0 8px;
+    height: var(--size-touch);
+    padding: 0 var(--space-8);
     font-family: var(--font-body);
     font-size: 0.95rem;
     color: var(--muted);
@@ -278,18 +337,18 @@ code, kbd, pre, samp {
 .header__actions {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--space-4);
 }
 
 .header__cv {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 44px;
-    min-width: 44px;
-    padding: 0 16px;
-    margin-right: 4px;
-    border: 1px solid var(--rule-strong);
+    height: var(--size-touch);
+    min-width: var(--size-touch);
+    padding: 0 var(--space-16);
+    margin-right: var(--space-4);
+    border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--radius);
     background: transparent;
     color: var(--ink);
@@ -310,8 +369,8 @@ code, kbd, pre, samp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: var(--size-touch);
+    height: var(--size-touch);
     padding: 0;
     border: 0;
     background: transparent;
@@ -363,7 +422,6 @@ code, kbd, pre, samp {
     position: absolute;
     width: 1px;
     height: 1px;
-    margin: -1px;
     padding: 0;
     overflow: hidden;
     clip-path: inset(50%);
@@ -391,11 +449,16 @@ code, kbd, pre, samp {
 @media screen and (max-width: 767px) {
     :root {
         --header-height: 56px;
+        /* Rythme mobile : 48 px entre les sections, 16 px entre un titre
+           de section et son contenu. */
+        --section-gap: var(--space-48);
+        --section-title-gap: var(--space-16);
+        --page-offset: var(--space-32);
     }
 
     .header__inner {
-        gap: 12px;
-        padding: 0 16px;
+        gap: var(--space-12);
+        padding: 0 var(--container-pad);
     }
 
     /* Sur mobile : nom a gauche, bouton de theme et bouton Menu a droite. */
@@ -412,10 +475,10 @@ code, kbd, pre, samp {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        height: 44px;
-        min-width: 72px;
-        padding: 0 12px;
-        border: 1px solid var(--rule-strong);
+        height: var(--size-touch);
+        min-width: var(--size-menu);
+        padding: 0 var(--space-12);
+        border: var(--hairline) solid var(--rule-strong);
         border-radius: var(--radius);
         background: transparent;
         color: var(--ink);
@@ -434,11 +497,11 @@ code, kbd, pre, samp {
        sticky, le panneau s'ancre sur sa bordure basse. */
     .header__panel {
         position: absolute;
-        top: calc(100% + 1px);
+        top: calc(100% + var(--hairline));
         left: 0;
         right: 0;
         background: var(--paper);
-        border-bottom: 1px solid var(--rule);
+        border-bottom: var(--hairline) solid var(--rule);
     }
 
     /* Entrees en pleine largeur, une par ligne, 48 px de haut, separees
@@ -446,9 +509,9 @@ code, kbd, pre, samp {
     .header__panel-link {
         display: flex;
         align-items: center;
-        height: 48px;
-        padding: 0 var(--gap);
-        border-top: 1px solid var(--rule);
+        height: var(--space-48);
+        padding: 0 var(--space-24);
+        border-top: var(--hairline) solid var(--rule);
         color: var(--muted);
         font-size: 1rem;
         text-decoration: none;
@@ -476,9 +539,9 @@ code, kbd, pre, samp {
         display: flex;
         align-items: center;
         justify-content: center;
-        height: 44px;
-        margin: 12px var(--gap);
-        border: 1px solid var(--rule-strong);
+        height: var(--size-touch);
+        margin: 12px var(--space-24);
+        border: var(--hairline) solid var(--rule-strong);
         border-radius: var(--radius);
         color: var(--ink);
         font-size: 0.9375rem;
@@ -503,16 +566,18 @@ code, kbd, pre, samp {
 /* --- Zone de contenu -------------------------------------------------- */
 
 .main {
-    max-width: var(--main-width);
-    /* Le bandeau est sticky : il occupe le flux. Le decalage du contenu
-       reste identique a celui de l'ancien bandeau fixe. */
-    padding-top: calc(var(--gap) * 2);
-    padding-bottom: calc(var(--gap) * 3);
+    /* Conteneur unique du site : 1120 px de contenu au maximum, marges
+       laterales variables (16 / 24 / 32 px). Le bandeau est sticky : il
+       occupe le flux, et le haut de chaque page commence a la meme
+       distance sous le bandeau. */
+    max-width: calc(var(--container-max) + var(--container-pad) * 2);
+    margin: 0 auto;
+    padding: var(--page-offset) var(--container-pad) var(--space-96);
 }
 
 .post-content {
     font-size: 1rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 var(--space-24);
 }
 
 .entry-content {
@@ -531,7 +596,7 @@ code, kbd, pre, samp {
 .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: var(--space-12);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -541,10 +606,10 @@ code, kbd, pre, samp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    min-width: 44px;
-    padding: 11px 20px;
-    border: 1px solid var(--signal);
+    min-height: var(--size-touch);
+    min-width: var(--size-touch);
+    padding: var(--space-12) var(--space-24);
+    border: var(--hairline) solid var(--signal);
     border-radius: var(--radius);
     background: var(--signal);
     color: var(--signal-ink);
@@ -587,10 +652,10 @@ code, kbd, pre, samp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    min-width: 44px;
-    padding: 2px 10px;
-    border: 1px solid var(--rule);
+    min-height: var(--space-32);
+    min-width: var(--size-touch);
+    padding: var(--space-4) var(--space-12);
+    border: var(--hairline) solid var(--rule);
     border-radius: 999px;
     background: transparent;
     color: var(--muted);
@@ -617,10 +682,10 @@ code, kbd, pre, samp {
 .badge {
     display: inline-flex;
     align-items: center;
-    min-height: 24px;
-    padding: 2px 8px;
-    border: 1px solid var(--signal);
-    border-radius: 2px;
+    min-height: var(--space-24);
+    padding: var(--space-4) var(--space-8);
+    border: var(--hairline) solid var(--signal);
+    border-radius: var(--radius-sm);
     color: var(--signal);
     font-family: var(--font-mono);
     font-size: 0.625rem;
@@ -633,16 +698,16 @@ code, kbd, pre, samp {
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: calc(var(--gap) * 2);
+    gap: var(--space-48);
     align-items: start;
-    padding-bottom: calc(var(--gap) * 2);
-    border-bottom: 1px solid var(--rule);
+    padding-bottom: var(--space-48);
+    border-bottom: var(--hairline) solid var(--rule);
 }
 
 .hero__name {
     font-size: clamp(2.5rem, 6vw, 3.5rem);
     line-height: 1.04;
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--space-12);
 }
 
 /* Accroche : une seule phrase-souris, lisible jusqu'a 60 caracteres. */
@@ -652,8 +717,8 @@ code, kbd, pre, samp {
     font-weight: 500;
     line-height: 1.5;
     color: var(--ink);
-    margin: 0 0 1rem;
-    max-width: 62ch;
+    margin: 0 0 var(--space-16);
+    max-width: var(--measure-lede);
 }
 
 /* Le role ouvre l accroche : meme accent que l ancien sur-titre. */
@@ -663,8 +728,8 @@ code, kbd, pre, samp {
 
 .hero__text {
     color: var(--muted);
-    max-width: 60ch;
-    margin: 0 0 1.5rem;
+    max-width: var(--measure-wide);
+    margin: 0 0 var(--space-24);
 }
 
 /* Portrait : la photo seule, recadree en cercle, avec au plus un filet
@@ -682,16 +747,16 @@ code, kbd, pre, samp {
     height: 200px;
     object-fit: cover;
     border-radius: 50%;
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
 }
 
 /* --- Accueil : console de poste (signature) ---------------------------- */
 
 .console {
-    margin: calc(var(--gap) * 1.5) 0;
+    margin: var(--space-32) 0;
     background: var(--console-bg);
     border-radius: var(--radius);
-    border: 1px solid var(--console-edge);
+    border: var(--hairline) solid var(--console-edge);
     overflow: hidden;
 }
 
@@ -700,12 +765,12 @@ code, kbd, pre, samp {
     font-size: 0.75rem;
     color: var(--console-muted);
     background: var(--console-bar);
-    border-bottom: 1px solid var(--console-edge);
-    padding: 0.5rem 1.25rem;
+    border-bottom: var(--hairline) solid var(--console-edge);
+    padding: var(--space-8) var(--space-24);
     margin: 0;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--space-8);
 }
 
 .console__bar::before {
@@ -732,7 +797,7 @@ code, kbd, pre, samp {
 
 .console__body {
     margin: 0;
-    padding: 1rem 1.25rem 1.25rem;
+    padding: var(--space-16) var(--space-24) var(--space-24);
     font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.75;
@@ -742,7 +807,7 @@ code, kbd, pre, samp {
 .console__row {
     display: grid;
     grid-template-columns: 13ch minmax(0, 1fr);
-    gap: 0 1rem;
+    gap: 0 var(--space-16);
 }
 
 .console__key {
@@ -763,8 +828,8 @@ code, kbd, pre, samp {
 .console__val a {
     color: var(--console-key);
     text-decoration: none;
-    border-bottom: 1px dotted var(--console-key);
-    min-height: 44px;
+    border-bottom: var(--hairline) dotted var(--console-key);
+    min-height: var(--size-touch);
     display: inline-flex;
     align-items: center;
 }
@@ -777,16 +842,20 @@ code, kbd, pre, samp {
 /* --- Accueil : sections ------------------------------------------------ */
 
 .section {
-    padding-top: calc(var(--gap) * 2);
-    margin-top: calc(var(--gap) + 16px);
-    border-top: 1px solid var(--rule);
+    /* Rythme vertical commun a toutes les pages : 64 px entre deux
+       sections (48 px sur mobile), puis l'espacement du titre de
+       section a son contenu. */
+    margin-top: var(--section-gap);
+    padding-top: var(--section-title-gap);
+    border-top: var(--hairline) solid var(--rule);
 }
 
 .section__head {
     display: flex;
     align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+    gap: var(--space-16);
+    /* Entre le titre de section et son contenu. */
+    margin-bottom: var(--section-title-gap);
 }
 
 .section__eyebrow {
@@ -806,7 +875,7 @@ code, kbd, pre, samp {
 }
 
 .section__more {
-    margin: 1.5rem 0 0;
+    margin: var(--space-24) 0 0;
     font-family: var(--font-mono);
     font-size: 0.875rem;
 }
@@ -814,7 +883,7 @@ code, kbd, pre, samp {
 .section__more a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--size-touch);
 }
 
 /* --- Journal d'exploitation (accueil et page Experiences) ------------- */
@@ -843,7 +912,7 @@ code, kbd, pre, samp {
     display: grid;
     /* Rail, puis dates, puis contenu. */
     grid-template-columns: var(--rail-w) var(--period-width) minmax(0, 1fr);
-    column-gap: 1rem;
+    column-gap: var(--space-16);
     /* La date et l'intitule partagent la meme ligne de base. */
     align-items: baseline;
     padding-bottom: var(--journal-gap);
@@ -872,7 +941,7 @@ code, kbd, pre, samp {
     left: var(--rail-x);
     top: calc(var(--title-line-height) / 2);
     bottom: calc(-1 * (var(--journal-gap) + var(--title-line-height) / 2));
-    width: 1px;
+    width: var(--hairline);
     background: var(--rule-strong);
 }
 
@@ -916,7 +985,7 @@ code, kbd, pre, samp {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 0.75rem;
+    gap: 0 var(--space-12);
     margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
@@ -941,7 +1010,7 @@ code, kbd, pre, samp {
     position: absolute;
     /* Zone tactile de 45 px : la zone cliquable deborde vers le haut, ou
        l espace libre est grand, et de 4 px vers le bas seulement. */
-    inset: -0.875rem 0 -0.25rem;
+    inset: calc(-1 * var(--space-12)) 0 calc(-1 * var(--space-4));
 }
 
 .journal__title a:hover {
@@ -951,7 +1020,7 @@ code, kbd, pre, samp {
 
 /* Poste anterieur : meme entree, texte secondaire. */
 .journal__role--past {
-    margin: 0.25rem 0 0;
+    margin: var(--space-4) 0 0;
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 1rem;
@@ -974,11 +1043,11 @@ code, kbd, pre, samp {
 .journal__ctx {
     grid-column: 3;
     grid-row: 2;
-    margin: 0.5rem 0 0;
+    margin: var(--space-8) 0 0;
     color: var(--muted);
     font-size: 1rem;
     line-height: 1.6;
-    max-width: 60ch;
+    max-width: var(--measure-wide);
 }
 
 .journal__meta {
@@ -986,9 +1055,9 @@ code, kbd, pre, samp {
     grid-row: 3;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-8);
     align-items: center;
-    margin-top: 1rem;
+    margin-top: var(--space-16);
 }
 
 /* --- Accueil : cartes projets ------------------------------------------ */
@@ -996,7 +1065,7 @@ code, kbd, pre, samp {
 .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap);
+    gap: var(--space-24);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -1006,7 +1075,7 @@ code, kbd, pre, samp {
     display: flex;
     flex-direction: column;
     background: var(--surface);
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     overflow: hidden;
     transition: border-color 0.15s ease, transform 0.15s ease;
@@ -1038,8 +1107,8 @@ code, kbd, pre, samp {
 .card__body {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem 1.25rem;
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-24) var(--space-24);
     flex: 1;
 }
 
@@ -1062,7 +1131,7 @@ code, kbd, pre, samp {
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--size-touch);
 }
 
 .card__title a:hover {
@@ -1080,28 +1149,28 @@ code, kbd, pre, samp {
 
 .contact {
     background: var(--surface);
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
     border-left: 3px solid var(--signal);
     border-radius: var(--radius);
-    padding: 1.5rem 1.75rem;
+    padding: var(--space-24) var(--space-32);
 }
 
 .contact__text {
     color: var(--muted);
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-16);
 }
 
 /* --- Listes de section (experiences, projets, tags) ------------------------ */
 
 .page-header {
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: calc(var(--gap) * 1.5);
-    padding-bottom: 0.75rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    margin-bottom: var(--space-32);
+    padding-bottom: var(--space-12);
 }
 
 .page-header h1 {
     font-size: 2.25rem;
-    margin: 0.25rem 0 0;
+    margin: var(--space-4) 0 0;
 }
 
 .breadcrumbs {
@@ -1115,7 +1184,7 @@ code, kbd, pre, samp {
 .breadcrumbs a {
     color: var(--muted);
     text-decoration: none;
-    min-height: 44px;
+    min-height: var(--size-touch);
     display: inline-flex;
     align-items: center;
 }
@@ -1127,15 +1196,15 @@ code, kbd, pre, samp {
 
 .post-description {
     color: var(--muted);
-    max-width: 62ch;
+    max-width: var(--measure-lede);
 }
 
 .post-entry {
     background: var(--surface);
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
+    padding: var(--space-24);
+    margin-bottom: var(--space-16);
     position: relative;
     transition: border-color 0.15s ease, transform 0.15s ease;
 }
@@ -1153,7 +1222,7 @@ code, kbd, pre, samp {
 .post-entry .entry-header h2 {
     font-size: 1.25rem;
     line-height: 1.3;
-    margin: 0 0 0.5rem;
+    margin: 0 0 var(--space-8);
 }
 
 .post-entry .entry-link {
@@ -1166,7 +1235,7 @@ code, kbd, pre, samp {
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--size-touch);
 }
 
 .post-entry:hover .entry-title-link,
@@ -1183,9 +1252,9 @@ code, kbd, pre, samp {
 /* Visuels de couverture : hauteur bornee, cadrage cover, pour une lecture
    en liste qui reste sobre. */
 .post-entry .entry-cover {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-16);
     overflow: hidden;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
     background: var(--surface);
 }
 
@@ -1204,7 +1273,7 @@ code, kbd, pre, samp {
 .entry__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-8);
     align-items: center;
 }
 
@@ -1217,7 +1286,7 @@ code, kbd, pre, samp {
 .tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-8);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.04em;
@@ -1227,10 +1296,10 @@ code, kbd, pre, samp {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    min-width: 44px;
-    padding: 2px 10px;
-    border: 1px solid var(--rule);
+    min-height: var(--space-32);
+    min-width: var(--size-touch);
+    padding: var(--space-4) var(--space-12);
+    border: var(--hairline) solid var(--rule);
     border-radius: 999px;
     color: var(--muted);
     text-decoration: none;
@@ -1238,21 +1307,21 @@ code, kbd, pre, samp {
 }
 
 .tag-entry {
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-8);
 }
 
 /* --- Bloc certifications (fin de la page Experiences) ------------------ */
 
 /* Registre sobre : filets 1 px, intitules en display, mention en mono. */
 .certs {
-    margin-top: calc(var(--gap) * 2);
-    padding-top: calc(var(--gap) * 1.5);
-    border-top: 1px solid var(--rule);
+    margin-top: var(--space-48);
+    padding-top: var(--space-32);
+    border-top: var(--hairline) solid var(--rule);
 }
 
 .certs__title {
     font-size: 1.75rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 var(--space-24);
 }
 
 .certs__list {
@@ -1264,10 +1333,10 @@ code, kbd, pre, samp {
 .certs__item {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.25rem 1.5rem;
+    gap: var(--space-4) var(--space-24);
     align-items: baseline;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rule);
+    padding: var(--space-12) 0;
+    border-bottom: var(--hairline) solid var(--rule);
 }
 
 .certs__name {
@@ -1276,7 +1345,7 @@ code, kbd, pre, samp {
     font-size: 1rem;
     line-height: 1.4;
     margin: 0;
-    max-width: 56ch;
+    max-width: var(--measure-narrow);
 }
 
 .certs__meta {
@@ -1292,14 +1361,14 @@ code, kbd, pre, samp {
 /* --- Fiche (experience, projet) ------------------------------------------- */
 
 .article {
-    max-width: 760px;
-    padding-top: calc(var(--gap) * 1.5);
+    max-width: var(--measure-article);
+    padding-top: var(--space-32);
 }
 
 .article__title {
     font-size: clamp(1.75rem, 4vw, 2.25rem);
     line-height: 1.2;
-    margin: 0.25rem 0 0.75rem;
+    margin: var(--space-4) 0 var(--space-12);
 }
 
 /* Sur-titre de l employeur : un paragraphe, pas un titre — la hierarchie
@@ -1309,7 +1378,7 @@ code, kbd, pre, samp {
     font-weight: 600;
     font-size: 1.25rem;
     line-height: 1.35;
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--space-12);
 }
 
 .article__org a {
@@ -1325,20 +1394,20 @@ code, kbd, pre, samp {
 .article__desc {
     color: var(--muted);
     font-size: 1rem;
-    margin: 0 0 0.75rem;
-    max-width: 52ch;
+    margin: 0 0 var(--space-12);
+    max-width: var(--measure);
 }
 
 .article__meta {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--muted);
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-24);
 }
 
 .article .entry-cover {
-    margin: 0 0 2rem;
-    border: 1px solid var(--rule);
+    margin: 0 0 var(--space-32);
+    border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--surface);
@@ -1358,50 +1427,54 @@ code, kbd, pre, samp {
 .article__content p,
 .article__content ul,
 .article__content ol {
-    max-width: 52ch;
+    max-width: var(--measure);
 }
 
 .article__content h2 {
     font-size: 1.5rem;
-    margin: 2.25rem 0 1rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
+    margin: var(--space-32) 0 var(--space-16);
+    padding-top: var(--space-24);
+    border-top: var(--hairline) solid var(--rule);
 }
 
 .article__content h3 {
     font-size: 1.25rem;
-    margin: 1.75rem 0 0.5rem;
+    margin: var(--space-32) 0 var(--space-8);
 }
 
 .article__content ul {
-    padding-left: 1.25rem;
+    padding-left: var(--space-24);
 }
 
 .article__content li {
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-8);
 }
 
 .article__footer {
-    margin-top: 2.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
+    margin-top: var(--space-32);
+    padding-top: var(--space-24);
+    border-top: var(--hairline) solid var(--rule);
 }
 
 /* --- Pied de page --------------------------------------------------------- */
 
 .footer {
-    border-top: 1px solid var(--rule);
+    /* Meme conteneur que le contenu : le pied de page s'aligne sur la
+       meme grille. */
+    max-width: calc(var(--container-max) + var(--container-pad) * 2);
+    margin: 0 auto;
+    padding: var(--space-24) var(--container-pad);
+    border-top: var(--hairline) solid var(--rule);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     color: var(--muted);
-    padding: 1.25rem 0;
 }
 
 .footer a {
     color: var(--muted);
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--size-touch);
 }
 
 .footer a:hover {
@@ -1410,12 +1483,12 @@ code, kbd, pre, samp {
 }
 
 .top-link {
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
-    min-width: 44px;
-    min-height: 44px;
+    min-width: var(--size-touch);
+    min-height: var(--size-touch);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1424,15 +1497,15 @@ code, kbd, pre, samp {
 /* --- Recherche ------------------------------------------------------------- */
 
 .searchbox input {
-    border: 1px solid var(--rule-strong);
+    border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font-mono);
     font-size: 1rem;
-    padding: 0.75rem 1rem;
+    padding: var(--space-12) var(--space-16);
     width: 100%;
-    min-height: 44px;
+    min-height: var(--size-touch);
 }
 
 /* Le focus reste visible au clavier : contour + halo, jamais neutralise. */
@@ -1445,13 +1518,13 @@ code, kbd, pre, samp {
 
 .searchResults {
     list-style: none;
-    margin: 1rem 0 0;
+    margin: var(--space-16) 0 0;
     padding: 0;
 }
 
 .searchResults li {
-    border-bottom: 1px solid var(--rule);
-    padding: 0.75rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+    padding: var(--space-12) 0;
 }
 
 .searchResults li a {
@@ -1461,7 +1534,7 @@ code, kbd, pre, samp {
     font-weight: 600;
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--size-touch);
 }
 
 .searchResults li a:hover {
@@ -1497,17 +1570,13 @@ code, kbd, pre, samp {
         font-size: 16px;
     }
 
-    .main {
-        padding-top: calc(var(--gap) + 8px);
-    }
-
 
     .console__row {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .console__key {
-        margin-top: 0.5rem;
+        margin-top: var(--space-8);
     }
 
     .cards {
@@ -1564,19 +1633,27 @@ code, kbd, pre, samp {
     .footer a,
     .top-link,
     .breadcrumbs a {
-        min-height: 44px;
+        min-height: var(--size-touch);
     }
 
     .chip,
-    .tags a {
-        min-height: 44px;
+    .tags a,
+    .terms-tags a {
+        min-height: var(--size-touch);
+    }
+
+    /* Les pastilles de la page /tags/ viennent du theme : leur texte est
+       centre sur une cible de 44 px. */
+    .terms-tags a {
+        display: inline-flex;
+        align-items: center;
     }
 
     /* Le sur-titre de l employeur reste une cible tactile de 44 px. */
     .article__org a {
         display: inline-flex;
         align-items: center;
-        min-height: 44px;
+        min-height: var(--size-touch);
     }
 }
 
@@ -1635,7 +1712,7 @@ code, kbd, pre, samp {
     .journal__item {
         /* Rail puis contenu : l intitule passe en tete, la periode suit. */
         grid-template-columns: var(--rail-w) minmax(0, 1fr);
-        column-gap: 0.75rem;
+        column-gap: var(--space-12);
         align-items: start;
     }
 
@@ -1647,7 +1724,7 @@ code, kbd, pre, samp {
     .journal__period {
         grid-column: 2;
         grid-row: 2;
-        margin-top: 0.5rem;
+        margin-top: var(--space-8);
     }
 
     .journal__ctx {

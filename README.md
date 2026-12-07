@@ -48,6 +48,7 @@ scripts/generate-csp.py  regeneration des hachages de la CSP
 scripts/check-csp.py      controle de coherence de la CSP (execute a chaque build)
 scripts/check-technologies.py  controle des technologies (execute a chaque build)
 scripts/check-placeholders.py  garde-fou de contenu : aucun marqueur publie (production)
+scripts/check-responsive.py  controle responsive systematique (outil local, hors build)
 netlify.toml             build, en-tetes de securite, redirections
 ```
 
@@ -183,6 +184,39 @@ CONTEXT=deploy-preview python3 scripts/check-placeholders.py public   # non bloq
 Pour republier une page mise en brouillon (`draft: true`), corriger son
 contenu puis repasser `draft: false` : la page redevient automatiquement
 visible dans le sitemap, l'index de recherche et les listes.
+
+## Controle responsive systematique
+
+`scripts/check-responsive.py` est un **outil de developpement** : il n'est pas
+execute par le build Netlify et ne modifie rien. Il sert a verifier, page par
+page, que la mise en page tient sur toutes les largeurs et dans les deux themes.
+
+Pour chaque page publiee, il controle :
+
+* les largeurs **320, 360, 390, 414, 768, 1024, 1280, 1440 et 1920 px**, plus le
+  mode paysage mobile **844 x 390**, en theme clair et en theme sombre ;
+* un **zoom a 200 % a 1280 px** (equivalent a 640 px de largeur utile) ;
+* l'absence de **debordement horizontal** ;
+* l'absence de **texte coupe ou masque** ;
+* l'absence de **chevauchement** entre elements visibles ;
+* des **cibles tactiles d'au moins 44 px** en pointeur grossier ;
+* un **corps de texte d'au moins 16 px** ;
+* des **images non deformees** (ratio affiche = ratio reel) ;
+* un **menu mobile** qui s'ouvre et se ferme sans chevauchement.
+
+Il produit un rapport Markdown (une section par page), un rapport JSON et une
+**planche de captures par page** (toutes les largeurs cote a cote).
+
+```bash
+# toutes les pages, toutes les largeurs, avec les planches de captures
+python3 scripts/check-responsive.py public --out rapport-responsive
+
+# passage rapide sur une famille de pages (largeurs reduites)
+python3 scripts/check-responsive.py public --prefix /experience/ --quick --no-shots
+```
+
+Le code de sortie vaut 0 si aucune anomalie n'a ete detectee, 1 sinon. Apres
+chaque passe de design, le rapport est joint a la relecture.
 
 ## Securite
 
