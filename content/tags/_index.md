@@ -1,4 +1,4 @@
 ---
 title: "Tags"
-description: "Index des thèmes techniques traités sur ce portfolio."
+description: "Les thèmes techniques traités sur ce portfolio."
 ---

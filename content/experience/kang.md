@@ -1,8 +1,8 @@
 ---
 title: "Freelance"
-description: "Kang.fr (France) — conception et développement de sites et de solutions web sur mesure, et formation, de janvier 2013 à août 2014."
+description: "Kang.fr, conception et développement de sites et de solutions web sur mesure, et formation, de janvier 2013 à août 2014."
 date: 2013-01-01
-dateString: "Jan 2013 – Août 2014"
+dateString: "De janvier 2013 à août 2014"
 draft: false
 tags: ["PHP", "WordPress", "Drupal", "HTML", "CSS"]
 showToc: false
@@ -11,8 +11,6 @@ weight: 303
 
 <p class="article__org"><a href="https://www.kang.fr/">Kang</a></p>
 
-## Description
-
 En tant que freelance chez Kang.fr, j'ai conçu et développé des sites et des applications web sur mesure pour des clients, de la définition du besoin à la mise en ligne, et assuré des actions de formation.
 
-Ma méthode : une collaboration étroite avec les clients, la définition de concepts et de cahiers des charges personnalisés, et la recherche des fonctionnalités les plus pertinentes au regard des objectifs fixés.
+Ma méthode repose sur une collaboration étroite avec les clients, la définition de concepts et de cahiers des charges personnalisés, et la recherche des fonctionnalités les plus pertinentes au regard des objectifs fixés.

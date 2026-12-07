@@ -1,6 +1,6 @@
 ---
 title: "Expériences"
-description: "Parcours professionnel : infrastructures et systèmes d'information, poste de travail, identités et automatisation."
+description: "Parcours professionnel en infrastructures et systèmes d'information, poste de travail, identités et automatisation."
 # Bloc "Certifications et formation" affiche en bas de la page.
 # Ordre et libelles fixes ; le nom de la certification Microsoft est un
 # marqueur : le garde-fou de build bloque la production tant qu il n est

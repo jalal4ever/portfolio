@@ -1,109 +1,52 @@
 ---
-
 title: "Industrialisation du parcours utilisateurs : de PowerShell à Python"
 description: "Conception d'une plateforme centralisée pour automatiser et fiabiliser la gestion du cycle de vie des utilisateurs au sein du système d'information."
 date: 2025-01-01
-dateString: 2025 - 2026
+dateString: "De 2025 à 2026"
 draft: false
 tags: ["Python", "PowerShell", "Microsoft 365", "Automatisation", "Active Directory", "Entra ID", "Git", "SharePoint", "Letsignit"]
 showToc: false
 weight: 201
 cover:
     image: "projects/interface-gestion-utilisateurs/Cover.webp"
-
 ---
 
-## Vue d'ensemble du projet
+## Une gestion centralisée du cycle de vie
 
-La gestion du cycle de vie des utilisateurs constitue un processus critique au sein du système d'information. Chaque arrivée, mobilité ou départ implique de nombreuses opérations nécessitant rigueur, cohérence et traçabilité.
+La gestion du cycle de vie des utilisateurs constitue un processus critique au sein du système d'information. Chaque arrivée, mobilité ou départ implique de nombreuses opérations, qui exigent rigueur, cohérence et traçabilité.
 
-Historiquement, ces opérations reposaient sur plusieurs scripts PowerShell indépendants permettant d'automatiser certaines tâches d'administration. Bien que performante à ses débuts, cette approche présentait progressivement certaines limites liées à la maintenance, à la gestion des dépendances et à l'homogénéité des versions utilisées par les administrateurs.
+Historiquement, ces opérations reposaient sur plusieurs scripts PowerShell indépendants permettant d'automatiser certaines tâches d'administration. Performants à leurs débuts, ces scripts ont ensuite souffert de la maintenance, de la gestion des dépendances et de l'hétérogénéité des versions utilisées par les administrateurs.
 
-Dans une logique d'amélioration continue et de standardisation des pratiques, une refonte complète de la solution a été engagée afin de construire une plateforme centralisée capable d'accompagner durablement l'évolution des besoins de l'entreprise.
+J'ai donc repensé la solution autour d'une plateforme centralisée, capable d'accompagner durablement l'évolution des besoins de l'entreprise.
 
----
+## Une plateforme Python
 
-## Boîte à outils technologique : Python, Git et SharePoint
+Cette nouvelle génération d'outils repose sur une architecture Python modulaire, conçue pour améliorer la fiabilité, la maintenabilité et l'évolutivité des traitements.
 
-Cette nouvelle génération d'outils repose sur une architecture Python modulaire conçue pour améliorer la fiabilité, la maintenabilité et l'évolutivité des traitements.
-
-L'écosystème s'appuie notamment sur :
-
-* Python pour l'automatisation et l'orchestration des processus.
-* Des environnements virtuels Python afin de garantir l'isolation des dépendances.
-* Un dépôt Git centralisé assurant la gestion des versions et la diffusion des évolutions.
-* SharePoint comme référentiel central de configuration.
-* Active Directory et Microsoft Entra ID pour la gestion des identités.
-* Microsoft 365 et Letsignit pour les services utilisateurs.
+L'écosystème s'appuie notamment sur Python pour l'automatisation et l'orchestration des processus, sur des environnements virtuels Python pour garantir l'isolation des dépendances, sur un dépôt Git centralisé qui assure la gestion des versions et la diffusion des évolutions, sur SharePoint comme référentiel centralisé de configuration, sur Active Directory et Microsoft Entra ID pour la gestion des identités, et sur Microsoft 365 et Letsignit pour les services utilisateurs.
 
 Cette approche garantit à chaque administrateur de travailler avec les mêmes versions de composants et les mêmes paramètres de configuration.
 
----
+## Une configuration versionnée
 
-## Une architecture pensée pour la gouvernance
+Un orchestrateur centralisé pilote l'ensemble des opérations métier. Plutôt que de maintenir localement plusieurs scripts indépendants, il récupère automatiquement les modules validés depuis le dépôt Git de l'équipe.
 
-Au cœur du dispositif se trouve un orchestrateur centralisé capable de piloter l'ensemble des opérations métier.
+Cette architecture assure l'utilisation des dernières versions validées, simplifie la maintenance des développements, améliore la gouvernance des évolutions, réduit les écarts entre les environnements d'administration et facilite l'intégration de nouvelles fonctionnalités. Les fichiers de configuration sont centralisés sur SharePoint, ce qui garantit la cohérence des paramètres appliqués en production.
 
-Plutôt que de maintenir localement plusieurs scripts indépendants, l'orchestrateur récupère automatiquement les modules validés depuis le dépôt Git de l'équipe.
+## Ce que la plateforme permet
 
-Cette architecture permet :
+Depuis une interface unique, les administrateurs peuvent créer les nouveaux collaborateurs, modifier les informations existantes, attribuer les licences Microsoft 365, déployer automatiquement les signatures Letsignit, affecter le matériel informatique, gérer les groupes et habilitations, contrôler les informations de référence, et préparer et suivre les départs des collaborateurs.
 
-* D'assurer l'utilisation des dernières versions validées.
-* De simplifier la maintenance des développements.
-* D'améliorer la gouvernance des évolutions.
-* De réduire les écarts entre les environnements d'administration.
-* De faciliter l'intégration de nouvelles fonctionnalités.
+## Des données synchronisées
 
-Les fichiers de configuration sont quant à eux centralisés sur SharePoint afin de garantir une cohérence globale des paramétrages utilisés en production.
+La fiabilité d'un système d'information repose avant tout sur la qualité de ses données. La plateforme intègre des mécanismes de synchronisation rapprochant les informations issues des référentiels RH de celles présentes dans les différents systèmes administrés.
 
----
+Cette démarche permet de détecter rapidement les données incohérentes, de renforcer la cohérence des informations utilisateurs, de fiabiliser les référentiels, de limiter les erreurs administratives et de sécuriser les processus d'entrée et de sortie.
 
-## À quoi s'attendre
+L'objectif est de disposer d'une vision fiable et actualisée de chaque collaborateur au long de son parcours dans l'entreprise.
 
-La plateforme centralise l'ensemble des opérations liées au parcours utilisateur.
+## Les opérations quotidiennes
 
-Depuis une interface unique, les administrateurs peuvent notamment :
+Toutes les actions liées au cycle de vie des utilisateurs sont accessibles depuis une interface unique, cohérente et standardisée. Les arrivées sont préparées en quelques clics, les licences attribuées automatiquement, les signatures déployées sans intervention manuelle, les équipements suivis, et les départs sécurisés et tracés.
 
-* Créer les nouveaux collaborateurs.
-* Modifier les informations existantes.
-* Attribuer les licences Microsoft 365.
-* Déployer automatiquement les signatures Letsignit.
-* Affecter le matériel informatique.
-* Gérer les groupes et habilitations.
-* Contrôler les informations de référence.
-* Préparer et suivre les départs des collaborateurs.
-
-L'ensemble des traitements s'appuie sur des processus standardisés afin de garantir la cohérence des opérations et la qualité des données.
-
----
-
-## Synchronisation et qualité des données
-
-La fiabilité d'un système d'information repose avant tout sur la qualité de ses données.
-
-Dans cette optique, la plateforme intègre des mécanismes de synchronisation permettant de rapprocher les informations issues des référentiels RH avec celles présentes dans les différents systèmes administrés.
-
-Cette démarche permet :
-
-* De détecter rapidement les écarts de données.
-* De renforcer la cohérence des informations utilisateurs.
-* D'améliorer la qualité des référentiels.
-* De limiter les erreurs administratives.
-* De sécuriser les processus d'entrée et de sortie.
-
-L'objectif est de disposer d'une vision fiable et actualisée de chaque collaborateur tout au long de son parcours dans l'entreprise.
-
----
-
-## Des opérations quotidiennes simplifiées
-
-Imaginez un environnement où l'ensemble des actions liées au cycle de vie des utilisateurs est accessible depuis une interface unique, cohérente et standardisée.
-
-Les arrivées sont préparées plus rapidement.
-Les licences sont attribuées automatiquement.
-Les signatures sont déployées sans intervention manuelle.
-Les équipements sont suivis plus efficacement.
-Les départs sont sécurisés et tracés.
-Les données RH restent cohérentes avec les systèmes techniques.
-
-Cette plateforme ne se limite pas à l'automatisation de tâches administratives. Elle constitue un véritable levier d'industrialisation des processus IT, permettant de gagner en fiabilité, en traçabilité et en qualité de service tout en préparant les futures évolutions du système d'information.
+La plateforme ne se limite pas à l'automatisation de tâches administratives. Elle constitue un levier d'industrialisation des processus IT, qui gagne en fiabilité, en traçabilité et en qualité de service, tout en préparant les évolutions du système d'information.

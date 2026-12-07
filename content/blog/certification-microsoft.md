@@ -9,7 +9,10 @@ showToc: false
 weight: 101
 ---
 
-## Certification
+## Intitulé exact
 
-* **Intitulé exact** : Microsoft 365 Certified: Enterprise Administrator Expert
-* **Année d'obtention** : 2025
+Microsoft 365 Certified: Enterprise Administrator Expert
+
+## Année d'obtention
+
+2025

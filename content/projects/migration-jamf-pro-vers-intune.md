@@ -2,7 +2,7 @@
 title: "Migration de Jamf Pro vers Microsoft Intune"
 description: "Migration de 95 Mac de Jamf Pro vers Microsoft Intune, pour une gestion unifiée des postes Windows et macOS."
 date: 2025-11-01
-dateString: "novembre 2025 – mars 2026"
+dateString: "De novembre 2025 à mars 2026"
 draft: false
 tags: ["Intune", "macOS", "Jamf", "Apple Business Manager", "Microsoft 365"]
 showToc: false
@@ -11,23 +11,14 @@ cover:
     image: "projects/migration-jamf-pro-vers-intune/Cover.webp"
 ---
 
-## Contexte
+## Un parc Windows, un parc macOS
 
 Au sein du Groupe Entis, les postes Windows étaient gérés dans Microsoft Intune et les Mac dans Jamf Pro.
 
-## Ce que j'ai fait
+## Préparer la bascule
 
-- Initiative et pilotage du projet, de la préparation de la plateforme à la mise en production.
-- Préparation d'Intune et d'Apple Business Manager pour la flotte macOS : enrôlement, configuration, conformité, sécurité, applications et mises à jour.
-- Packaging des applications macOS.
-- Planification de la bascule avec les services, et organisation de l'équipe support pour la réaliser.
+J'ai pris l'initiative et piloté le projet, de la préparation de la plateforme à la mise en production. J'ai préparé Intune et Apple Business Manager pour la flotte macOS, avec l'enrôlement, la configuration, la conformité, la sécurité, les applications et les mises à jour. J'ai empaqueté les applications macOS. J'ai planifié la bascule avec les services et organisé l'équipe support pour la réaliser.
 
-## Résultat
+## Une seule plateforme de gestion
 
-- 95 Mac migrés vers Microsoft Intune.
-- Jamf Pro arrêté.
-- Une gestion unifiée des postes Windows et macOS dans un seul outil, dont je suis aujourd'hui le référent.
-
-## Statut
-
-Terminé (mars 2026). Exploité au quotidien.
+95 Mac sont migrés vers Microsoft Intune et Jamf Pro est arrêté. Les postes Windows et macOS sont gérés dans un seul outil, dont je suis aujourd'hui le référent. Le projet est terminé depuis mars 2026 et j'exploite la plateforme au quotidien.
