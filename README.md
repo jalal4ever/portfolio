@@ -159,8 +159,8 @@ Fichiers de reference, a la racine du depot (hors themes) :
 Les pages du site portent des **marqueurs editorial** la ou une information
 manquante doit encore etre fournie par l'auteur : `[À COMPLÉTER : ...]` pour
 une information manquante, `[INTITULÉ RETENU : ...]` pour un intitule de poste
-ou de certification qui doit etre confirme. Ces marqueurs sont des **outils de
-travail** : ils ne doivent jamais etre visibles du public.
+qui doit etre confirme. Ces marqueurs sont des **outils de travail** : ils ne
+doivent jamais etre visibles du public.
 
 Le controle `scripts/check-placeholders.py` est execute a chaque build Netlify :
 
