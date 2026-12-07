@@ -324,30 +324,62 @@ code, kbd, pre, samp {
     background: transparent;
 }
 
-/* Icone unique selon le theme actif : soleil en theme clair, lune en theme
-   sombre. Le theme actif est porte par l'attribut data-theme de la racine. */
+/* Icone unique : elle annonce le theme vers lequel le bouton bascule.
+   Lune en theme clair (passage en sombre), soleil en theme sombre
+   (passage en clair). Le theme actif est porte par l'attribut data-theme
+   de la racine. */
 .theme-toggle .moon {
-    display: none;
+    display: block;
 }
 
 .theme-toggle .sun {
-    display: block;
+    display: none;
 }
 
 :root[data-theme="light"] .theme-toggle .moon {
-    display: none;
+    display: block;
 }
 
 :root[data-theme="light"] .theme-toggle .sun {
-    display: block;
+    display: none;
 }
 
 :root[data-theme="dark"] .theme-toggle .moon {
-    display: block;
+    display: none;
 }
 
 :root[data-theme="dark"] .theme-toggle .sun {
+    display: block;
+}
+
+/* Libelle du bouton, invisible mais lu par les lecteurs d'ecran : il suit
+   l'icone, donc le theme vers lequel on bascule. Un seul des deux
+   libelles est expose a la fois, selon le theme actif. */
+.theme-toggle {
+    position: relative;
+}
+
+.theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.theme-toggle__label--to-light {
     display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__label--to-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__label--to-light {
+    display: block;
 }
 
 /* --- En-tete : panneau mobile (moins de 768 px) ------------------------ */
