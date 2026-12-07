@@ -13,9 +13,8 @@
    - toutes les cibles interactives font au moins 44 px sur pointeur
      grossier, et le focus reste visible au clavier.
 
-   Polices : Bricolage Grotesque (titres), IBM Plex Sans (texte),
-   IBM Plex Mono (console, journal, etiquettes) — auto-hebergees, voir
-   assets/css/extended/00-fonts.css.
+   Polices : IBM Plex Sans (titres et texte), IBM Plex Mono (console,
+   journal, etiquettes) — auto-hebergees, voir assets/css/extended/00-fonts.css.
    ========================================================================== */
 
 :root {

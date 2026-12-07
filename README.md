@@ -84,8 +84,8 @@ Identite : **« poste de supervision »** — papier technique clair, filets d'u
 un accent vert-de-gris unique, et une console monospace qui porte la signature du
 site. Le reste reste calme.
 
-* Polices : **Bricolage Grotesque** (titres), **IBM Plex Sans** (texte),
-  **IBM Plex Mono** (console, journal, etiquettes). Sous-ensembles latin et
+* Polices : **IBM Plex Sans** (titres et texte), **IBM Plex Mono** (console,
+  journal, etiquettes). Sous-ensembles latin et
   latin-ext servis depuis `static/fonts/` : **aucune requete vers un tiers**,
   la CSP reste inchangee (`font-src 'self'`).
 * Palette : `--paper`, `--surface`, `--ink`, `--muted`, `--rule`, `--signal`
