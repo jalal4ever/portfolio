@@ -700,11 +700,26 @@ code, kbd, pre, samp {
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-48);
-    /* Le portrait est centre verticalement par rapport au bloc de texte. */
+    /* Deux zones de texte (identite puis accroche) et le portrait, centre
+       verticalement par rapport a l ensemble du bloc de texte. */
+    grid-template-areas:
+        "id figure"
+        "body figure";
+    column-gap: var(--space-48);
+    row-gap: 0;
     align-items: center;
     padding-bottom: var(--space-48);
     border-bottom: var(--hairline) solid var(--rule);
+}
+
+.hero__id {
+    grid-area: id;
+    min-width: 0;
+}
+
+.hero__body {
+    grid-area: body;
+    min-width: 0;
 }
 
 .hero__role {
@@ -743,6 +758,7 @@ code, kbd, pre, samp {
 /* Portrait : la photo seule, recadree en cercle, avec au plus un filet
    d'un pixel de la couleur de bordure du theme. Aucun fond, aucune ombre. */
 .hero__figure {
+    grid-area: figure;
     margin: 0;
     padding: 0;
     background: transparent;
@@ -1672,31 +1688,84 @@ code, kbd, pre, samp {
     }
 }
 
-/* Tablette : deux colonnes, portrait plus petit. */
+/* Tablette : deux colonnes, texte a gauche, portrait de 176 px a droite,
+   centre verticalement avec le bloc de texte. */
 @media screen and (max-width: 1023px) {
     :root {
-        --portrait-size: 180px;
-    }
-}
-
-/* Mobile : une colonne, portrait aligne a gauche au-dessus du nom. */
-@media screen and (max-width: 767px) {
-    :root {
-        --portrait-size: 96px;
+        --portrait-size: 176px;
     }
 
     .hero {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-24);
-    }
-
-    .hero__figure {
-        order: -1;
+        column-gap: var(--space-32);
     }
 }
 
-/* Sous 400 px : les boutons du hero passent en pleine largeur. */
-@media screen and (max-width: 399px) {
+/* Telephone : le portrait passe a gauche, sur la meme ligne que le bloc
+   identite (poste et nom), centre verticalement avec lui. L accroche et les
+   boutons occupent ensuite toute la largeur. */
+@media screen and (max-width: 767px),
+       screen and (max-height: 499px) and (max-width: 1023px) {
+    :root {
+        --portrait-size: 112px;
+    }
+
+    .hero {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "figure id"
+            "body body";
+        column-gap: var(--space-20);
+        row-gap: 0;
+    }
+
+    .hero__name {
+        font-size: 2rem;
+    }
+}
+
+/* Sous 480 px : portrait de 80 px a 16 px du bloc identite, nom a 28 px
+   (il ne passe pas sur trois lignes a 320 px) et boutons en pleine largeur,
+   empiles. */
+@media screen and (max-width: 479px) {
+    :root {
+        --portrait-size: 80px;
+    }
+
+    .hero {
+        column-gap: var(--space-16);
+    }
+
+    .hero__name {
+        font-size: 1.75rem;
+    }
+
+    .hero .cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero .cta li,
+    .hero .cta a {
+        width: 100%;
+    }
+}
+
+/* Telephone en paysage (hauteur inferieure a 500 px) : meme disposition en
+   ligne, portrait de 80 px, pour que le haut de page ne remplisse pas tout
+   l ecran. */
+@media screen and (max-height: 499px) and (max-width: 1023px) {
+    :root {
+        --portrait-size: 80px;
+    }
+
+    .hero {
+        column-gap: var(--space-16);
+    }
+
+    .hero__name {
+        font-size: 1.75rem;
+    }
+
     .hero .cta {
         flex-direction: column;
         align-items: stretch;
@@ -1730,17 +1799,6 @@ code, kbd, pre, samp {
 @media screen and (max-width: 640px) {
     .header__brand {
         font-size: 0.95rem;
-    }
-
-    /* Portrait reduit : le nom et les boutons (e-mail, LinkedIn, CV)
-       remontent dans le premier ecran a 390 px. */
-    .hero__figure img {
-        width: 112px;
-        height: 112px;
-    }
-
-    .hero__name {
-        font-size: 2.25rem;
     }
 
     /* L accroche est un paragraphe : sur petit ecran il se resserre

@@ -30,9 +30,11 @@
 {{- end -}}
 
 <section class="hero" aria-labelledby="hero-name">
-    <div class="hero__intro">
+    <div class="hero__id">
         <p class="hero__role">Responsable Support &amp; Infrastructure IT</p>
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
+    </div>
+    <div class="hero__body">
         <p class="hero__lede">18 ans d'exp&eacute;rience IT dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent du poste de travail, des identit&eacute;s, des standards syst&egrave;mes et des services d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
         <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
         <ul class="cta">
@@ -45,28 +47,41 @@
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
     {{- with resources.Get $imgPath -}}
         {{- /* Portrait : une seule region (le visage, hors disque decoratif de
-               la photo d'origine), declinee en trois tailles affichees et leur
-               version 2x. Le recadrage est genere au build par Hugo Pipes. */ -}}
+               la photo d'origine), declinee en quatre paliers d'affichage
+               (80, 112, 176 et 240 px), chacun avec ses densites 1x, 2x et 3x
+               pour les telephones haute resolution. Le recadrage est genere
+               au build par Hugo Pipes. */ -}}
         {{- $crop := .Fill "674x674 top" -}}
-        {{- $webp := slice
-            ($crop.Resize "96x96 webp").RelPermalink
-            ($crop.Resize "180x180 webp").RelPermalink
-            ($crop.Resize "192x192 webp").RelPermalink
-            ($crop.Resize "240x240 webp").RelPermalink
-            ($crop.Resize "360x360 webp").RelPermalink
-            ($crop.Resize "480x480 webp").RelPermalink -}}
-        {{- $png := slice
-            ($crop.Resize "96x96").RelPermalink
-            ($crop.Resize "180x180").RelPermalink
-            ($crop.Resize "240x240").RelPermalink -}}
+        {{- $dens := slice 1 2 3 -}}
+        {{- $paliers := slice (slice 80 160 240) (slice 112 224 336) (slice 176 352 528) (slice 240 480 720) -}}
+        {{- $webp := slice -}}
+        {{- $png := slice -}}
+        {{- range $paliers -}}
+            {{- $ligneWebp := slice -}}
+            {{- $lignePng := slice -}}
+            {{- range $i, $taille := . -}}
+                {{- $d := index $dens $i -}}
+                {{- $ligneWebp = $ligneWebp | append (printf "%s %dx" (($crop.Resize (printf "%dx%d webp" $taille $taille)).RelPermalink) $d) -}}
+                {{- $lignePng = $lignePng | append (printf "%s %dx" (($crop.Resize (printf "%dx%d" $taille $taille)).RelPermalink) $d) -}}
+            {{- end -}}
+            {{- $webp = $webp | append (delimit $ligneWebp ", ") -}}
+            {{- $png = $png | append (delimit $lignePng ", ") -}}
+        {{- end -}}
+        {{- $png240 := ($crop.Resize "240x240").RelPermalink -}}
     <figure class="hero__figure">
         <picture>
-            <source type="image/webp"
-                srcset="{{ index $webp 0 }} 96w, {{ index $webp 1 }} 180w, {{ index $webp 2 }} 192w, {{ index $webp 3 }} 240w, {{ index $webp 4 }} 360w, {{ index $webp 5 }} 480w"
-                sizes="(max-width: 767px) 96px, (max-width: 1023px) 180px, 240px">
-            <img src="{{ index $png 2 }}"
-                srcset="{{ index $png 0 }} 96w, {{ index $png 1 }} 180w, {{ index $png 2 }} 240w"
-                sizes="(max-width: 767px) 96px, (max-width: 1023px) 180px, 240px"
+            <source media="(max-height: 499px) and (max-width: 1023px)" type="image/webp" srcset="{{ index $webp 0 }}" sizes="80px">
+            <source media="(max-width: 479px)" type="image/webp" srcset="{{ index $webp 0 }}" sizes="80px">
+            <source media="(max-width: 767px)" type="image/webp" srcset="{{ index $webp 1 }}" sizes="112px">
+            <source media="(max-width: 1023px)" type="image/webp" srcset="{{ index $webp 2 }}" sizes="176px">
+            <source type="image/webp" srcset="{{ index $webp 3 }}" sizes="240px">
+            <source media="(max-height: 499px) and (max-width: 1023px)" srcset="{{ index $png 0 }}" sizes="80px">
+            <source media="(max-width: 479px)" srcset="{{ index $png 0 }}" sizes="80px">
+            <source media="(max-width: 767px)" srcset="{{ index $png 1 }}" sizes="112px">
+            <source media="(max-width: 1023px)" srcset="{{ index $png 2 }}" sizes="176px">
+            <source srcset="{{ index $png 3 }}" sizes="240px">
+            <img src="{{ $png240 }}"
+                srcset="{{ index $png 3 }}" sizes="240px"
                 width="240" height="240"
                 alt="Portrait de Jalal EL HARDA"
                 fetchpriority="high" decoding="async">
