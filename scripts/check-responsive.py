@@ -367,7 +367,7 @@ JS_CONTROLES = r"""
       anomalies.push({type: 'console-etat', detail: 'la console compte ' + lignesConsole.length + ' lignes (4 attendues)', element: '.console', texte: ''});
     }
     const libelles = lignesConsole.map(l => norm((l.querySelector('.console__key') || {}).textContent));
-    const attendus = ['référent', 'socle', 'en cours', 'basé en'];
+    const attendus = ['référent', 'socle', 'chantiers', 'basé en'];
     if (libelles.join('|') !== attendus.join('|')) {
       anomalies.push({type: 'console-etat', detail: 'libelles « ' + libelles.join(', ') + ' » au lieu de « ' + attendus.join(', ') + ' »', element: '.console', texte: ''});
     }
