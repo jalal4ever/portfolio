@@ -20,6 +20,11 @@ etiquettes:
   - "Telelogos"
   - "RGPD"
   - "Tutorat"
+friseEtiquettes:
+  - "SCCM"
+  - "Windows Server"
+  - "Active Directory"
+  - "Google Workspace"
 showToc: false
 weight: 302
 ---

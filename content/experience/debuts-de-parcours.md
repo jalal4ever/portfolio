@@ -9,6 +9,10 @@ etiquettes:
   - "Support utilisateurs"
   - "Réseau local"
   - "Développement web"
+friseEtiquettes:
+  - "Support utilisateurs"
+  - "Réseau local"
+  - "Développement web"
 showToc: false
 weight: 304
 ---

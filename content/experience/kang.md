@@ -11,6 +11,11 @@ etiquettes:
   - "HTML"
   - "CSS"
   - "Formation"
+friseEtiquettes:
+  - "WordPress"
+  - "PHP"
+  - "HTML"
+  - "CSS"
 showToc: false
 weight: 303
 ---

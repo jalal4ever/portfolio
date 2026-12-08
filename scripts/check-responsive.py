@@ -246,6 +246,66 @@ JS_CONTROLES = r"""
     });
   }
 
+  // 7. Continuite du rail de la frise : le filet doit relier chaque point
+  //    au suivant, sans interruption.
+  document.querySelectorAll('.journal').forEach((journal) => {
+    const items = Array.from(journal.querySelectorAll('.journal__item'));
+    items.forEach((it, i) => {
+      const rail = it.querySelector('.journal__rail');
+      const dot = it.querySelector('.journal__dot');
+      if (!rail || !dot) return;
+      const cs = getComputedStyle(rail, '::before');
+      const r = rail.getBoundingClientRect();
+      const d = dot.getBoundingClientRect();
+      const centre = d.top + d.height / 2;
+      // Aucune rangee tracee : uniquement acceptable pour la derniere entree.
+      if (cs.display === 'none' || cs.content === 'none') {
+        if (i < items.length - 1) {
+          anomalies.push({
+            type: 'rail-interrompu',
+            detail: 'le rail ne relie pas l\'entree ' + (i + 1) + ' a la suivante',
+            element: chemin(it),
+            texte: texte(it)
+          });
+        }
+        return;
+      }
+      const haut = parseFloat(cs.top);
+      const bas = parseFloat(cs.bottom);
+      if (isNaN(haut) || isNaN(bas)) return;
+      // Sous un zoom navigateur, les coordonnees de getBoundingClientRect sont
+      // mises a l echelle alors que les valeurs calculees ne le sont pas :
+      // on ramene le tout dans la meme unite.
+      const echelle = (r.height > 0 && rail.offsetHeight > 0) ? r.height / rail.offsetHeight : 1;
+      const debut = r.top + haut * echelle;
+      // bottom est negatif : le filet descend de cette valeur sous le rail.
+      const fin = r.top + r.height - bas * echelle;
+      if (Math.abs(debut - centre) > 2) {
+        anomalies.push({
+          type: 'rail-interrompu',
+          detail: 'le filet commence a ' + Math.round(debut - centre) + ' px du centre du point',
+          element: chemin(it),
+          texte: texte(it)
+        });
+      }
+      if (i < items.length - 1) {
+        const suivant = items[i + 1].querySelector('.journal__dot');
+        if (suivant) {
+          const ds = suivant.getBoundingClientRect();
+          const cible = ds.top + ds.height / 2;
+          if (Math.abs(fin - cible) > 2) {
+            anomalies.push({
+              type: 'rail-interrompu',
+              detail: 'le filet s\'arrete a ' + Math.round(fin - cible) + ' px du centre du point suivant',
+              element: chemin(it),
+              texte: texte(it)
+            });
+          }
+        }
+      }
+    });
+  });
+
   return anomalies;
 }
 """

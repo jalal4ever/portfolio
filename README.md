@@ -202,7 +202,9 @@ Pour chaque page publiee, il controle :
 * des **cibles tactiles d'au moins 44 px** en pointeur grossier ;
 * un **corps de texte d'au moins 16 px** ;
 * des **images non deformees** (ratio affiche = ratio reel) ;
-* un **menu mobile** qui s'ouvre et se ferme sans chevauchement.
+* un **menu mobile** qui s'ouvre et se ferme sans chevauchement ;
+* la **continuite du rail** de la frise : le filet doit relier chaque point au
+  suivant, sans interruption.
 
 Il produit un rapport Markdown (une section par page), un rapport JSON et une
 **planche de captures par page** (toutes les largeurs cote a cote).

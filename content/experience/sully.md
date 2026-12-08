@@ -18,6 +18,11 @@ etiquettes:
   - "Veeam"
   - "Arcserve"
   - "PowerShell"
+friseEtiquettes:
+  - "Ivanti Endpoint Manager"
+  - "Déploiement Windows"
+  - "Gestion des correctifs"
+  - "Active Directory"
 showToc: false
 weight: 301
 ---

@@ -684,14 +684,15 @@ code, kbd, pre, samp {
     display: inline-flex;
     align-items: center;
     min-height: var(--space-24);
-    padding: var(--space-4) var(--space-8);
+    padding: 0 var(--space-8);
     border: var(--hairline) solid var(--signal);
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     color: var(--signal);
     font-family: var(--font-mono);
     font-size: 0.625rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 /* --- Accueil : identite ------------------------------------------------ */
@@ -900,10 +901,18 @@ code, kbd, pre, samp {
 
 /* Composant partage : la meme frise sur les deux pages.
 
-   Geometrie : un rail vertical d'un pixel a gauche, un point par experience.
-   Le point est centre sur le rail et sur la premiere ligne de l'intitule du
-   poste. Sa position verticale se calcule a partir de --title-line-height :
-   aucune valeur en dur. Aucune animation : la frise est un etat. */
+   Geometrie : un rail vertical d'un pixel a gauche, un point par
+   experience. Le point est centre sur le rail et sur la premiere ligne
+   de l'intitule du poste. Sa position verticale se calcule a partir de
+   --title-line-height : aucune valeur en dur. Aucune animation : la frise
+   est un etat.
+
+   Une seule disposition, a toutes les largeurs : le rail est a gauche, la
+   periode est en petit au-dessus de l'intitule, puis viennent la
+   structure, la description et les etiquettes. C'est la variante B de
+   l'essai : la colonne des periodes a gauche et le rail au milieu ont ete
+   ecartes, ils laissaient une gouttiere morte et la date se lisait a
+   distance de l'intitule. */
 
 .journal {
     /* Rail et points. */
@@ -911,36 +920,60 @@ code, kbd, pre, samp {
     --rail-x: 12px;                 /* axe du rail et des points */
     --dot-size: 10px;               /* diametre du point des postes passes */
     --title-line-height: 28px;      /* hauteur de ligne de l'intitule */
-    --journal-gap: 32px;            /* espacement vertical entre les entrees */
-    --period-width: 9rem;           /* colonne des dates */
+    --period-line-height: 20px;     /* hauteur de ligne de la periode */
+    --journal-gap: 48px;            /* espacement vertical entre les entrees */
+    /* Decalage du rail sous la periode : la periode occupe une ligne au
+       dessus de l'intitule, le point doit rester centre sur l'intitule. */
+    --rail-offset: calc(var(--period-line-height) + var(--space-8));
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
+/* --- Disposition : rail a gauche, periode au-dessus de l'intitule ------- */
+
 .journal__item {
     display: grid;
-    /* Rail, puis dates, puis contenu. */
-    grid-template-columns: var(--rail-w) var(--period-width) minmax(0, 1fr);
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-rows: auto auto;
     column-gap: var(--space-16);
-    /* La date et l'intitule partagent la meme ligne de base. */
-    align-items: baseline;
+    align-items: start;
+    min-width: 0;
     padding-bottom: var(--journal-gap);
 }
 
-/* Colonne du rail : elle porte le point et le filet qui relie les entrees. */
+.journal__period {
+    grid-column: 2;
+    grid-row: 1;
+}
+
 .journal__rail {
     grid-column: 1;
     grid-row: 1 / -1;
-    /* La colonne du rail s'aligne sur le haut de la rangee : elle ne
-       participe pas a l'alignement de ligne de base, sinon le point
-       derivait de la premiere ligne de l intitule. */
-    align-self: start;
+    padding-top: var(--rail-offset);
+}
+
+.journal__body {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: var(--space-8);
+    min-width: 0;
+}
+
+.journal__head {
+    min-width: 0;
+}
+
+/* Colonne du rail : elle porte le point et le filet qui relie les entrees.
+   Elle s'etire sur toute la hauteur de l'entree : sans cela le filet
+   s'arrete a quelques pixels sous le point et la frise se lit comme une
+   suite de tirets. */
+.journal__rail {
+    align-self: stretch;
     position: relative;
     display: grid;
     /* La premiere rangee a la hauteur de l'intitule : le point y est centre. */
     grid-template-rows: var(--title-line-height) 1fr;
-    align-content: start;
 }
 
 /* Filet d'un pixel, couleur de bordure du theme : il passe par le centre des
@@ -949,8 +982,8 @@ code, kbd, pre, samp {
     content: "";
     position: absolute;
     left: var(--rail-x);
-    top: calc(var(--title-line-height) / 2);
-    bottom: calc(-1 * (var(--journal-gap) + var(--title-line-height) / 2));
+    top: calc(var(--rail-offset) + var(--title-line-height) / 2);
+    bottom: calc(-1 * (var(--journal-gap) + var(--rail-offset) + var(--title-line-height) / 2));
     width: var(--hairline);
     background: var(--rule-strong);
 }
@@ -958,7 +991,6 @@ code, kbd, pre, samp {
 .journal__item:last-child .journal__rail::before {
     display: none;
 }
-
 /* Point : centre sur le rail, centre sur la premiere ligne de l'intitule. */
 .journal__dot {
     grid-row: 1;
@@ -985,12 +1017,6 @@ code, kbd, pre, samp {
 }
 
 /* Intitule du poste. */
-.journal__head {
-    grid-column: 3;
-    grid-row: 1;
-    min-width: 0;
-}
-
 .journal__title {
     display: flex;
     flex-wrap: wrap;
@@ -1007,6 +1033,16 @@ code, kbd, pre, samp {
     min-width: 0;
 }
 
+/* Precision en texte secondaire, apres l'intitule : la periode du poste en
+   cours et sa promotion. */
+.journal__qualifier {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
 /* Le lien garde sa ligne de texte : la zone tactile est agrandie par une
    pseudo-boite, sans modifier la position du texte ni celle du point. */
 .journal__title a {
@@ -1019,13 +1055,21 @@ code, kbd, pre, samp {
     content: "";
     position: absolute;
     /* Zone tactile de 45 px : la zone cliquable deborde vers le haut, ou
-       l espace libre est grand, et de 4 px vers le bas seulement. */
+       l'espace libre est grand, et de 4 px vers le bas seulement. */
     inset: calc(-1 * var(--space-12)) 0 calc(-1 * var(--space-4));
 }
 
 .journal__title a:hover {
     color: var(--signal);
     background: transparent;
+}
+
+/* Etat en cours : la pastille s'aligne sur la ligne de l'intitule sans
+   la hauteur de la ligne, sinon l'intitule de l'entree en cours serait
+   plus haut que les autres et le point ne serait plus a la meme hauteur. */
+.journal__title .badge {
+    align-self: flex-start;
+    margin-top: var(--space-4);
 }
 
 /* Poste anterieur : meme entree, texte secondaire. */
@@ -1038,36 +1082,56 @@ code, kbd, pre, samp {
     color: var(--muted);
 }
 
-/* Periode : monospace, taille reduite, chiffres a chasse fixe. */
+/* Periode : monospace, taille reduite, chiffres a chasse fixe, une seule
+   ligne : elle ne se coupe jamais. */
 .journal__period {
-    grid-column: 2;
-    grid-row: 1;
     margin: 0;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    line-height: 1.5;
+    line-height: var(--period-line-height);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
+/* Description : un ton plus sourd que la structure, pour que les deux
+   lignes ne se confondent pas, et un peu plus d'air au-dessus. */
 .journal__ctx {
-    grid-column: 3;
-    grid-row: 2;
-    margin: var(--space-8) 0 0;
-    color: var(--muted);
+    margin: var(--space-16) 0 0;
+    color: var(--muted-soft);
     font-size: 1rem;
     line-height: 1.6;
     max-width: var(--measure-wide);
 }
 
+/* Etiquettes : compactes, huit pixels entre elles. */
 .journal__meta {
-    grid-column: 3;
-    grid-row: 3;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-8);
     align-items: center;
     margin-top: var(--space-16);
+}
+
+.journal__meta .chip {
+    min-height: var(--space-24);
+    min-width: 0;
+    padding: 2px var(--space-8);
+    font-size: 0.625rem;
+}
+
+/* --- Petits ecrans ------------------------------------------------------ */
+
+@media screen and (max-width: 767px) {
+    .journal {
+        --rail-w: 20px;
+        --rail-x: 10px;
+        --journal-gap: 32px;
+    }
+
+    .journal__item {
+        column-gap: var(--space-12);
+    }
 }
 
 /* --- Accueil : cartes projets ------------------------------------------ */
@@ -1408,6 +1472,8 @@ code, kbd, pre, samp {
     max-width: var(--measure);
 }
 
+/* Precision en texte secondaire, sous un titre d article : la   periode du poste et sa promotion. */.article__sub {    font-family: var(--font-body);    font-weight: 500;    font-size: 1rem;    line-height: 1.5;    color: var(--muted);    margin: var(--space-4) 0 var(--space-16);}
+
 .article__meta {
     font-family: var(--font-mono);
     font-size: 0.75rem;
@@ -1731,41 +1797,5 @@ code, kbd, pre, samp {
     }
 }
 
-/* --- Frise : variante mobile (moins de 768 px) ------------------------- */
 
-@media screen and (max-width: 767px) {
-    .journal {
-        --rail-w: 20px;
-        --rail-x: 10px;
-        --journal-gap: 24px;
-    }
-
-    .journal__item {
-        /* Rail puis contenu : l intitule passe en tete, la periode suit. */
-        grid-template-columns: var(--rail-w) minmax(0, 1fr);
-        column-gap: var(--space-12);
-        align-items: start;
-    }
-
-    .journal__head {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .journal__period {
-        grid-column: 2;
-        grid-row: 2;
-        margin-top: var(--space-8);
-    }
-
-    .journal__ctx {
-        grid-column: 2;
-        grid-row: 3;
-    }
-
-    .journal__meta {
-        grid-column: 2;
-        grid-row: 4;
-    }
-}
 

@@ -1,6 +1,6 @@
 ---
 title: "Responsable Support & Infrastructure IT"
-description: "Groupe Entis (Annecy). Responsable Support & Infrastructure IT depuis janvier 2026, après un poste d'administrateur systèmes et réseaux de février à décembre 2025."
+description: "Groupe Entis (Annecy). Responsable Support & Infrastructure IT depuis janvier 2026, promotion interne, après un poste d'administrateur systèmes et réseaux de février à décembre 2025."
 # Entree de journal : la periode de la colonne de dates est la date de
 # debut de l'experience (fevrier 2025), les deux lignes de poste portent
 # leurs propres periodes.
@@ -8,8 +8,9 @@ date: 2025-02-01
 dateString: "Depuis février 2025"
 ongoing: true
 roles:
-  - "Responsable Support & Infrastructure IT, depuis janvier 2026"
+  - "Responsable Support & Infrastructure IT"
   - "Administrateur systèmes et réseaux, de février à décembre 2025"
+roleNote: "depuis janvier 2026, promotion interne"
 ctx: "Groupe Entis (Annecy)"
 draft: false
 tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
@@ -38,13 +39,19 @@ etiquettes:
   - "Linux"
   - "Comité d'architecture"
   - "Pilotage par indicateurs"
+friseEtiquettes:
+  - "Microsoft Intune"
+  - "Microsoft Entra ID"
+  - "Python"
+  - "Management d'équipe"
 showToc: false
 weight: 300
 ---
 
 <p class="article__org"><a href="https://groupe-entis.fr">Groupe Entis</a></p>
 
-## Depuis janvier 2026, Responsable Support & Infrastructure IT
+## Responsable Support & Infrastructure IT
+<p class="article__sub">depuis janvier 2026, promotion interne</p>
 
 Ce poste, obtenu par promotion interne, m'amène à piloter le support et à accompagner les projets d'évolution du système d'information. J'assure le management de proximité d'une équipe support de trois personnes, avec un pilotage par les indicateurs et des bilans trimestriels. Je siège également au comité d'architecture technique.
 
@@ -60,7 +67,8 @@ Services d'infrastructure. DNS, DHCP, contrôleurs de domaine, NTP, administrati
 
 Bastion d'accès distant, dont Nginx Proxy Manager, supervision et gestion des correctifs serveurs.
 
-## De février à décembre 2025, administrateur systèmes et réseaux
+## Administrateur systèmes et réseaux
+<p class="article__sub">de février à décembre 2025</p>
 
 Je rejoins Entis Mutuelles en février 2025 et j'administre les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, la gestion des accès et l'automatisation des opérations récurrentes. Je déploie ensuite et administre les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux. La migration depuis Jamf vers Microsoft Intune a porté sur 95 Mac, avec le recours à Apple Business Manager.
 
