@@ -6,7 +6,7 @@ dateString: "De janvier 2024 à avril 2024"
 draft: false
 tags: ["Powershell", "Batch", "PHP", "Ansible", "Vagrant", "VMWare", "Vcenter", "JSON", "Python"]
 showToc: false
-weight: 201
+weight: 202
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

@@ -6,7 +6,7 @@ dateString: "De 2025 à 2026"
 draft: false
 tags: ["Python", "PowerShell", "Microsoft 365", "Automatisation", "Active Directory", "Entra ID", "Git", "SharePoint", "Letsignit"]
 showToc: false
-weight: 201
+weight: 202
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
