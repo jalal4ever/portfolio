@@ -206,7 +206,11 @@ Pour chaque page publiee, il controle :
 * la **continuite du rail** de la frise : le filet doit relier chaque point au
   suivant, sans interruption ;
 * l'absence de **filet dans les points** de la frise : le filet s'arrete a
-  4 px du bord de chaque point (tolerance de 0,1 px pour les arrondis).
+  4 px du bord de chaque point (tolerance de 0,1 px pour les arrondis) ;
+* l'etat de la **console d'accueil** : commande affichee, quatre lignes,
+  separateurs a virgule, absence de lien, absence de texte identique au
+  reste de la page, alignement des libelles sur la premiere ligne de leur
+  valeur et retrait suspendu des valeurs longues.
 
 Il produit un rapport Markdown (une section par page), un rapport JSON et une
 **planche de captures par page** (toutes les largeurs cote a cote).

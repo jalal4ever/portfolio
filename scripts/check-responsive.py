@@ -17,7 +17,10 @@ Pour chaque page publiee, l'outil controle :
 * des images non deformees (ratio affiche = ratio reel) ;
 * un menu mobile qui s'ouvre et se ferme sans chevauchement ;
 * la **continuité du rail** de la frise : le filet relie chaque point au suivant ;
-* l'absence de **filet dans les points** de la frise (marge de 4 px).
+* l'absence de **filet dans les points** de la frise (marge de 4 px) ;
+* l'etat de la **console d'accueil** : commande, quatre lignes, separateurs,
+  absence de lien, absence de doublon avec le reste de la page, alignement
+  des libelles sur la premiere ligne de leur valeur et retrait suspendu.
 
 Sortie : un rapport Markdown (une section par page), un rapport JSON et une
 planche de captures par page (toutes les largeurs cote a cote).
@@ -345,6 +348,93 @@ JS_CONTROLES = r"""
       });
     });
   });
+
+
+  // 9. Console d'etat du poste : structure, doublons, alignement, retrait.
+  const blocConsole = document.querySelector('.console');
+  if (blocConsole) {
+    const norm = s => (s || '').replace(/\s+/g, ' ').trim();
+    const texteConsole = norm(blocConsole.textContent);
+
+    // 9a. Commande, lignes, separateurs, absence de lien et de contact.
+    const barre = blocConsole.querySelector('.console__bar');
+    const commande = barre ? norm(barre.textContent) : '';
+    if (commande !== '$ jalal --status') {
+      anomalies.push({type: 'console-etat', detail: 'la commande affiche « ' + commande + ' » au lieu de « $ jalal --status »', element: '.console__bar', texte: commande});
+    }
+    const lignesConsole = Array.from(blocConsole.querySelectorAll('.console__row'));
+    if (lignesConsole.length !== 4) {
+      anomalies.push({type: 'console-etat', detail: 'la console compte ' + lignesConsole.length + ' lignes (4 attendues)', element: '.console', texte: ''});
+    }
+    const libelles = lignesConsole.map(l => norm((l.querySelector('.console__key') || {}).textContent));
+    const attendus = ['référent', 'socle', 'en cours', 'basé en'];
+    if (libelles.join('|') !== attendus.join('|')) {
+      anomalies.push({type: 'console-etat', detail: 'libelles « ' + libelles.join(', ') + ' » au lieu de « ' + attendus.join(', ') + ' »', element: '.console', texte: ''});
+    }
+    if (texteConsole.indexOf('·') !== -1) {
+      anomalies.push({type: 'console-etat', detail: 'un separateur « · » subsiste dans la console', element: '.console', texte: texteConsole});
+    }
+    if (blocConsole.querySelector('a')) {
+      anomalies.push({type: 'console-etat', detail: 'la console contient un lien', element: '.console', texte: ''});
+    }
+    if (/@|linkedin|\bcv\b/i.test(texteConsole)) {
+      anomalies.push({type: 'console-etat', detail: 'la console repete une coordonnee de contact', element: '.console', texte: texteConsole});
+    }
+
+    // 9b. Aucun texte de la console n'existe a l'identique ailleurs sur la page.
+    const textsDehors = new Set();
+    document.querySelectorAll('body *').forEach(el => {
+      if (blocConsole.contains(el)) return;
+      const direct = Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim().length);
+      if (!direct) return;
+      const t = norm(el.textContent);
+      if (t) textsDehors.add(t);
+    });
+    Array.from(blocConsole.querySelectorAll('.console__cmd, .console__key, .console__val')).forEach(el => {
+      const t = norm(el.textContent);
+      if (!t) return;
+      if (textsDehors.has(t)) {
+        anomalies.push({type: 'console-doublon', detail: 'texte identique ailleurs sur la page : ' + t, element: chemin(el), texte: t});
+      }
+    });
+
+    // 9c. Le libelle est aligne sur la premiere ligne de sa valeur.
+    lignesConsole.forEach(l => {
+      const dt = l.querySelector('.console__key');
+      const dd = l.querySelector('.console__val');
+      if (!dt || !dd) return;
+      const rdt = rect(dt), rdd = rect(dd);
+      if (rdt.right > rdd.left + 1) return;   // libelle empile au-dessus : rien a aligner
+      const plage = document.createRange();
+      plage.selectNodeContents(dt.firstChild || dt);
+      const rectsDt = plage.getClientRects();
+      plage.selectNodeContents(dd.firstChild || dd);
+      const rectsDd = plage.getClientRects();
+      if (!rectsDt.length || !rectsDd.length) return;
+      const ecart = rectsDt[0].top - rectsDd[0].top;
+      if (Math.abs(ecart) > 1) {
+        anomalies.push({type: 'console-alignement', detail: 'le libelle est a ' + Math.round(ecart) + ' px de la premiere ligne de la valeur', element: chemin(dt), texte: norm(dt.textContent)});
+      }
+    });
+
+    // 9d. Les valeurs longues reviennent a la ligne avec un retrait suspendu.
+    lignesConsole.forEach(l => {
+      const dt = l.querySelector('.console__key');
+      const dd = l.querySelector('.console__val');
+      if (!dd) return;
+      // Sous 480 px le libelle est empile au-dessus de la valeur : il n'y a
+      // alors pas de colonne a indenter.
+      if (dt && rect(dt).right > rect(dd).left + 1) return;
+      const plage = document.createRange();
+      plage.selectNodeContents(dd.firstChild || dd);
+      const rects = Array.from(plage.getClientRects()).filter(r => r.width > 1);
+      if (rects.length < 2) return;
+      const retrait = rects[1].left - rects[0].left;
+      if (retrait < 1) {
+        anomalies.push({type: 'console-retrait', detail: 'la suite de la valeur n est pas en retrait suspendu (' + Math.round(retrait) + ' px)', element: chemin(dd), texte: norm(dd.textContent)});
+      }
+    });
+  }
 
   return anomalies;
 }

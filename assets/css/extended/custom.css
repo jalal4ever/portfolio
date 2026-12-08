@@ -89,10 +89,10 @@
     --signal-ink: #ffffff;
     --console-bg: #14181b;
     --console-ink: #e7eae8;
-    --console-muted: #8b959c;
+    --console-muted: #9aa4ab;
     --console-key: #6fcaab;
-    --console-bar: #000000;
-    --console-edge: #000000;
+    --console-edge: #333b41;
+    --console-rule: #2b3237;
 
     --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -135,12 +135,12 @@
     --focus: #45c295;
     --signal-wash: rgba(69, 194, 149, 0.12);
     --signal-ink: #0c1512;
-    --console-bg: #080b0d;
+    --console-bg: #060809;
     --console-ink: #e7eae8;
-    --console-muted: #8b959c;
+    --console-muted: #9aa4ab;
     --console-key: #6fcaab;
-    --console-bar: #000000;
-    --console-edge: #000000;
+    --console-edge: #333c42;
+    --console-rule: #242b30;
     --code-bg: #1b2124;
 
     --theme: var(--paper);
@@ -777,8 +777,16 @@ code, kbd, pre, samp {
     box-shadow: none;
 }
 
-/* --- Accueil : console de poste (signature) ---------------------------- */
+/* --- Accueil : console d'etat du poste (signature) --------------------- */
 
+/* Le bloc garde un fond sombre dans les deux themes : c'est la seule
+   surface du site qui ne suit pas le theme. Il se distingue du fond de
+   page par un filet d'un pixel et par une teinte legerement differente.
+   Contrastes (texte sur le fond du bloc, AA = 4,5:1) :
+   theme clair, fond #14181b : libelles #6fcaab = 9,1:1 ; valeurs #e7eae8 =
+   14,7:1 ; texte de la barre #9aa4ab = 7,0:1.
+   theme sombre, fond #060809 : libelles 10,2:1 ; valeurs 16,6:1 ;
+   texte de la barre 7,9:1. */
 .console {
     margin: var(--space-32) 0;
     background: var(--console-bg);
@@ -787,21 +795,25 @@ code, kbd, pre, samp {
     overflow: hidden;
 }
 
+/* Une seule barre de titre, fine, de la meme teinte que le corps du
+   bloc : un filet d'un pixel la separe du contenu. Plus de bandeau noir
+   plein, trop contrasté en theme clair. */
 .console__bar {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--console-muted);
-    background: var(--console-bar);
-    border-bottom: var(--hairline) solid var(--console-edge);
-    padding: var(--space-8) var(--space-24);
-    margin: 0;
     display: flex;
     align-items: center;
     gap: var(--space-8);
+    margin: 0;
+    padding: var(--space-4) var(--space-24);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--console-muted);
+    background: var(--console-bg);
+    border-bottom: var(--hairline) solid var(--console-rule);
 }
 
-.console__bar::before {
-    content: "";
+/* Point vert : decoratif, masque aux lecteurs d'ecran. */
+.console__dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -809,11 +821,21 @@ code, kbd, pre, samp {
     flex: none;
 }
 
-.console__bar::after {
-    content: "";
+.console__prompt {
+    color: var(--console-key);
+}
+
+.console__cmd {
+    color: var(--console-ink);
+}
+
+/* Curseur : seule animation du bloc, immobile si le mouvement est
+   reduit. */
+.console__caret {
     width: 7px;
     height: 13px;
     background: var(--console-key);
+    flex: none;
     animation: caret 1.15s steps(1) infinite;
 }
 
@@ -824,17 +846,25 @@ code, kbd, pre, samp {
 
 .console__body {
     margin: 0;
-    padding: var(--space-16) var(--space-24) var(--space-24);
+    padding: var(--space-16) var(--space-24);
     font-family: var(--font-mono);
     font-size: 0.875rem;
     line-height: 1.75;
     color: var(--console-ink);
 }
 
+/* Une ligne = un libelle et sa valeur. Le libelle occupe une colonne
+   fixe de dix caracteres ; la valeur remplit le reste. L'alignement de
+   base place le libelle sur la premiere ligne de sa valeur. */
 .console__row {
     display: grid;
-    grid-template-columns: 13ch minmax(0, 1fr);
-    gap: 0 var(--space-16);
+    grid-template-columns: 10ch minmax(0, 1fr);
+    column-gap: var(--space-16);
+    align-items: baseline;
+}
+
+.console__row + .console__row {
+    margin-top: var(--space-12);
 }
 
 .console__key {
@@ -847,23 +877,12 @@ code, kbd, pre, samp {
     color: var(--console-muted);
 }
 
+/* Valeur longue : retour a la ligne avec retrait suspendu. La suite
+   reste alignee sous la valeur, jamais sous le libelle. */
 .console__val {
     margin: 0;
-    color: var(--console-ink);
-}
-
-.console__val a {
-    color: var(--console-key);
-    text-decoration: none;
-    border-bottom: var(--hairline) dotted var(--console-key);
-    min-height: var(--size-touch);
-    display: inline-flex;
-    align-items: center;
-}
-
-.console__val a:hover {
-    background: transparent;
-    border-bottom-style: solid;
+    padding-left: 2ch;
+    text-indent: -2ch;
 }
 
 /* --- Accueil : sections ------------------------------------------------ */
@@ -1748,6 +1767,19 @@ code, kbd, pre, samp {
     .hero .cta a {
         width: 100%;
     }
+
+    /* Sous 480 px : le libelle passe au-dessus de sa valeur, a 4 px,
+       et les lignes de la console restent espacees de 12 px. */
+    .console__row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--space-4);
+        align-items: start;
+    }
+
+    .console__val {
+        padding-left: 0;
+        text-indent: 0;
+    }
 }
 
 /* Telephone en paysage (hauteur inferieure a 500 px) : meme disposition en
@@ -1782,14 +1814,6 @@ code, kbd, pre, samp {
         font-size: 16px;
     }
 
-
-    .console__row {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .console__key {
-        margin-top: var(--space-8);
-    }
 
     .cards {
         grid-template-columns: minmax(0, 1fr);
@@ -1861,7 +1885,7 @@ code, kbd, pre, samp {
 /* --- Mouvement reduit -------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .console__bar::after {
+    .console__caret {
         animation: none;
     }
 

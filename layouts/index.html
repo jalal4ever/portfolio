@@ -90,16 +90,32 @@
     {{- end -}}
 </section>
 
-<section class="console" aria-label="Console de poste">
-    <p class="console__bar">$ jalal --profile</p>
+{{- /* Console d'etat du poste : quatre lignes de commande, sans lien.
+       Le contact (e-mail, LinkedIn, CV) reste dans l'en-tete, le haut de
+       page et la section Contact : il n'est pas repete ici. */ -}}
+<section class="console" aria-label="Console d'&eacute;tat du poste">
+    <p class="console__bar">
+        <span class="console__dot" aria-hidden="true"></span>
+        <span class="console__prompt" aria-hidden="true">$</span>
+        <span class="console__cmd">jalal --status</span>
+        <span class="console__caret" aria-hidden="true"></span>
+    </p>
     <dl class="console__body">
         <div class="console__row">
-            <dt class="console__key">socle</dt>
-            <dd class="console__val">Windows Server &middot; Linux &middot; Active Directory &middot; VMware &middot; Ansible &middot; Docker</dd>
+            <dt class="console__key">r&eacute;f&eacute;rent</dt>
+            <dd class="console__val">identit&eacute;s, poste de travail, standards syst&egrave;mes, services d'infrastructure, bastion, supervision</dd>
         </div>
         <div class="console__row">
-            <dt class="console__key">contact</dt>
-            <dd class="console__val"><a href="mailto:{{ $email }}">{{ $email }}</a> &middot; <a href="{{ $linkedin }}">LinkedIn</a>{{ with $cv }} &middot; <a href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a>{{ end }}</dd>
+            <dt class="console__key">socle</dt>
+            <dd class="console__val">Windows Server, Linux, Active Directory, Entra ID, Intune, Python, Ansible</dd>
+        </div>
+        <div class="console__row">
+            <dt class="console__key">en cours</dt>
+            <dd class="console__val">refonte de la supervision, migration Paragon, int&eacute;gration RoboPack</dd>
+        </div>
+        <div class="console__row">
+            <dt class="console__key">bas&eacute; en</dt>
+            <dd class="console__val">Haute-Savoie (74)</dd>
         </div>
     </dl>
 </section>
