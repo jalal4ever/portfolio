@@ -1358,11 +1358,13 @@ code, kbd, pre, samp {
     width: 100%;
     /* La place de la couverture est reservee avant le chargement :
        la mise en page ne bouge plus quand l image arrive.
-       La hauteur reste bornee a 230 px comme en phase 1. */
+       La hauteur reste bornee a 230 px comme en phase 1 ; le haut de l image
+       est conserve pour que le titre dessine reste lisible. */
     aspect-ratio: 16 / 9;
     height: auto;
     max-height: 230px;
     object-fit: cover;
+    object-position: top;
     display: block;
 }
 
@@ -1505,7 +1507,11 @@ code, kbd, pre, samp {
 }
 
 .article .entry-cover {
-    margin: 0 0 var(--space-32);
+    /* 32 px au-dessus et au-dessous : la couverture se detache du titre et du
+       contenu. Elle occupe la largeur du texte de la fiche, centree. */
+    margin: var(--space-32) 0 var(--space-32);
+    margin-inline: auto;
+    max-width: var(--measure-article);
     border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     overflow: hidden;
@@ -1513,12 +1519,12 @@ code, kbd, pre, samp {
 }
 
 .article .entry-cover img {
+    /* L image est affichee en entier, sans recadrage : pas de object-fit, pas
+       de hauteur fixe. La place est reservee par les attributs width et height
+       (1280 x 720, donc 16/9) : la mise en page ne bouge pas au chargement. */
     width: 100%;
-    /* Memoi que la liste : place reservee avant chargement. */
-    aspect-ratio: 16 / 9;
     height: auto;
     display: block;
-    object-fit: cover;
 }
 
 /* Deux versions de la couverture : la version foncee (fond sombre) est
