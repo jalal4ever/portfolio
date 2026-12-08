@@ -204,7 +204,9 @@ Pour chaque page publiee, il controle :
 * des **images non deformees** (ratio affiche = ratio reel) ;
 * un **menu mobile** qui s'ouvre et se ferme sans chevauchement ;
 * la **continuite du rail** de la frise : le filet doit relier chaque point au
-  suivant, sans interruption.
+  suivant, sans interruption ;
+* l'absence de **filet dans les points** de la frise : le filet s'arrete a
+  4 px du bord de chaque point (tolerance de 0,1 px pour les arrondis).
 
 Il produit un rapport Markdown (une section par page), un rapport JSON et une
 **planche de captures par page** (toutes les largeurs cote a cote).

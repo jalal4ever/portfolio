@@ -919,6 +919,7 @@ code, kbd, pre, samp {
     --rail-w: 24px;                 /* largeur de la colonne du rail */
     --rail-x: 12px;                 /* axe du rail et des points */
     --dot-size: 10px;               /* diametre du point des postes passes */
+    --rail-clearance: 4px;          /* espace entre le filet et un point */
     --title-line-height: 28px;      /* hauteur de ligne de l'intitule */
     --period-line-height: 20px;     /* hauteur de ligne de la periode */
     --journal-gap: 48px;            /* espacement vertical entre les entrees */
@@ -940,6 +941,16 @@ code, kbd, pre, samp {
     align-items: start;
     min-width: 0;
     padding-bottom: var(--journal-gap);
+    /* Diametre du point suivant : le filet s'arrete 4 px avant lui. Le poste
+       en cours a un point plus grand, le segment precedent s'arrete donc plus
+       tot pour garder la meme marge. */
+    --dot-size-next: 10px;
+}
+
+/* L'entree dont le point suivant est le poste en cours : le segment doit
+   s'arreter plus tot pour garder la meme marge de 4 px. */
+.journal__item:has(+ .journal__item--ongoing) {
+    --dot-size-next: 12px;
 }
 
 .journal__period {
@@ -976,14 +987,16 @@ code, kbd, pre, samp {
     grid-template-rows: var(--title-line-height) 1fr;
 }
 
-/* Filet d'un pixel, couleur de bordure du theme : il passe par le centre des
-   points, du premier au dernier. Le dernier point ne trace rien. */
+/* Filet d'un pixel, couleur de bordure du theme. Il est trace en segments,
+   un par intervalle : chaque segment part du bord bas d'un point et s'arrete
+   au bord haut du point suivant, a 4 px de chaque cote. Aucun pixel du rail
+   ne touche donc un point. Le dernier point ne trace rien. */
 .journal__rail::before {
     content: "";
     position: absolute;
     left: var(--rail-x);
-    top: calc(var(--rail-offset) + var(--title-line-height) / 2);
-    bottom: calc(-1 * (var(--journal-gap) + var(--rail-offset) + var(--title-line-height) / 2));
+    top: calc(var(--rail-offset) + var(--title-line-height) / 2 + var(--dot-size) / 2 + var(--rail-clearance));
+    bottom: calc(-1 * (var(--journal-gap) + var(--rail-offset) + var(--title-line-height) / 2 - var(--dot-size-next) / 2 - var(--rail-clearance)));
     width: var(--hairline);
     background: var(--rule-strong);
 }
@@ -991,7 +1004,10 @@ code, kbd, pre, samp {
 .journal__item:last-child .journal__rail::before {
     display: none;
 }
-/* Point : centre sur le rail, centre sur la premiere ligne de l'intitule. */
+/* Point : centre sur le rail, centre sur la premiere ligne de l'intitule.
+   L'interieur du point vide est rempli par la couleur de fond du theme, opaque
+   (--paper est une couleur pleine) : le disque masque ce qu'il derriere et
+   reste lisible sur le filet qui passe a cote. */
 .journal__dot {
     grid-row: 1;
     grid-column: 1;

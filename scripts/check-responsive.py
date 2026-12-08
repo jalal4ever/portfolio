@@ -15,7 +15,9 @@ Pour chaque page publiee, l'outil controle :
 * des cibles tactiles d'au moins 44 px en pointeur grossier ;
 * un corps de texte d'au moins 16 px ;
 * des images non deformees (ratio affiche = ratio reel) ;
-* un menu mobile qui s'ouvre et se ferme sans chevauchement.
+* un menu mobile qui s'ouvre et se ferme sans chevauchement ;
+* la **continuité du rail** de la frise : le filet relie chaque point au suivant ;
+* l'absence de **filet dans les points** de la frise (marge de 4 px).
 
 Sortie : un rapport Markdown (une section par page), un rapport JSON et une
 planche de captures par page (toutes les largeurs cote a cote).
@@ -246,63 +248,101 @@ JS_CONTROLES = r"""
     });
   }
 
-  // 7. Continuite du rail de la frise : le filet doit relier chaque point
-  //    au suivant, sans interruption.
+  // 7. Rail de la frise : le filet est trace en segments, un par intervalle.
+  //    Chaque segment part du bord bas d'un point et s'arrete au bord haut
+  //    du point suivant, a 4 px de chaque cote.
+  // 8. Aucun pixel du rail ne doit se trouver dans un point ni sur son contour.
   document.querySelectorAll('.journal').forEach((journal) => {
     const items = Array.from(journal.querySelectorAll('.journal__item'));
+    const points = [];
+    const segments = [];
     items.forEach((it, i) => {
       const rail = it.querySelector('.journal__rail');
       const dot = it.querySelector('.journal__dot');
       if (!rail || !dot) return;
-      const cs = getComputedStyle(rail, '::before');
       const r = rail.getBoundingClientRect();
       const d = dot.getBoundingClientRect();
-      const centre = d.top + d.height / 2;
-      // Aucune rangee tracee : uniquement acceptable pour la derniere entree.
-      if (cs.display === 'none' || cs.content === 'none') {
-        if (i < items.length - 1) {
-          anomalies.push({
-            type: 'rail-interrompu',
-            detail: 'le rail ne relie pas l\'entree ' + (i + 1) + ' a la suivante',
-            element: chemin(it),
-            texte: texte(it)
-          });
-        }
-        return;
-      }
-      const haut = parseFloat(cs.top);
-      const bas = parseFloat(cs.bottom);
-      if (isNaN(haut) || isNaN(bas)) return;
       // Sous un zoom navigateur, les coordonnees de getBoundingClientRect sont
       // mises a l echelle alors que les valeurs calculees ne le sont pas :
-      // on ramene le tout dans la meme unite.
-      const echelle = (r.height > 0 && rail.offsetHeight > 0) ? r.height / rail.offsetHeight : 1;
-      const debut = r.top + haut * echelle;
-      // bottom est negatif : le filet descend de cette valeur sous le rail.
-      const fin = r.top + r.height - bas * echelle;
-      if (Math.abs(debut - centre) > 2) {
-        anomalies.push({
-          type: 'rail-interrompu',
-          detail: 'le filet commence a ' + Math.round(debut - centre) + ' px du centre du point',
-          element: chemin(it),
-          texte: texte(it)
+      // on ramene le tout dans la meme unite. Le point est mesure (diametre
+      // entier) et non la colonne, dont la hauteur arrondie fausserait le
+      // facteur. Ce facteur met aussi les marges (4 px) a l echelle du zoom.
+      const echelle = (d.height > 0 && dot.offsetHeight > 0) ? d.height / dot.offsetHeight : 1;
+      points.push({item: i, el: it, r: d, echelle: echelle});
+      ['::before', '::after'].forEach((nom) => {
+        const cs = getComputedStyle(rail, nom);
+        if (!cs || cs.content === 'none' || cs.display === 'none') return;
+        const haut = parseFloat(cs.top);
+        const bas = parseFloat(cs.bottom);
+        const gauche = parseFloat(cs.left);
+        const largeur = parseFloat(cs.width);
+        if (isNaN(haut) || isNaN(bas) || isNaN(gauche) || isNaN(largeur)) return;
+        segments.push({
+          item: i,
+          el: it,
+          haut: r.top + haut * echelle,
+          bas: r.top + r.height - bas * echelle,
+          gauche: r.left + gauche * echelle,
+          droite: r.left + (gauche + largeur) * echelle
         });
+      });
+    });
+
+    // 7. Continuite : entre deux points consecutifs, le rail forme une chaine
+    //    continue, du bord bas du premier au bord haut du suivant.
+    for (let i = 0; i + 1 < points.length; i++) {
+      const a = points[i], b = points[i + 1];
+      const haut = a.r.bottom, bas = b.r.top;
+      // Seuls les segments qui couvrent l'intervalle entre les deux points
+      // comptent : le filet du point suivant appartient a l intervalle suivant.
+      const k = a.echelle;
+      const bouts = segments.filter(s => s.item === i || s.item === i + 1)
+        .filter(s => Math.max(s.haut, s.bas) > haut - 2 * k && Math.min(s.haut, s.bas) < bas + 2 * k)
+        .filter(s => s.droite > a.r.left && s.gauche < a.r.right)
+        .map(s => [Math.min(s.haut, s.bas), Math.max(s.haut, s.bas)])
+        .sort((x, y) => x[0] - y[0]);
+      const fusion = [];
+      bouts.forEach((s) => {
+        const dernier = fusion[fusion.length - 1];
+        if (dernier && s[0] <= dernier[1] + 2) dernier[1] = Math.max(dernier[1], s[1]);
+        else fusion.push([s[0], s[1]]);
+      });
+      if (!fusion.length) {
+        anomalies.push({type: 'rail-interrompu', detail: 'aucun filet entre l\'entree ' + (i + 1) + ' et la suivante', element: chemin(a.el), texte: texte(a.el)});
+        continue;
       }
-      if (i < items.length - 1) {
-        const suivant = items[i + 1].querySelector('.journal__dot');
-        if (suivant) {
-          const ds = suivant.getBoundingClientRect();
-          const cible = ds.top + ds.height / 2;
-          if (Math.abs(fin - cible) > 2) {
-            anomalies.push({
-              type: 'rail-interrompu',
-              detail: 'le filet s\'arrete a ' + Math.round(fin - cible) + ' px du centre du point suivant',
-              element: chemin(it),
-              texte: texte(it)
-            });
-          }
+      const depart = fusion[0][0], arrivee = fusion[fusion.length - 1][1];
+      if (Math.abs(depart - (haut + 4 * k)) > 2 * k) {
+        anomalies.push({type: 'rail-interrompu', detail: 'le filet part a ' + Math.round((depart - haut) / k) + ' px du bord bas du point (4 px attendus)', element: chemin(a.el), texte: texte(a.el)});
+      }
+      if (Math.abs(arrivee - (bas - 4 * k)) > 2 * k) {
+        anomalies.push({type: 'rail-interrompu', detail: 'le filet s\'arrete a ' + Math.round((bas - arrivee) / k) + ' px du bord haut du point suivant (4 px attendus)', element: chemin(a.el), texte: texte(a.el)});
+      }
+      for (let k = 1; k < fusion.length; k++) {
+        if (fusion[k][0] - fusion[k - 1][1] > 2) {
+          anomalies.push({type: 'rail-interrompu', detail: 'le filet est interrompu sur ' + Math.round(fusion[k][0] - fusion[k - 1][1]) + ' px', element: chemin(a.el), texte: texte(a.el)});
         }
       }
+    }
+
+    // 8. Aucun pixel du rail dans un point, ni sur son contour.
+    points.forEach((p) => {
+      const marge = 4 * p.echelle;
+      // 0,1 px de tolerance : la mise en page arrondit au dixieme de pixel.
+      const jeu = 0.1 * p.echelle;
+      segments.forEach((s) => {
+        const hautSeg = Math.min(s.haut, s.bas), basSeg = Math.max(s.haut, s.bas);
+        const verticale = hautSeg < p.r.bottom + marge - jeu && basSeg > p.r.top - marge + jeu;
+        const horizontale = s.droite > p.r.left - marge && s.gauche < p.r.right + marge;
+        if (verticale && horizontale) {
+          anomalies.push({
+            type: 'rail-dans-point',
+            detail: 'le filet passe dans le point de l\'entree ' + (p.item + 1),
+            element: chemin(p.el),
+            texte: texte(p.el)
+          });
+        }
+      });
     });
   });
 
@@ -392,6 +432,10 @@ def servir(racine: Path, port: int):
     class Serveur(http.server.ThreadingHTTPServer):
         daemon_threads = True
         allow_reuse_address = True
+        # File d'attente large : le navigateur ouvre plusieurs connexions
+        # simultanees, une file courte fait echouer des requetes (connexion
+        # refusee) et pollue le rapport avec la page d'erreur du navigateur.
+        request_queue_size = 128
 
         def handle_error(self, request, client_address):
             # Les requets annules par le navigateur (fermeture de contexte)
@@ -443,6 +487,15 @@ def controles(page, base, chemin, largeur, theme, etat=None):
     try:
         page.goto(base + chemin, wait_until="load", timeout=20000)
         page.wait_for_timeout(120)
+        # Page d'erreur du navigateur : le serveur n'a pas repondu. Les
+        # controles y mesureraient la page d'erreur, pas le site.
+        if page.url.startswith("chrome-error://"):
+            return [{
+                "type": "erreur-outil",
+                "detail": "page non servie (connexion refusee ou reponse absente)",
+                "element": chemin,
+                "texte": "",
+            }]
         try:
             page.evaluate("() => document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true")
         except Exception:
