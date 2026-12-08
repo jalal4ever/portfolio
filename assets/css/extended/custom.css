@@ -1355,16 +1355,12 @@ code, kbd, pre, samp {
 }
 
 .post-entry .entry-cover img {
+    /* La couverture est affichee en entier, comme dans les fiches : pas de
+       bande de 230 px, pas de object-fit, pas de recadrage. La place est
+       reservee par les attributs width et height (1280 x 720, donc 16/9) :
+       la mise en page ne bouge pas au chargement. */
     width: 100%;
-    /* La place de la couverture est reservee avant le chargement :
-       la mise en page ne bouge plus quand l image arrive.
-       La hauteur reste bornee a 230 px comme en phase 1 ; le haut de l image
-       est conserve pour que le titre dessine reste lisible. */
-    aspect-ratio: 16 / 9;
     height: auto;
-    max-height: 230px;
-    object-fit: cover;
-    object-position: top;
     display: block;
 }
 
