@@ -1184,6 +1184,9 @@ code, kbd, pre, samp {
 .card__cover {
     aspect-ratio: 16 / 9;
     overflow: hidden;
+    /* Filet et coins arrondis identiques aux autres couvertures. */
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
     background: var(--rule);
 }
 
@@ -1344,7 +1347,10 @@ code, kbd, pre, samp {
 .post-entry .entry-cover {
     margin: 0 0 var(--space-16);
     overflow: hidden;
-    border-radius: var(--radius-sm);
+    /* Filet d'un pixel et coins arrondis identiques partout : la couverture
+       se detache du fond de page, dans les deux themes. */
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
     background: var(--surface);
 }
 
@@ -1359,6 +1365,7 @@ code, kbd, pre, samp {
     object-fit: cover;
     display: block;
 }
+
 
 .entry__meta {
     display: flex;
@@ -1512,6 +1519,27 @@ code, kbd, pre, samp {
     height: auto;
     display: block;
     object-fit: cover;
+}
+
+/* Deux versions de la couverture : la version foncee (fond sombre) est
+   affichee en theme clair, la version claire (fond papier) en theme sombre.
+   La bascule se fait sur l attribut data-theme : aucun script, la CSP ne
+   change pas. La version masquee reste dans le HTML, pour etre affichee a la
+   bascule du theme ; le navigateur la charge malgre son affichage masque,
+   ce qui est mesure dans l onglet reseau et signale dans le rapport. */
+.entry-cover img.entry-cover__img--light,
+.card__cover img.entry-cover__img--light {
+    display: none;
+}
+
+:root[data-theme="dark"] .entry-cover img.entry-cover__img--light,
+:root[data-theme="dark"] .card__cover img.entry-cover__img--light {
+    display: block;
+}
+
+:root[data-theme="dark"] .entry-cover img.entry-cover__img--dark,
+:root[data-theme="dark"] .card__cover img.entry-cover__img--dark {
+    display: none;
 }
 
 /* Longueur de ligne des fiches : environ 70 caracteres (la chasse

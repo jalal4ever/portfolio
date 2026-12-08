@@ -10,7 +10,8 @@ tags: ["Apache Guacamole", "Linux", "Sécurité", "Identité"]
 showToc: false
 weight: 199
 cover:
-    image: "projects/bastion-acces-distant/Cover.webp"
+    image: "cover-dark.webp"
+    imageLight: "cover-light.webp"
 ---
 
 ## Un accès contrôlé aux serveurs

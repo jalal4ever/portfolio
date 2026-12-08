@@ -106,9 +106,10 @@
     </div>
     <ul class="cards">
         {{- range $prj }}
+        {{- $prj := . }}
         <li class="card">
             {{- with .Params.cover.image }}
-            <div class="card__cover"><img src="{{ . | absURL }}" alt="" loading="lazy"></div>
+            <div class="card__cover">{{ partial "cover_img.html" (dict "page" $prj "src" . "srcLight" $prj.Params.cover.imageLight "loading" "lazy" "sizes" "(min-width: 768px) 560px, 100vw" "alt" "") }}</div>
             {{- end }}
             <div class="card__body">
                 <span class="card__date">{{ .Params.dateString | default "" }}</span>

@@ -10,7 +10,8 @@ tags: ["Zabbix", "Grafana", "Uptime Kuma", "Supervision"]
 showToc: false
 weight: 200
 cover:
-    image: "projects/refonte-supervision/Cover.webp"
+    image: "cover-dark.webp"
+    imageLight: "cover-light.webp"
 ---
 
 ## Supervision sur plusieurs environnements

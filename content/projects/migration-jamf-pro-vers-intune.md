@@ -8,7 +8,8 @@ tags: ["Intune", "macOS", "Jamf", "Apple Business Manager", "Microsoft 365"]
 showToc: false
 weight: 198
 cover:
-    image: "projects/migration-jamf-pro-vers-intune/Cover.webp"
+    image: "cover-dark.webp"
+    imageLight: "cover-light.webp"
 ---
 
 ## Un parc Windows, un parc macOS

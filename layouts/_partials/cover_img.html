@@ -1,0 +1,36 @@
+{{- /* Image de couverture : deux versions, une par theme. La version foncee
+       (fond sombre) est affichee en theme clair, la version claire (fond
+       papier) en theme sombre : la bascule se fait en CSS, sur l attribut
+       data-theme, sans script et sans toucher a la CSP.
+       Les largeurs 640, 960 et 1280 px sont servies par Hugo.
+       Contexte : page, src, srcLight, loading, sizes, alt. */ -}}
+{{- $page := .page -}}
+{{- $src := .src -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $sizes := .sizes | default "(min-width: 768px) 560px, 100vw" -}}
+{{- $alt := .alt | default "" -}}
+{{- $variantes := slice (dict "src" $src "classe" "entry-cover__img--dark") -}}
+{{- with .srcLight -}}
+  {{- if ne . $src -}}
+    {{- $variantes = $variantes | append (dict "src" . "classe" "entry-cover__img--light") -}}
+  {{- end -}}
+{{- end -}}
+{{- range $variantes -}}
+  {{- $res := $page.Resources.GetMatch (printf "*%s*" .src) -}}
+  {{- $srcset := slice -}}
+  {{- $url := .src | absURL -}}
+  {{- $w := 1280 -}}
+  {{- $h := 720 -}}
+  {{- with $res -}}
+    {{- $url = .Permalink -}}
+    {{- $w = .Width -}}
+    {{- $h = .Height -}}
+    {{- range (slice 640 960) -}}
+      {{- if ge $res.Width . -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" (($res.Resize (printf "%dx" .)).Permalink) .) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $res.Permalink $res.Width) -}}
+  {{- end -}}
+  <img class="entry-cover__img {{ .classe }}" loading="{{ $loading }}" srcset="{{ delimit $srcset ", " }}" src="{{ $url }}" sizes="{{ $sizes }}" width="{{ $w }}" height="{{ $h }}" alt="{{ $alt }}">
+{{- end -}}

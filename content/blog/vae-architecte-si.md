@@ -10,7 +10,7 @@ aliases:
 tags: ["VAE", "Architect", "System"]
 weight: 100
 cover:
-    image: "/blog/vae-architecte-si/Cover.webp"
+    image: "cover.webp"
 ---
 
 ## Introduction

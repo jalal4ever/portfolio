@@ -8,7 +8,8 @@ tags: ["Powershell", "Batch", "PHP", "Ansible", "Vagrant", "VMWare", "Vcenter", 
 showToc: false
 weight: 201
 cover:
-    image: "projects/web-interface-vcenter/Cover.webp"
+    image: "cover-dark.webp"
+    imageLight: "cover-light.webp"
 ---
 
 ## Une interface pour créer les machines virtuelles

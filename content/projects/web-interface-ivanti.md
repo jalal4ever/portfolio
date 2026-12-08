@@ -8,7 +8,8 @@ tags: ["Powershell", "PHP", "Python", "Ivanti", "HTML", "CSS"]
 showToc: false
 weight: 201
 cover:
-    image: "projects/web-interface-ivanti/Cover.webp"
+    image: "cover-dark.webp"
+    imageLight: "cover-light.webp"
 ---
 
 ## Une interface pour Ivanti Endpoint Manager

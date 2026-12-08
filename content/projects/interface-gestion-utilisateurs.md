@@ -8,7 +8,8 @@ tags: ["Python", "PowerShell", "Microsoft 365", "Automatisation", "Active Direct
 showToc: false
 weight: 201
 cover:
-    image: "projects/interface-gestion-utilisateurs/Cover.webp"
+    image: "cover-dark.webp"
+    imageLight: "cover-light.webp"
 ---
 
 ## Une gestion centralisée du cycle de vie
