@@ -27,6 +27,16 @@ X-Content-Type-Options = "nosniff"
 X-Frame-Options = "DENY"
 Referrer-Policy = "strict-origin-when-cross-origin"
 Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()"
+# HSTS simple : le sous-domaine portfolio.elharda.com passe en HTTPS force
+# pendant un an. includeSubDomains et preload restent des options, car ils
+# toucheraient tout elharda.com (messagerie comprise).
+Strict-Transport-Security = "max-age=31536000"
+# Isolation du contexte de navigation et des ressources : aucune interaction
+# avec un site tiers, ce que le site ne fait pas.
+Cross-Origin-Opener-Policy = "same-origin"
+Cross-Origin-Resource-Policy = "same-origin"
+# Aucun partage hors origine pour les documents (PDF compris).
+X-Permitted-Cross-Domain-Policies = "none"
 Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-dH+oOZOdDv+MWU0F8bCZOoFHX0jFM4+bwNqOKujbv90='; script-src 'self' 'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=' 'sha256-BpEdBCM/4BJbN8LWEqCQKlp9VGzetdD0UbdMayNyD28=' 'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=' 'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=' 'sha256-nawmC68LrVTUSJ8W9ADzoVQTftmGe/LwWcKQpw9FQ4M='; upgrade-insecure-requests"
 
 # Apercus de deploiement : ils ne doivent jamais etre indexes. La regle
