@@ -47,6 +47,64 @@ Cache-Control = "public, max-age=3600"
 # --------------------------------------------------------------------------- #
 # Redirections 301 : URLs renommees en phase 0
 # --------------------------------------------------------------------------- #
+# Les etiquettes sont harmonisees (Microsoft Intune, Microsoft Entra ID,
+# Ivanti Endpoint Manager) et les etiquettes generiques (Securite, Identite,
+# Automatisation) sont retirees : les anciennes URL de taxonomie sont
+# redirigees.
+[[redirects]]
+from = "/tags/intune/"
+to = "/tags/microsoft-intune/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/entra-id/"
+to = "/tags/microsoft-entra-id/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/azure-entra-id/"
+to = "/tags/microsoft-entra-id/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/ivanti/"
+to = "/tags/ivanti-endpoint-manager/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/automatisation/"
+to = "/tags/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/securite/"
+to = "/tags/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/sécurité/"
+to = "/tags/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/identite/"
+to = "/tags/"
+status = 301
+force = true
+
+[[redirects]]
+from = "/tags/identité/"
+to = "/tags/"
+status = 301
+force = true
+
 # La fiche "Une interface web pour Ivanti Endpoint Manager" a ete fusionnee
 # dans la fiche "Refonte de la chaine de deploiement Ivanti EPM".
 [[redirects]]

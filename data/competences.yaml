@@ -28,7 +28,7 @@ domaines:
   - titre: "Identités et accès"
     etiquettes:
       - "Active Directory"
-      - "Entra ID hybride"
+      - "Microsoft Entra ID hybride"
       - "MFA"
       - "Accès conditionnel"
       - "PKI"

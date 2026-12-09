@@ -4,7 +4,7 @@ description: "Conception d'une plateforme centralisée pour automatiser et fiabi
 date: 2025-01-01
 dateString: "De 2025 à 2026"
 draft: false
-tags: ["Python", "PowerShell", "Microsoft 365", "Automatisation", "Active Directory", "Entra ID", "Git", "SharePoint", "Letsignit"]
+tags: ["Python", "PowerShell", "Microsoft 365", "Active Directory", "Microsoft Entra ID", "Git", "SharePoint", "Letsignit"]
 showToc: false
 weight: 202
 cover:

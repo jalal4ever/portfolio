@@ -6,7 +6,7 @@ description: "Choix, conception et mise en production d'un bastion Apache Guacam
 date: 2026-07-01
 dateString: "De juillet 2026 à octobre 2026"
 draft: false
-tags: ["Apache Guacamole", "Linux", "Sécurité", "Identité"]
+tags: ["Apache Guacamole", "Linux"]
 showToc: false
 weight: 199
 cover:

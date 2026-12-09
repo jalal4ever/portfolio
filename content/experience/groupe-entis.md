@@ -13,7 +13,7 @@ roles:
 roleNote: "depuis janvier 2026, promotion interne"
 ctx: "Groupe Entis (Annecy)"
 draft: false
-tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
+tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Microsoft Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
 etiquettes:
   - "Microsoft Intune"
   - "Microsoft Entra ID"

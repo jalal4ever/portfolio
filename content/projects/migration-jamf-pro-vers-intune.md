@@ -4,7 +4,7 @@ description: "Migration de 95 Mac de Jamf Pro vers Microsoft Intune, pour une ge
 date: 2025-11-01
 dateString: "De novembre 2025 à mars 2026"
 draft: false
-tags: ["Intune", "macOS", "Jamf", "Apple Business Manager", "Microsoft 365"]
+tags: ["Microsoft Intune", "macOS", "Jamf", "Apple Business Manager", "Microsoft 365"]
 showToc: false
 weight: 198
 cover:
