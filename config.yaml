@@ -62,10 +62,11 @@ params:
     hiddenInList: false # hide on list pages and home
     hiddenInSingle: false # hide on single page
 
-  # Credit discret du theme (le bloc "Powered by" du theme a ete retire
-  # dans layouts/_partials/footer.html).
+  # Le bloc "Powered by" du theme a ete retire dans
+  # layouts/_partials/footer.html : le pied de page ne porte plus de credit
+  # de theme.
   footer:
-    text: 'Thème [PaperMod](https://github.com/adityatelange/hugo-PaperMod/)'
+    hideCopyright: false
 
   socialIcons:
     - name: "email"

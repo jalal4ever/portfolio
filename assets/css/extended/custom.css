@@ -1549,29 +1549,6 @@ code, kbd, pre, samp {
     background: var(--surface);
 }
 
-/* Le media de la couverture est le reference de positionnement de la zone
-   reservee aux logos : elle suit la taille de l'image, quelle que soit la
-   largeur de la fiche. */
-.entry-cover__media {
-    position: relative;
-}
-
-/* Zone reservee pour une rangee de logos en bas a gauche de la couverture.
-   La regle de composition : alignement sur la marge de 96 px d'une
-   couverture de 1280 px de large (7,5 %), hauteur optique de 40 px sur
-   720 px de haut (5,55 %), ecart de 32 px entre les logos. Aucune marque
-   n'ayant un logotype monochrome utilisable sans autorisation prealable, la
-   zone ne contient rien : elle n'est pas peinte. */
-.entry-cover__logos {
-    position: absolute;
-    left: 7.5%;
-    bottom: 6.6667%;
-    display: flex;
-    align-items: center;
-    gap: var(--space-32);
-    height: 5.5555%;
-}
-
 .article .entry-cover img {
     /* L image est affichee en entier, sans recadrage : pas de object-fit, pas
        de hauteur fixe. La place est reservee par les attributs width et height
@@ -1636,139 +1613,6 @@ code, kbd, pre, samp {
     border-top: var(--hairline) solid var(--rule);
 }
 
-/* --- Logo d'employeur ---------------------------------------------------- */
-
-/* Le logotype est decoratif : le nom de l'employeur est ecrit a cote, dans
-   la meme phrase. Il ne porte donc aucun texte alternatif et n'est pas une
-   image : c'est une surface peinte a travers un masque SVG, declare en
-   CSS. La meme geometrie sert ainsi aux deux themes, sans script et sans
-   changement de CSP ; la couleur peinte est celle du texte qui accompagne
-   le logotype. Le fichier SVG est la declinaison monochrome officielle de
-   la marque, repris sans modification. */
-.employer-logo {
-    display: inline-block;
-    width: var(--employer-logo-width, 32px);
-    height: var(--employer-logo-height, 32px);
-    background-color: currentColor;
-    -webkit-mask-image: var(--employer-logo-image);
-    mask-image: var(--employer-logo-image);
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-}
-
-/* Logotype « Groupe Entis » : declinaison monochrome officielle
-   (618,96 x 318,02), reprise sans modification. La largeur suit le rapport
-   de la declinaison : 62 x 32 px dans l'en-tete de fiche, 39 x 20 px dans
-   la frise. */
-.employer-logo--entis {
-    --employer-logo-image: url("/logos/groupe-entis.svg");
-}
-
-/* Le logotype et le nom sont sur une meme ligne, alignes par le centre. */
-.article__org:has(.employer-logo) {
-    display: flex;
-    align-items: center;
-    gap: var(--space-8);
-}
-
-.article__org .employer-logo {
-    --employer-logo-height: 32px;
-    --employer-logo-width: 62px;
-}
-
-/* Dans la frise, le logotype precede le nom de l'employeur, qui ouvre la
-   phrase de contexte. */
-.journal__ctx:has(.employer-logo) {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-8);
-}
-
-.journal__ctx .employer-logo {
-    --employer-logo-height: 20px;
-    --employer-logo-width: 39px;
-    /* Aligne sur la premiere ligne du texte, pas sur la hauteur du bloc. */
-    margin-top: 3px;
-}
-
-/* --- Page « Marques et logos » ------------------------------------------- */
-
-/* La page est plus large que la mesure du texte : le tableau des marques a
-   cinq colonnes et des adresses longues, la colonne de gauche suffit
-   sinon a les replier sur une syllabe. */
-.article--credits {
-    max-width: var(--container-max);
-}
-
-/* Un tableau qui depasse la largeur defile : sur petit ecran, les colonnes
-   restent lisibles au lieu de se comprimer. */
-.table-scroll {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-}
-
-.article--credits table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: var(--space-16) 0 var(--space-24);
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-
-.article--credits th,
-.article--credits td {
-    padding: var(--space-8) var(--space-12);
-    border-bottom: var(--hairline) solid var(--rule);
-    text-align: left;
-    vertical-align: top;
-    overflow-wrap: anywhere;
-}
-
-.article--credits th {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--muted);
-    white-space: nowrap;
-}
-
-.article--credits th:nth-child(1),
-.article--credits td:nth-child(1) { width: 12%; }
-.article--credits th:nth-child(2),
-.article--credits td:nth-child(2) { width: 27%; }
-.article--credits th:nth-child(3),
-.article--credits td:nth-child(3) { width: 19%; }
-.article--credits th:nth-child(4),
-.article--credits td:nth-child(4) { width: 30%; }
-.article--credits th:nth-child(5),
-.article--credits td:nth-child(5) { width: 12%; }
-
-.article--credits td:nth-child(1) {
-    font-weight: 600;
-}
-
-/* Les liens du tableau sont des blocs : chacun occupe sa ligne, la cible
-   tactile atteint 44 px de haut, et deux liens voisins ne se recouvrent pas.
-   (Un lien en ligne dans un paragraphe est deja exclu du controle de cible
-   tactile ; ici, la regle s'applique.) */
-.article--credits td a {
-    display: block;
-    padding: var(--space-12) 0;
-    min-height: var(--size-touch);
-}
-
-/* Sur petit ecran, le tableau garde une largeur minimale : il defile
-   horizontalement plutot que de comprimer les colonnes. */
-@media screen and (max-width: 767px) {
-    .article--credits table {
-        min-width: 46rem;
-    }
-}
-
 /* --- Pied de page --------------------------------------------------------- */
 
 .footer {
@@ -1793,13 +1637,6 @@ code, kbd, pre, samp {
 .footer a:hover {
     color: var(--signal);
     background: transparent;
-}
-
-/* Ligne de credits : une seule ligne discrete, sous le texte du pied de
-   page, qui ouvre la page « Marques et logos ». */
-.footer__credits {
-    margin: var(--space-8) 0 0;
-    padding: 0;
 }
 
 .top-link {

@@ -46,13 +46,9 @@ friseEtiquettes:
   - "Management d'équipe"
 showToc: false
 weight: 300
-# Employeur : le logo et le nom sont rendus par le gabarit, a partir de ces
-# trois champs. Le logotype est la declinaison monochrome officielle du
-# groupe ; il est decoratif, le nom de l'employeur est ecrit a cote.
-employer: "Groupe Entis"
-employerURL: "https://groupe-entis.fr"
-employerLogo: "entis"
 ---
+
+<p class="article__org"><a href="https://groupe-entis.fr">Groupe Entis</a></p>
 
 ## Responsable Support & Infrastructure IT
 <p class="article__sub">depuis janvier 2026, promotion interne</p>
