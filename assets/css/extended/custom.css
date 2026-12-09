@@ -255,9 +255,13 @@ code, kbd, pre, samp {
 }
 
 .header__inner {
-    display: flex;
+    display: grid;
+    /* Trois colonnes : le nom a gauche, le menu au centre, les actions a
+       droite. Les deux colonnes laterales ont la meme largeur, donc le
+       menu est centre dans le bandeau, quel que soit le contenu des
+       colonnes voisines. */
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: var(--space-24);
     height: 100%;
     /* Meme conteneur que le contenu : le nom du site et les liens sont
@@ -269,6 +273,12 @@ code, kbd, pre, samp {
 
 /* Nom a gauche : lien vers l'accueil, sans logo ni icone. */
 .header__brand {
+    justify-self: start;
+    min-width: 0;
+    /* Sur tres petit ecran, le nom est tronque plutot que de pousser les
+       boutons hors du bandeau. */
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--font-display);
     font-weight: 600;
     font-size: 1.05rem;
@@ -285,11 +295,9 @@ code, kbd, pre, samp {
     text-underline-offset: 4px;
 }
 
-/* Groupe de droite : navigation puis actions (bouton CV, bouton de theme). */
-.header__right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-8);
+/* Menu : au centre du bandeau, entre le nom et les actions. */
+.header__nav {
+    justify-self: center;
 }
 
 /* Liens du menu : texte secondaire au repos, texte principal au survol.
@@ -336,6 +344,7 @@ code, kbd, pre, samp {
 /* Actions de droite : bouton CV secondaire (contour d'un pixel, pas de fond
    plein) puis bouton de theme (icone seule). */
 .header__actions {
+    justify-self: end;
     display: flex;
     align-items: center;
     gap: var(--space-4);
@@ -457,7 +466,12 @@ code, kbd, pre, samp {
         --page-offset: var(--space-32);
     }
 
+    /* Sur mobile : une seule rangee. Le nom est a gauche, le bouton de
+       theme et le bouton Menu a droite, le menu passe dans le panneau
+       deroulant. */
     .header__inner {
+        display: flex;
+        justify-content: space-between;
         gap: var(--space-12);
         padding: 0 var(--container-pad);
     }
@@ -476,6 +490,7 @@ code, kbd, pre, samp {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        gap: var(--space-8);
         height: var(--size-touch);
         min-width: var(--size-menu);
         padding: 0 var(--space-12);
@@ -494,6 +509,47 @@ code, kbd, pre, samp {
         display: none;
     }
 
+    /* Icone du bouton : trois barres, qui deviennent une croix quand le
+       panneau est ouvert. L'icone garde la meme zone dans les deux etats :
+       le bandeau ne bouge pas a l'ouverture. */
+    .header__burger {
+        position: relative;
+        display: block;
+        flex: none;
+        width: 16px;
+        height: 12px;
+        background-image:
+            linear-gradient(currentColor, currentColor),
+            linear-gradient(currentColor, currentColor),
+            linear-gradient(currentColor, currentColor);
+        background-size: 100% 2px;
+        background-position: 0 0, 0 5px, 0 10px;
+        background-repeat: no-repeat;
+    }
+
+    .header__more[open] .header__burger {
+        background-image: none;
+    }
+
+    .header__more[open] .header__burger::before,
+    .header__more[open] .header__burger::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 16px;
+        height: 2px;
+        background: currentColor;
+    }
+
+    .header__more[open] .header__burger::before {
+        transform: rotate(45deg);
+    }
+
+    .header__more[open] .header__burger::after {
+        transform: rotate(-45deg);
+    }
+
     /* Panneau deroulant sous le bandeau : le bandeau etant en position
        sticky, le panneau s'ancre sur sa bordure basse. */
     .header__panel {
@@ -501,8 +557,31 @@ code, kbd, pre, samp {
         top: calc(100% + var(--hairline));
         left: 0;
         right: 0;
+        /* Sur un ecran bas (paysage), le panneau reste dans la fenetre :
+           il defile plutot que de deborder hors de l'ecran. */
+        max-height: calc(100vh - var(--header-height) - var(--hairline));
+        max-height: calc(100dvh - var(--header-height) - var(--hairline));
+        overflow-y: auto;
+        overscroll-behavior: contain;
         background: var(--paper);
         border-bottom: var(--hairline) solid var(--rule);
+    }
+
+    /* Ouverture : une transition d'opacite de 200 ms, sans transformation :
+       la position du panneau ne change pas, il ne peut donc pas recouvrir
+       le bandeau pendant l'animation. */
+    .header__more[open] .header__panel {
+        animation: header-panel-in 200ms ease-out;
+    }
+
+    @keyframes header-panel-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
     }
 
     /* Entrees en pleine largeur, une par ligne, 48 px de haut, separees
@@ -514,7 +593,7 @@ code, kbd, pre, samp {
         padding: 0 var(--space-24);
         border-top: var(--hairline) solid var(--rule);
         color: var(--muted);
-        font-size: 1rem;
+        font-size: 1.0625rem;
         text-decoration: none;
         background: transparent;
     }
@@ -540,12 +619,12 @@ code, kbd, pre, samp {
         display: flex;
         align-items: center;
         justify-content: center;
-        height: var(--size-touch);
-        margin: 12px var(--space-24);
+        height: var(--space-48);
+        margin: var(--space-16) var(--space-24) var(--space-24);
         border: var(--hairline) solid var(--rule-strong);
         border-radius: var(--radius);
         color: var(--ink);
-        font-size: 0.9375rem;
+        font-size: 1rem;
         text-decoration: none;
         background: transparent;
     }
@@ -1886,6 +1965,10 @@ code, kbd, pre, samp {
 
 @media (prefers-reduced-motion: reduce) {
     .console__caret {
+        animation: none;
+    }
+
+    .header__more[open] .header__panel {
         animation: none;
     }
 
