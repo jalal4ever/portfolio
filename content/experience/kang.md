@@ -23,7 +23,7 @@ showToc: false
 weight: 303
 ---
 
-<p class="article__org"><a href="https://www.kang.fr/">Kang</a></p>
+{{< org "https://www.kang.fr/" "Kang" >}}
 
 En tant que freelance chez Kang.fr, j'ai conçu et développé des sites et des applications web sur mesure pour des clients, de la définition du besoin à la mise en ligne, et assuré des actions de formation.
 

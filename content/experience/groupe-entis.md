@@ -48,10 +48,10 @@ showToc: false
 weight: 300
 ---
 
-<p class="article__org"><a href="https://groupe-entis.fr">Groupe Entis</a></p>
+{{< org "https://groupe-entis.fr" "Groupe Entis" >}}
 
 ## Responsable Support & Infrastructure IT
-<p class="article__sub">depuis janvier 2026, promotion interne</p>
+{{< sous-titre "depuis janvier 2026, promotion interne" >}}
 
 Ce poste, obtenu par promotion interne, m'amène à piloter le support et à accompagner les projets d'évolution du système d'information. J'assure le management de proximité d'une équipe support de trois personnes, avec un pilotage par les indicateurs et des bilans trimestriels. Je siège également au comité d'architecture technique.
 
@@ -68,7 +68,7 @@ Services d'infrastructure. DNS, DHCP, contrôleurs de domaine, NTP, administrati
 Bastion d'accès distant, dont Nginx Proxy Manager, supervision et gestion des correctifs serveurs.
 
 ## Administrateur systèmes et réseaux
-<p class="article__sub">de février à décembre 2025</p>
+{{< sous-titre "de février à décembre 2025" >}}
 
 Je rejoins Entis Mutuelles en février 2025 et j'administre les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, la gestion des accès et l'automatisation des opérations récurrentes. Je déploie ensuite et administre les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux. La migration depuis Jamf vers Microsoft Intune a porté sur 95 Mac, avec le recours à Apple Business Manager.
 

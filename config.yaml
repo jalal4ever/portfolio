@@ -128,4 +128,7 @@ security:
 markup:
   goldmark:
     renderer:
-      unsafe: true
+      # Le HTML brut est desactive dans le contenu : les quelques balises
+      # necessaires passent par des shortcodes (org, sous-titre). Le rendu
+      # produit est identique au pixel pres.
+      unsafe: false
