@@ -106,10 +106,6 @@
             <dd class="console__val">identit&eacute;s, poste de travail, standards syst&egrave;mes, services d'infrastructure, bastion, supervision</dd>
         </div>
         <div class="console__row">
-            <dt class="console__key">socle</dt>
-            <dd class="console__val">Windows Server, Linux, Active Directory, Entra ID, Intune, Python, Ansible</dd>
-        </div>
-        <div class="console__row">
             <dt class="console__key">chantiers</dt>
             <dd class="console__val">refonte de la supervision, migration Paragon, int&eacute;gration RoboPack</dd>
         </div>
@@ -128,6 +124,25 @@
     {{- /* Journal d exploitation : meme frise que sur la page Experiences. */ -}}
     {{ partial "journal.html" $exp }}
     <p class="section__more"><a href="{{ "/experience/" | absLangURL }}">D&eacute;tail des exp&eacute;riences</a></p>
+</section>
+
+{{- /* Section Competences : six domaines en grille, apres la frise du
+       parcours et avant les projets. Chaque domaine est un h3 suivi d une
+       liste ul d etiquettes (composant commun). */ -}}
+<section class="section" aria-labelledby="competences-title">
+    <div class="section__head">
+        <h2 class="section__title" id="competences-title">Comp&eacute;tences</h2>
+    </div>
+    <ul class="competences">
+        {{- range hugo.Data.competences.domaines }}
+        <li class="competences__domaine">
+            <h3 class="competences__titre">{{ .titre }}</h3>
+            <ul class="competences__etiquettes">
+                {{ partial "etiquettes.html" (dict "labels" .etiquettes "standard" false "tag" "li") }}
+            </ul>
+        </li>
+        {{- end }}
+    </ul>
 </section>
 
 <section class="section" aria-labelledby="projects-title">

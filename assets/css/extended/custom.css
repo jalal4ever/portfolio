@@ -1365,6 +1365,58 @@ code, kbd, pre, samp {
     margin: 0;
 }
 
+/* --- Accueil : section Competences ------------------------------------- */
+
+/* Grille : trois colonnes au-dessus de 1024 px, deux colonnes de 640 a
+   1023 px, une colonne en dessous. */
+.competences {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.competences__domaine {
+    /* Carte sobre : filet d'un pixel, aucun fond plein. Les cartes d une
+       meme ligne ont la meme hauteur (alignement de la grille). */
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-16);
+}
+
+.competences__titre {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0 0 var(--space-12);
+}
+
+.competences__etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Deux colonnes de 640 a 1023 px. */
+@media screen and (min-width: 640px) and (max-width: 1023px) {
+    .competences {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Trois colonnes au-dessus de 1024 px. */
+@media screen and (min-width: 1024px) {
+    .competences {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 /* --- Accueil : etiquettes des cartes projets ---------------------------- */
 
 .card__tags {
