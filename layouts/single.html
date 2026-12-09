@@ -36,13 +36,28 @@
   <footer class="article__footer">
     {{- /* Liste complete des etiquettes de la fiche, en texte simple : les
            pages de taxonomie restent publiees et accessibles par leur URL,
-           mais aucune etiquette ne renvoie vers elles. */ -}}
+           mais aucune etiquette ne renvoie vers elles.
+
+           Composant commun : les deux premieres etiquettes sont des
+           etiquettes cles, sauf pour les parcours dont la liste ne
+           comporte que des etiquettes standards. Sur les fiches de projet,
+           les etiquettes viennent des tags de la page. */ -}}
     {{- $labels := .Params.etiquettes }}
+    {{- $standard := true }}
+    {{- if $labels }}
+      {{- /* Fiche d experience : liste d etiquettes de la page, les deux
+             premieres sont cles sauf liste integralement standard. */ -}}
+      {{- $standard = .Params.etiquettesStandard | default false }}
+    {{- else if eq .Section "projects" }}
+      {{- /* Fiche de projet : les tags de la page, deux premieres cles. */ -}}
+      {{- $labels = .Params.tags | default (slice) }}
+      {{- $standard = false }}
+    {{- else }}
+      {{- $labels = .Params.tags | default (slice) }}
+    {{- end }}
     <div class="tags">
       {{- if $labels }}
-      {{- range $labels }}
-      <span class="chip">{{ . }}</span>
-      {{- end }}
+      {{ partial "etiquettes.html" (dict "labels" $labels "standard" $standard) }}
       {{- else }}
       {{- range .GetTerms "tags" }}
       <span class="chip">{{ .LinkTitle }}</span>

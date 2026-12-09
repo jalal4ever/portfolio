@@ -62,6 +62,7 @@
     /* Metriques de composants (ni espacement ni texte) : cible tactile,
        filet d'un pixel, rayons. */
     --size-touch: 44px;
+    --size-chip: 28px;
     --size-menu: 72px;
     --portrait-size: 240px;
     --hairline: 1px;
@@ -87,6 +88,10 @@
     --focus: #0b6e4f;          /* contour de focus */
     --signal-wash: rgba(11, 110, 79, 0.09);
     --signal-ink: #ffffff;
+    /* Etiquette cle : fond teinte de l accent a 12 % (theme clair),
+       texte en accent fonce (ratio 6,18 sur le fond papier). */
+    --chip-key-bg: rgba(11, 110, 79, 0.12);
+    --chip-key-ink: #085a41;
     --console-bg: #14181b;
     --console-ink: #e7eae8;
     --console-muted: #9aa4ab;
@@ -135,6 +140,10 @@
     --focus: #45c295;
     --signal-wash: rgba(69, 194, 149, 0.12);
     --signal-ink: #0c1512;
+    /* Etiquette cle : fond teinte de l accent a 18 % (theme sombre),
+       texte en accent clair (ratio 7,83 sur le fond papier). */
+    --chip-key-bg: rgba(69, 194, 149, 0.18);
+    --chip-key-ink: #6ad9b1;
     --console-bg: #060809;
     --console-ink: #e7eae8;
     --console-muted: #9aa4ab;
@@ -728,35 +737,43 @@ code, kbd, pre, samp {
     border-color: var(--signal-active);
 }
 
+/* --- Composant etiquettes ------------------------------------------------
+   Un seul composant, deux variantes, utilise partout : frise du parcours,
+   fiches d experience, cartes et fiches de projet, section Competences.
+
+   Forme : pilule, 28 px de hauteur, 12 px de padding horizontal, texte en
+   IBM Plex Sans 500 a 13 px, 8 px entre deux etiquettes.
+
+   Les etiquettes ne sont pas cliquables : ni zone tactile de 44 px, ni
+   effet de survol, ni curseur pointeur, ni animation. Le style au repos
+   est le seul etat. */
 .chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: var(--space-32);
-    min-width: var(--size-touch);
-    padding: var(--space-4) var(--space-12);
-    border: var(--hairline) solid var(--rule);
+    height: var(--size-chip);
+    padding: 0 var(--space-12);
+    border: var(--hairline) solid var(--rule-strong);
     border-radius: 999px;
     background: transparent;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: normal;
+    white-space: nowrap;
     text-decoration: none;
-}
-
-/* Les etiquettes ne sont pas cliquables : ni effet de survol ni curseur
-   pointeur. Le style au repos est conserve tel quel. */
-.chip {
     cursor: default;
 }
 
-.chip:hover,
-.chip:active,
-.tags .chip:hover,
-.tags .chip:active {
-    color: var(--muted);
-    border-color: var(--rule);
-    background: transparent;
+/* Variante cle : fond teinte de l accent (12 % en theme clair, 18 % en
+   theme sombre), texte en accent fonce en theme clair et en accent clair
+   en theme sombre, sans filet. */
+.chip--key {
+    border-color: transparent;
+    background: var(--chip-key-bg);
+    color: var(--chip-key-ink);
 }
 
 .badge {
@@ -1243,12 +1260,8 @@ code, kbd, pre, samp {
     margin-top: var(--space-16);
 }
 
-.journal__meta .chip {
-    min-height: var(--space-24);
-    min-width: 0;
-    padding: 2px var(--space-8);
-    font-size: 0.625rem;
-}
+/* La frise, les fiches et les cartes utilisent le composant unique :
+   aucune retouche locale sur la taille ou la typographie. */
 
 /* --- Petits ecrans ------------------------------------------------------ */
 
@@ -1350,6 +1363,15 @@ code, kbd, pre, samp {
     color: var(--muted);
     font-size: 1rem;
     margin: 0;
+}
+
+/* --- Accueil : etiquettes des cartes projets ---------------------------- */
+
+.card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
 }
 
 /* --- Accueil : contact --------------------------------------------------- */
@@ -1501,18 +1523,27 @@ code, kbd, pre, samp {
     letter-spacing: 0.04em;
 }
 
-.tags .chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--space-32);
-    min-width: var(--size-touch);
-    padding: var(--space-4) var(--space-12);
-    border: var(--hairline) solid var(--rule);
-    border-radius: 999px;
+/* Aucun survol, aucun curseur pointeur, aucune animation : les
+   etiquettes ne sont pas cliquables. Les etats de survol et d appui
+   reproduisent a l identique l etat au repos. */
+.chip:hover,
+.chip:active,
+.chip:focus,
+.tags .chip:hover,
+.tags .chip:active {
     color: var(--muted);
-    text-decoration: none;
+    border-color: var(--rule-strong);
     background: transparent;
+}
+
+.chip--key:hover,
+.chip--key:active,
+.chip--key:focus,
+.tags .chip--key:hover,
+.tags .chip--key:active {
+    color: var(--chip-key-ink);
+    border-color: transparent;
+    background: var(--chip-key-bg);
 }
 
 .tag-entry {
@@ -1927,7 +1958,6 @@ code, kbd, pre, samp {
 
 @media (pointer: coarse) {
     .btn,
-    .chip,
     .tags a,
     .header__link,
     .header__brand,
@@ -1940,7 +1970,6 @@ code, kbd, pre, samp {
         min-height: var(--size-touch);
     }
 
-    .chip,
     .tags a,
     .terms-tags a {
         min-height: var(--size-touch);

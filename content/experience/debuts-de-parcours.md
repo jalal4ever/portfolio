@@ -5,6 +5,9 @@ date: 2008-01-01
 dateString: "De 2008 à 2012"
 draft: false
 tags: ["HTML", "CSS", "PHP", "WordPress", "Drupal", "IIS", "Hébergement", "Help desk", "Matériel"]
+# Liste integralement standard : aucune etiquette cle dans cette
+# fiche ni dans la frise (parcours ancien).
+etiquettesStandard: true
 etiquettes:
   - "Support utilisateurs"
   - "Réseau local"

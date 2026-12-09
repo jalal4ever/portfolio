@@ -146,6 +146,13 @@
                 <span class="card__date">{{ .Params.dateString | default "" }}</span>
                 <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 <p class="card__desc">{{ .Description }}</p>
+                {{- /* Etiquettes de la carte : composant commun, deux
+                       premieres etiquettes cles. */ -}}
+                {{- with .Params.tags }}
+                <div class="card__tags">
+                    {{ partial "etiquettes.html" (dict "labels" . "standard" false) }}
+                </div>
+                {{- end }}
             </div>
         </li>
         {{- end }}

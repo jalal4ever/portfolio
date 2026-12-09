@@ -5,6 +5,9 @@ date: 2013-01-01
 dateString: "De janvier 2013 à août 2014"
 draft: false
 tags: ["PHP", "WordPress", "Drupal", "HTML", "CSS"]
+# Liste integralement standard : aucune etiquette cle dans cette
+# fiche ni dans la frise (parcours ancien).
+etiquettesStandard: true
 etiquettes:
   - "WordPress"
   - "PHP"

@@ -30,11 +30,13 @@
                 {{- end }}
             </div>
             <p class="journal__ctx">{{ $ctx }}</p>
+            {{- /* Etiquettes de la frise : composant commun. Les deux premieres
+                   sont des etiquettes cles, sauf pour les parcours dont la
+                   liste ne comporte que des etiquettes standards. */ -}}
+            {{- $labels := $page.Params.friseEtiquettes | default ($page.Params.etiquettes | default (slice)) }}
+            {{- $standard := $page.Params.etiquettesStandard | default false }}
             <div class="journal__meta">
-                {{- $labels := $page.Params.friseEtiquettes | default ($page.Params.etiquettes | default (slice)) }}
-                {{- range first 4 $labels }}
-                <span class="chip">{{ . }}</span>
-                {{- end }}
+                {{ partial "etiquettes.html" (dict "labels" $labels "standard" $standard "max" 4) }}
             </div>
         </div>
     </li>
