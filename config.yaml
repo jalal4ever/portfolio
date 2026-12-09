@@ -106,6 +106,25 @@ outputs:
 # qui dilue le crawl (audit phase 0). Filtre applique dans layouts/sitemap.xml.
 
 # allow HTML in MD
+# --------------------------------------------------------------------------- #
+# Securite du build : le build est hermetique.
+#   - aucun programme externe n'est autorise ;
+#   - les gabarits ne lisent que les variables HUGO_ ;
+#   - aucun telechargement distant (pas de ressources.GetRemote).
+# Aucune de ces regles n'est utilisee par le site actuel : le rendu est
+# identique, la surface d'attaque du build est reduite.
+# --------------------------------------------------------------------------- #
+security:
+  exec:
+    allow: []
+    osEnv:
+      - "^HUGO_"
+  funcs:
+    getenv:
+      - "^HUGO_"
+  http:
+    urls: []
+
 markup:
   goldmark:
     renderer:
