@@ -249,7 +249,20 @@ Les en-tetes poses par `netlify.toml` :
 | `X-Frame-Options` | `DENY` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | camera, microphone, geolocalisation, topics, paiement, USB desactives |
+| `Strict-Transport-Security` | `max-age=31536000` (sous-domaine `portfolio.elharda.com` seul) |
+| `Cross-Origin-Opener-Policy` | `same-origin` |
+| `Cross-Origin-Resource-Policy` | `same-origin` |
+| `X-Permitted-Cross-Domain-Policies` | `none` |
 | `Cache-Control` (sur `/assets/*`) | `public, max-age=31536000, immutable` |
+
+Les apercus de deploiement (`deploy-preview-*`) recoivent en plus
+`X-Robots-Tag: noindex` : la regle est posee dans un bloc
+`[headers.context]` (`deploy-preview = true`), donc **la production reste
+indexable**. L'en-tete prime sur la balise `<meta name="robots">` du HTML.
+
+HSTS est pose sans `includeSubDomains` ni `preload` : ces deux options
+s'appliqueraient a tout `elharda.com` (messagerie comprise) et Sortent du
+perimetre de ce site.
 
 ### Controle automatique de la CSP
 
