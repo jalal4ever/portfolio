@@ -5,8 +5,15 @@ date: 2024-01-01
 dateString: "De janvier 2024 à avril 2024"
 draft: false
 tags: ["Powershell", "Batch", "PHP", "Ansible", "Vagrant", "VMware", "Vcenter", "JSON", "Python"]
+# Quatre etiquettes affichees au maximum, dans cet ordre. Les tags restent
+# le vocabulaire de la taxonomie.
+etiquettes:
+  - "VMware vCenter"
+  - "PowerShell"
+  - "Vagrant"
+  - "Ansible"
 showToc: false
-weight: 202
+weight: 203
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
