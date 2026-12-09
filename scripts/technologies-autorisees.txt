@@ -17,6 +17,7 @@ Python
 Ansible
 Forgejo
 Semaphore UI
+Ubuntu
 Docker
 Git
 Linux

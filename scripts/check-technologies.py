@@ -58,7 +58,7 @@ DICTIONNAIRE = [
     "Nginx Proxy Manager", "NTP", "Packer", "PAM", "Passbolt", "PFSense", "PHP", "PKI",
     "PowerShell", "Powershell", "Purview", "Python", "RDS", "RGPD", "SCCM", "Semaphore UI",
     "ShareGate", "SharePoint", "SIEM", "Support IT", "Teams", "Telelogos",
-    "Terraform", "Uptime Kuma", "VAE", "Vagrant", "Vcenter", "Veeam", "VMware", "VMWare",
+    "Terraform", "Uptime Kuma", "VAE", "Vagrant", "Vcenter", "Veeam", "VMware",
     "WALLIX", "Windows", "Windows Server", "WordPress", "Zabbix", "Kubernetes", "Loki",
     "accès conditionnel", "ESX",
 ]

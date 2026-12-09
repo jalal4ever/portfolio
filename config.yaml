@@ -40,7 +40,7 @@ params:
 
   # Description utilisee pour la balise meta description, le JSON-LD et
   # le partage social (audit phase 0).
-  description: "Responsable Support & Infrastructure IT, 18 ans d'expérience IT dont 12 dans l'infrastructure. J'encadre l'équipe support d'un groupement mutualiste."
+  description: "18 ans d'expérience IT, dont 12 dans l'infrastructure. J'encadre l'équipe support d'un groupement mutualiste et je suis référent de plusieurs domaines."
 
   # for enchanced SEO
   env: production

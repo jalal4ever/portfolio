@@ -64,9 +64,9 @@ Sécurité
 Teams
 Telelogos
 Terraform
+Ubuntu
 Uptime Kuma
 VAE
-VMWare
 VMware
 Vagrant
 Vcenter

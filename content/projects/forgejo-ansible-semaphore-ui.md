@@ -1,8 +1,10 @@
 ---
 title: "Industrialiser l'exploitation avec Forgejo, Ansible et Semaphore UI"
 description: "Un dépôt commun pour les runbooks, playbooks et scripts validés par la DSI, et Semaphore UI pour exécuter les playbooks Ansible et gérer les correctifs des serveurs."
-date: 2026-10-01
-dateString: "Depuis octobre 2026, en production"
+# La date reelle de mise en production n est pas renseignee par le
+# responsable : elle reste a confirmer. Aucune date n est supposee ici,
+# le champ date est donc absent et la mention affichee reste generique.
+dateString: "En production"
 draft: false
 tags: ["Forgejo", "Git", "Ansible", "Semaphore UI", "Ubuntu", "Windows Server"]
 showToc: false
