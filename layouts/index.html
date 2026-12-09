@@ -30,8 +30,11 @@
 {{- end -}}
 
 <section class="hero" aria-labelledby="hero-name">
+    {{- /* Le poste est une rangee a part entiere : sur telephone et tablette
+           il occupe toute la largeur, et le portrait se place ensuite a
+           cote du nom. */ -}}
+    <p class="hero__role">Responsable Support &amp; Infrastructure IT</p>
     <div class="hero__id">
-        <p class="hero__role">Responsable Support &amp; Infrastructure IT</p>
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
     </div>
     <div class="hero__body">
@@ -65,12 +68,12 @@
     {{- with resources.Get $imgPath -}}
         {{- /* Portrait : une seule region (le visage, hors disque decoratif de
                la photo d'origine), declinee en quatre paliers d'affichage
-               (80, 112, 176 et 240 px), chacun avec ses densites 1x, 2x et 3x
+               (80, 112, 144 et 288 px), chacun avec ses densites 1x, 2x et 3x
                pour les telephones haute resolution. Le recadrage est genere
                au build par Hugo Pipes. */ -}}
         {{- $crop := .Fill "674x674 top" -}}
         {{- $dens := slice 1 2 3 -}}
-        {{- $paliers := slice (slice 80 160 240) (slice 112 224 336) (slice 176 352 528) (slice 240 480 720) -}}
+        {{- $paliers := slice (slice 80 160 240) (slice 112 224 336) (slice 144 288 432) (slice 288 576 864) -}}
         {{- $webp := slice -}}
         {{- $png := slice -}}
         {{- range $paliers -}}
@@ -84,22 +87,22 @@
             {{- $webp = $webp | append (delimit $ligneWebp ", ") -}}
             {{- $png = $png | append (delimit $lignePng ", ") -}}
         {{- end -}}
-        {{- $png240 := ($crop.Resize "240x240").RelPermalink -}}
+        {{- $png288 := ($crop.Resize "288x288").RelPermalink -}}
     <figure class="hero__figure">
         <picture>
             <source media="(max-height: 499px) and (max-width: 1023px)" type="image/webp" srcset="{{ index $webp 0 }}" sizes="80px">
             <source media="(max-width: 479px)" type="image/webp" srcset="{{ index $webp 0 }}" sizes="80px">
             <source media="(max-width: 767px)" type="image/webp" srcset="{{ index $webp 1 }}" sizes="112px">
-            <source media="(max-width: 1023px)" type="image/webp" srcset="{{ index $webp 2 }}" sizes="176px">
-            <source type="image/webp" srcset="{{ index $webp 3 }}" sizes="240px">
+            <source media="(max-width: 1023px)" type="image/webp" srcset="{{ index $webp 2 }}" sizes="144px">
+            <source type="image/webp" srcset="{{ index $webp 3 }}" sizes="288px">
             <source media="(max-height: 499px) and (max-width: 1023px)" srcset="{{ index $png 0 }}" sizes="80px">
             <source media="(max-width: 479px)" srcset="{{ index $png 0 }}" sizes="80px">
             <source media="(max-width: 767px)" srcset="{{ index $png 1 }}" sizes="112px">
-            <source media="(max-width: 1023px)" srcset="{{ index $png 2 }}" sizes="176px">
-            <source srcset="{{ index $png 3 }}" sizes="240px">
-            <img src="{{ $png240 }}"
-                srcset="{{ index $png 3 }}" sizes="240px"
-                width="240" height="240"
+            <source media="(max-width: 1023px)" srcset="{{ index $png 2 }}" sizes="144px">
+            <source srcset="{{ index $png 3 }}" sizes="288px">
+            <img src="{{ $png288 }}"
+                srcset="{{ index $png 3 }}" sizes="288px"
+                width="288" height="288"
                 alt="Portrait de Jalal EL HARDA"
                 fetchpriority="high" decoding="async">
         </picture>
