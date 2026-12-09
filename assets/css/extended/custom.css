@@ -1711,7 +1711,7 @@ code, kbd, pre, samp {
     -webkit-overflow-scrolling: touch;
 }
 
-.credits table {
+.article--credits table {
     width: 100%;
     border-collapse: collapse;
     margin: var(--space-16) 0 var(--space-24);
@@ -1719,8 +1719,8 @@ code, kbd, pre, samp {
     line-height: 1.5;
 }
 
-.credits th,
-.credits td {
+.article--credits th,
+.article--credits td {
     padding: var(--space-8) var(--space-12);
     border-bottom: var(--hairline) solid var(--rule);
     text-align: left;
@@ -1728,7 +1728,7 @@ code, kbd, pre, samp {
     overflow-wrap: anywhere;
 }
 
-.credits th {
+.article--credits th {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -1736,25 +1736,35 @@ code, kbd, pre, samp {
     white-space: nowrap;
 }
 
-.credits th:nth-child(1),
-.credits td:nth-child(1) { width: 12%; }
-.credits th:nth-child(2),
-.credits td:nth-child(2) { width: 27%; }
-.credits th:nth-child(3),
-.credits td:nth-child(3) { width: 19%; }
-.credits th:nth-child(4),
-.credits td:nth-child(4) { width: 30%; }
-.credits th:nth-child(5),
-.credits td:nth-child(5) { width: 12%; }
+.article--credits th:nth-child(1),
+.article--credits td:nth-child(1) { width: 12%; }
+.article--credits th:nth-child(2),
+.article--credits td:nth-child(2) { width: 27%; }
+.article--credits th:nth-child(3),
+.article--credits td:nth-child(3) { width: 19%; }
+.article--credits th:nth-child(4),
+.article--credits td:nth-child(4) { width: 30%; }
+.article--credits th:nth-child(5),
+.article--credits td:nth-child(5) { width: 12%; }
 
-.credits td:nth-child(1) {
+.article--credits td:nth-child(1) {
     font-weight: 600;
+}
+
+/* Les liens du tableau sont des blocs : chacun occupe sa ligne, la cible
+   tactile atteint 44 px de haut, et deux liens voisins ne se recouvrent pas.
+   (Un lien en ligne dans un paragraphe est deja exclu du controle de cible
+   tactile ; ici, la regle s'applique.) */
+.article--credits td a {
+    display: block;
+    padding: var(--space-12) 0;
+    min-height: var(--size-touch);
 }
 
 /* Sur petit ecran, le tableau garde une largeur minimale : il defile
    horizontalement plutot que de comprimer les colonnes. */
 @media screen and (max-width: 767px) {
-    .credits table {
+    .article--credits table {
         min-width: 46rem;
     }
 }
