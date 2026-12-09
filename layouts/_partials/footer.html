@@ -13,6 +13,11 @@
         {{ . | markdownify }}
     {{- end }}
 
+    {{- /* Mention discrete des marques : la page liste, pour chaque marque,
+           la source officielle du logo, la version utilisee et la regle
+           d'usage respectee. */ -}}
+    <p class="footer__credits"><a href="{{ "/credits/logos/" | relLangURL }}">Marques et logos</a></p>
+
 </footer>
 {{- end }}
 

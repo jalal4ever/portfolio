@@ -1613,6 +1613,70 @@ code, kbd, pre, samp {
     border-top: var(--hairline) solid var(--rule);
 }
 
+/* --- Page « Marques et logos » ------------------------------------------- */
+
+/* La page est plus large que la mesure du texte : le tableau des marques a
+   cinq colonnes et des adresses longues, la colonne de gauche suffit
+   sinon a les replier sur une syllabe. */
+.article--credits {
+    max-width: var(--container-max);
+}
+
+/* Un tableau qui depasse la largeur defile : sur petit ecran, les colonnes
+   restent lisibles au lieu de se comprimer. */
+.table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.credits table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-16) 0 var(--space-24);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.credits th,
+.credits td {
+    padding: var(--space-8) var(--space-12);
+    border-bottom: var(--hairline) solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.credits th {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.credits th:nth-child(1),
+.credits td:nth-child(1) { width: 12%; }
+.credits th:nth-child(2),
+.credits td:nth-child(2) { width: 27%; }
+.credits th:nth-child(3),
+.credits td:nth-child(3) { width: 19%; }
+.credits th:nth-child(4),
+.credits td:nth-child(4) { width: 30%; }
+.credits th:nth-child(5),
+.credits td:nth-child(5) { width: 12%; }
+
+.credits td:nth-child(1) {
+    font-weight: 600;
+}
+
+/* Sur petit ecran, le tableau garde une largeur minimale : il defile
+   horizontalement plutot que de comprimer les colonnes. */
+@media screen and (max-width: 767px) {
+    .credits table {
+        min-width: 46rem;
+    }
+}
+
 /* --- Pied de page --------------------------------------------------------- */
 
 .footer {
@@ -1637,6 +1701,13 @@ code, kbd, pre, samp {
 .footer a:hover {
     color: var(--signal);
     background: transparent;
+}
+
+/* Ligne de credits : une seule ligne discrete, sous le texte du pied de
+   page, qui ouvre la page « Marques et logos ». */
+.footer__credits {
+    margin: var(--space-8) 0 0;
+    padding: 0;
 }
 
 .top-link {
