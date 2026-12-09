@@ -49,7 +49,8 @@ scripts/check-csp.py      controle de coherence de la CSP (execute a chaque buil
 scripts/check-technologies.py  controle des technologies (execute a chaque build)
 scripts/check-placeholders.py  garde-fou de contenu : aucun marqueur publie (production)
 scripts/check-responsive.py  controle responsive systematique (outil local, hors build)
-netlify.toml             build, en-tetes de securite, redirections
+netlify.toml             build, redirections
+netlify-headers/         en-tetes de securite par contexte de deploiement
 ```
 
 ## Personnalisations
@@ -230,9 +231,28 @@ chaque passe de design, le rapport est joint a la relecture.
 
 ### Ou sont definis les en-tetes
 
-**Uniquement dans `netlify.toml`.** Il n'y a ni fichier `_headers`, ni reglage
-equivalent dans l'interface Netlify : Netlify lit `netlify.toml` a chaque
-deploiement et applique les regles `[[headers]]` telles quelles.
+**Dans `netlify-headers/`, un fichier par contexte de deploiement.**
+Il n'y a pas de reglage equivalent dans l'interface Netlify : Netlify lit
+`netlify.toml` a chaque deploiement et applique le fichier `_headers` present
+dans le dossier publie.
+
+Pourquoi pas `netlify.toml` : les en-tetes qui y sont declares sont
+**globaux** — ils s'appliquent a tous les deploiements, y compris la
+production. Or les apercus de deploiement doivent porter
+`X-Robots-Tag: noindex` alors que la production doit rester indexable.
+Netlify ne permet pas de limiter un en-tete a un contexte depuis
+`netlify.toml` (documentation Netlify, « Custom headers for different branch
+or deploy contexts ») : la seule maniere documentee est de copier un fichier
+`_headers` dans le dossier publie au moment du build. La commande de build
+(`build.command` dans `netlify.toml`) fait la copie :
+
+* `CONTEXT=production` (deploiement de la branche de production) :
+  `netlify-headers/_headers-production` ;
+* sinon (apercu de pull request, deploiement de branche) :
+  `netlify-headers/_headers-apercu`.
+
+Le fichier `public/_headers` est un fichier de configuration : il est consomme
+par Netlify et ne fait pas partie du site publie.
 
 Concretement, **rien n'a faire dans l'interface Netlify pour les en-tetes** :
 * ne pas ajouter de regle dans *Site configuration > HTTP headers* : elle
@@ -240,7 +260,7 @@ Concretement, **rien n'a faire dans l'interface Netlify pour les en-tetes** :
 * le section *Build & deploy > Environment variables* reste reservee aux
   variables d'eventuel deploiement, jamais a un secret du code.
 
-Les en-tetes poses par `netlify.toml` :
+Les en-tetes poses par ces deux fichiers :
 
 | En-tete | Valeur |
 |---|---|
@@ -256,9 +276,11 @@ Les en-tetes poses par `netlify.toml` :
 | `Cache-Control` (sur `/assets/*`) | `public, max-age=31536000, immutable` |
 
 Les apercus de deploiement (`deploy-preview-*`) recoivent en plus
-`X-Robots-Tag: noindex` : la regle est posee dans un bloc
-`[headers.context]` (`deploy-preview = true`), donc **la production reste
-indexable**. L'en-tete prime sur la balise `<meta name="robots">` du HTML.
+`X-Robots-Tag: noindex` : il est declare dans `netlify-headers/_headers-apercu`,
+qui n'est copie que pour les apercus. **La production recoit
+`netlify-headers/_headers-production`, qui ne contient pas cet en-tete** :
+elle reste indexable. L'en-tete prime sur la balise `<meta name="robots">` du
+HTML.
 
 HSTS est pose sans `includeSubDomains` ni `preload` : ces deux options
 s'appliqueraient a tout `elharda.com` (messagerie comprise) et Sortent du
@@ -284,21 +306,27 @@ Lancer le controle en local :
 
 ```bash
 hugo --gc --minify -d public
-python3 scripts/check-csp.py public netlify.toml
+python3 scripts/check-csp.py public netlify-headers
 ```
 
+Le controle verifie **les deux contextes** (production et apercu) : la CSP de
+chaque fichier `netlify-headers/_headers-*` est comparee au build. Les deux
+doivent reporter `OK`.
+
 Apres **toute** modification de gabarit produisant du script inline, regenerer
-la CSP et commiter le fichier `netlify.toml` qui en contient la valeur :
+la CSP et commiter les fichiers `netlify-headers/_headers-*` qui en contiennent
+la valeur :
 
 ```bash
 hugo --gc --minify -d public
-python3 scripts/generate-csp.py public netlify.toml   # met a jour netlify.toml
-python3 scripts/check-csp.py public netlify.toml     # doit reporter OK
+python3 scripts/generate-csp.py public netlify-headers  # met a jour les deux fichiers
+python3 scripts/check-csp.py public netlify-headers    # doit reporter OK pour les deux contextes
 ```
 
-Le generateur preserve les directives propres au deploiement (`frame-src`,
-`frame-ancestors`) et le hachage de l'attribut `style="position:fixed"`
-injecte par Netlify (autorise via `'unsafe-hashes'`).
+Le generateur preserve l'ordre des directives, les directives propres a chaque
+contexte (`frame-src` dans l'apercu, `frame-ancestors`) et le hachage de
+l'attribut `style="position:fixed"` injecte par Netlify (autorise via
+`'unsafe-hashes'`).
 
 * Aucun secret dans le depot. Les variables d'environnement Netlify (si besoin) se
   declarent dans l'interface Netlify, jamais dans le code.

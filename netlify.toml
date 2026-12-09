@@ -6,7 +6,7 @@
 # Le controle de coherence de la CSP est execute apres chaque build :
 # si un script en ligne change sans mise a jour des hachages, le
 # deploiement echoue au lieu de casser le site silencieusement.
-command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL"; fi && python3 scripts/check-csp.py public netlify.toml && python3 scripts/check-technologies.py content layouts config.yaml public && python3 scripts/check-placeholders.py public'
+command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify && cp netlify-headers/_headers-production public/_headers; else hugo --gc --minify --baseURL "$DEPLOY_PRIME_URL" && cp netlify-headers/_headers-apercu public/_headers; fi && python3 scripts/check-csp.py public netlify-headers && python3 scripts/check-technologies.py content layouts config.yaml public && python3 scripts/check-placeholders.py public'
 publish = "public"
 
 [build.environment]
@@ -16,53 +16,24 @@ HUGO_ENV = "production"
 
 # --------------------------------------------------------------------------- #
 # En-tetes de securite (audit phase 0)
+#
+# Les en-tetes ne sont plus declares dans ce fichier : les en-tetes de
+# netlify.toml sont globaux, ils s'appliquent a tous les deploiements, y
+# compris la production. Or les apercus de deploiement doivent porter
+# X-Robots-Tag: noindex alors que la production doit rester indexable.
+#
+# Netlify ne permet pas de limiter des en-tetes a un contexte de
+# deploiement depuis netlify.toml. La seule maniere documentee est de copier
+# un fichier _headers dans le dossier publie, en fonction de $CONTEXT
+# (documentation Netlify, "Custom headers for different branch or deploy
+# contexts"). Les en-tetes sont donc dans netlify-headers/ :
+#   _headers-production : en-tetes du deploiement de production
+#   _headers-apercu      : en-tetes des apercus (X-Robots-Tag: noindex)
+#
 # La CSP est en mode "hash" : aucun script inline n'est autorise par
 # 'unsafe-inline'. Les hachages sont regeneres par scripts/generate-csp.py
 # apres chaque modification de contenu ou de gabarit.
 # --------------------------------------------------------------------------- #
-[[headers]]
-for = "/*"
-[headers.values]
-X-Content-Type-Options = "nosniff"
-X-Frame-Options = "DENY"
-Referrer-Policy = "strict-origin-when-cross-origin"
-Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()"
-# HSTS simple : le sous-domaine portfolio.elharda.com passe en HTTPS force
-# pendant un an. includeSubDomains et preload restent des options, car ils
-# toucheraient tout elharda.com (messagerie comprise).
-Strict-Transport-Security = "max-age=31536000"
-# Isolation du contexte de navigation et des ressources : aucune interaction
-# avec un site tiers, ce que le site ne fait pas.
-Cross-Origin-Opener-Policy = "same-origin"
-Cross-Origin-Resource-Policy = "same-origin"
-# Aucun partage hors origine pour les documents (PDF compris).
-X-Permitted-Cross-Domain-Policies = "none"
-Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-dH+oOZOdDv+MWU0F8bCZOoFHX0jFM4+bwNqOKujbv90='; script-src 'self' 'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=' 'sha256-BpEdBCM/4BJbN8LWEqCQKlp9VGzetdD0UbdMayNyD28=' 'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=' 'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=' 'sha256-nawmC68LrVTUSJ8W9ADzoVQTftmGe/LwWcKQpw9FQ4M='; upgrade-insecure-requests"
-
-# Apercus de deploiement : ils ne doivent jamais etre indexes. La regle
-# ne s'applique qu'aux apercus (deploy-preview-*) : la production reste
-# indexable. L'en-tete prime sur la balise meta robots du HTML.
-[[headers]]
-for = "/*"
-[headers.values]
-X-Robots-Tag = "noindex"
-[headers.context]
-deploy-preview = true
-
-# Les fichiers produits par Hugo sont empreintes : cache long sans risque.
-[[headers]]
-for = "/assets/*"
-[headers.values]
-Cache-Control = "public, max-age=31536000, immutable"
-
-# CV public : type explicite, ouverture en ligne avec le nom du fichier,
-# cache court (le document peut etre remplace).
-[[headers]]
-for = "/cv/*"
-[headers.values]
-Content-Type = "application/pdf"
-Content-Disposition = "inline; filename=CV_Jalal_EL_HARDA.pdf"
-Cache-Control = "public, max-age=3600"
 
 # --------------------------------------------------------------------------- #
 # Redirections 301 : URLs renommees en phase 0

@@ -1,0 +1,33 @@
+# En-tetes de securite - contexte : production
+#
+# Deploiement de la branche de production (portfolio.elharda.com).
+#
+# Pourquoi un fichier _headers et pas netlify.toml : les en-tetes declares
+# dans netlify.toml sont globaux, ils s'appliquent a tous les deploiements.
+# Netlify ne permet pas de les limiter a un contexte de deploiement ; la
+# seule maniere documentee de le faire est de copier un fichier _headers dans
+# le dossier publie, ce que fait la commande de build en fonction de
+# $CONTEXT (documentation Netlify, "Custom headers for different branch or
+# deploy contexts").
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-dH+oOZOdDv+MWU0F8bCZOoFHX0jFM4+bwNqOKujbv90='; script-src 'self' 'sha256-/cFFbEHjTjpj7DLefsC+h1yhrxRRebLCB86XtBuCtvw=' 'sha256-BpEdBCM/4BJbN8LWEqCQKlp9VGzetdD0UbdMayNyD28=' 'sha256-Z0kPHJ5PTO4INmfk85mIP1XRJaJaa2pbsGMbDN4ZKhc=' 'sha256-ekQ+imY3vRiEV9D1tHD8HvGbJkRth7kthGQbOtJBqnM=' 'sha256-nawmC68LrVTUSJ8W9ADzoVQTftmGe/LwWcKQpw9FQ4M='; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/cv/*
+  Content-Type: application/pdf
+  Content-Disposition: inline; filename=CV_Jalal_EL_HARDA.pdf
+  Cache-Control: public, max-age=3600
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

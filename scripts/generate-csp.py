@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Regenere la directive Content-Security-Policy (mode hash) de netlify.toml.
+"""Regenere la directive Content-Security-Policy (mode hash) des en-tetes.
 
 Usage :
     hugo --gc --minify -d public
-    python3 scripts/generate-csp.py public netlify.toml
+    python3 scripts/generate-csp.py public netlify-headers
 
 Le controle automatique scripts/check-csp.py est execute par Netlify a chaque
 build : si la CSP et les scripts en ligne divergent, le deploiement echoue.
+
+Les en-tetes sont scopes par contexte de deploiement : chaque fichier
+netlify-headers/_headers-<contexte> porte sa propre CSP. Le generateur met a
+jour la liste des hachages dans chaque fichier sans toucher aux autres
+directives : une directive propre a un contexte (par exemple frame-src, utile
+sur les apercus de deploiement) est conservee telle quelle.
 
 Details :
 * Les scripts inline utilises par le theme PaperMod (bascule de theme, menu,
@@ -15,12 +21,10 @@ Details :
   JSON-LD dependent du contenu : ils ne sont pas concernes par script-src
   (les navigateurs n'appliquent pas la CSP aux blocs de donnees non
   executables).
-* Les blocs <style> situes dans un <noscript> sont inertes quand JavaScript est
-  actif : ils ne sont pas hashes.
-* Netlify injecte un attribut style="position:fixed" (widget d'identite) :
-  il est autorise par 'unsafe-hashes' et par le hachage de la valeur.
-* Les directives propres au deploiement (frame-src, frame-ancestors) sont
-  preservees telles quelles.
+* Les blocs <style> situes dans un <noscript> sont inertes quand JavaScript
+  est actif : ils ne sont pas hashes.
+* Netlify injecte un attribut style="position:fixed" (widget d'identite) : il
+  est autorise par 'unsafe-hashes' et par le hachage de la valeur.
 """
 import base64
 import hashlib
@@ -56,38 +60,50 @@ def main() -> int:
     if len(sys.argv) != 3:
         print(__doc__)
         return 1
-    build_dir, toml_path = Path(sys.argv[1]), Path(sys.argv[2])
+    build_dir, headers_dir = Path(sys.argv[1]), Path(sys.argv[2])
     if not build_dir.is_dir():
-        print(f"Dossier de build introuvable : {build_dir}")
+        print("Dossier de build introuvable : %s" % build_dir)
         return 1
 
     scripts = hashes(build_dir, SCRIPT_RE)
     styles = hashes(build_dir, STYLE_RE)
     netlify_style = digest(NETLIFY_STYLE_ATTRIBUTE)
 
-    toml = toml_path.read_text(encoding="utf-8")
-    script_src = " ".join(f"'sha256-{h}'" for h in scripts)
+    script_src = " ".join("'sha256-%s'" % h for h in scripts)
     # 'unsafe-hashes' autorise l'attribut style injecte par Netlify, dont la
     # valeur est couverte par le hachage ajoute en fin de liste.
     style_parts = ["'unsafe-hashes'"]
-    style_parts += [f"'sha256-{h}'" for h in styles]
-    style_parts.append(f"'sha256-{netlify_style}'")
+    style_parts += ["'sha256-%s'" % h for h in styles]
+    style_parts.append("'sha256-%s'" % netlify_style)
     style_src = " ".join(style_parts)
-    csp = (
-        "default-src 'self'; base-uri 'self'; object-src 'none'; "
-        "frame-ancestors 'none'; frame-src https://app.netlify.com; form-action 'self'; "
-        "img-src 'self' data:; font-src 'self'; connect-src 'self'; "
-        f"style-src 'self' {style_src}; "
-        f"script-src 'self' {script_src}; upgrade-insecure-requests"
-    )
-    toml = re.sub(r'(Content-Security-Policy = ")[^"]*(")', lambda m: m.group(1) + csp + m.group(2), toml)
-    toml_path.write_text(toml, encoding="utf-8")
-    print(f"CSP regeneree : {len(scripts)} hachages de script, {len(styles)} de style")
-    for h in scripts:
-        print("  script sha256-" + h)
-    for h in styles:
-        print("  style  sha256-" + h)
-    print("  style (attribut Netlify) sha256-" + netlify_style)
+
+    for path in sorted(headers_dir.glob("_headers-*")):
+        lignes = path.read_text(encoding="utf-8").splitlines()
+        nouvelle = []
+        for ligne in lignes:
+            if ligne.strip().startswith("Content-Security-Policy:"):
+                # Les directives propres au contexte sont conservees : seule
+                # la liste des hachages est regeneree.
+                csp = ligne.split("Content-Security-Policy:", 1)[1].strip()
+                # L'ordre des directives et les directives sans valeur
+                # (upgrade-insecure-requests) sont conserves tels quels.
+                directives = []
+                for partie in csp.split(";"):
+                    partie = partie.strip()
+                    if not partie:
+                        continue
+                    nom = partie.split()[0]
+                    if nom == "script-src":
+                        partie = "script-src 'self' %s" % script_src
+                    elif nom == "style-src":
+                        partie = "style-src 'self' %s" % style_src
+                    directives.append(partie)
+                indent = "  "
+                nouvelle.append(indent + "Content-Security-Policy: " + "; ".join(directives))
+            else:
+                nouvelle.append(ligne)
+        path.write_text("\n".join(nouvelle) + "\n", encoding="utf-8")
+        print("CSP regeneree : %s" % path)
     return 0
 
 
