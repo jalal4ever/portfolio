@@ -576,6 +576,14 @@ def controles(page, base, chemin, largeur, theme, etat=None):
     """Controles d'une page. Une erreur d'outil est notee, jamais fatale."""
     try:
         page.goto(base + chemin, wait_until="load", timeout=20000)
+        # Une page d alias (redirection meta refresh generee par Hugo) peut
+        # encore naviguer apres le chargement : on attend la fin de la
+        # navigation avant de mesurer, sinon le controle s execute sur un
+        # contexte detruit.
+        try:
+            page.wait_for_load_state("networkidle", timeout=8000)
+        except Exception:
+            pass
         page.wait_for_timeout(120)
         # Page d'erreur du navigateur : le serveur n'a pas repondu. Les
         # controles y mesureraient la page d'erreur, pas le site.
