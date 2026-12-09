@@ -106,7 +106,7 @@
       {{- /* Etiquettes de l'entree : composant commun. Sur les projets,
              les deux premieres sont des etiquettes cles ; ailleurs la
              liste est integralement standard. */ -}}
-      {{- $etiq := .Params.tags | default (slice) }}
+      {{- $etiq := .Params.etiquettes | default (.Params.tags | default (slice)) }}
       {{- $std := true }}
       {{- if eq .Section "projects" }}{{ $std = false }}{{ end }}
       {{ partial "etiquettes.html" (dict "labels" $etiq "standard" $std) }}

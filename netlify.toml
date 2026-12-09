@@ -47,6 +47,14 @@ Cache-Control = "public, max-age=3600"
 # --------------------------------------------------------------------------- #
 # Redirections 301 : URLs renommees en phase 0
 # --------------------------------------------------------------------------- #
+# La fiche "Une interface web pour Ivanti Endpoint Manager" a ete fusionnee
+# dans la fiche "Refonte de la chaine de deploiement Ivanti EPM".
+[[redirects]]
+from = "/projects/web-interface-ivanti/"
+to = "/projects/refonte-chaine-deploiement-ivanti-epm/"
+status = 301
+force = true
+
 [[redirects]]
 from = "/blog/ms-102-certification/"
 to = "/blog/certification-microsoft/"

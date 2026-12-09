@@ -179,8 +179,11 @@
                 <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 <p class="card__desc">{{ .Description }}</p>
                 {{- /* Etiquettes de la carte : composant commun, deux
-                       premieres etiquettes cles. */ -}}
-                {{- with .Params.tags }}
+                       premieres etiquettes cles. Une fiche peut avoir ses
+                       propres etiquettes d affichage (etiquettes) : les
+                       tags restent alors le vocabulaire de la taxonomie. */ -}}
+                {{- $cardLabels := .Params.etiquettes | default .Params.tags }}
+                {{- with $cardLabels }}
                 <div class="card__tags">
                     {{ partial "etiquettes.html" (dict "labels" . "standard" false) }}
                 </div>

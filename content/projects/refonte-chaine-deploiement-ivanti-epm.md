@@ -1,16 +1,31 @@
 ---
-title: "Une interface web pour Ivanti Endpoint Manager"
-description: "Conception d'une interface web pour Ivanti Endpoint Manager, pour simplifier les opérations."
-date: 2023-10-01
-dateString: "D'octobre 2023 à février 2024"
+title: "Refonte de la chaîne de déploiement Ivanti EPM"
+description: "Sully Group, mission chez NTN Europe : refonte de la chaîne de déploiement Ivanti Endpoint Manager, de novembre 2019 à janvier 2025."
+date: 2019-11-01
+dateString: "De novembre 2019 à janvier 2025"
 draft: false
-tags: ["Powershell", "PHP", "Python", "Ivanti", "HTML", "CSS"]
+# Les tags restent le vocabulaire de la taxonomie (URL stables) ; les
+# etiquettes affichees sur la fiche et sur les cartes sont listees a part.
+tags: ["Ivanti Endpoint Manager", "PowerShell", "PHP", "Python", "HTML", "CSS"]
+etiquettes:
+  - "Ivanti Endpoint Manager"
+  - "Déploiement Windows"
+  - "Gestion des correctifs"
+  - "PowerShell"
 showToc: false
+# L'ancienne fiche est fusionnee dans celle-ci : l'URL precedente reste
+# accessible et redirige (301 Netlify, alias Hugo en local).
+aliases:
+  - /projects/web-interface-ivanti/
 weight: 202
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
 ---
+
+## La chaîne de déploiement reprise à zéro
+
+Chez NTN Europe, j'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager : réinstallation du serveur, nouvel agent, images Windows 10 et 11 multilingues et une interface de sélection des paramètres de déploiement. Le déploiement sans intervention est atteint pour les postes standard et les applications métier homologuées, et la solution a été validée par le responsable du service.
 
 ## Une interface pour Ivanti Endpoint Manager
 
