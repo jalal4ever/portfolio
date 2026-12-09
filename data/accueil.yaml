@@ -1,0 +1,13 @@
+# Repères de l'accueil : bandeau de chiffres et certifications.
+# Textes repris mot pour mot ; aucune modification de ces libellés.
+# Le préfixe éventuel accompagne le chiffre (par exemple « environ »).
+chiffres:
+  - valeur: "18"
+    libelle: "ans d'expérience IT"
+  - valeur: "3"
+    libelle: "personnes encadrées"
+  - valeur: "400"
+    prefixe: "environ"
+    libelle: "terminaux gérés"
+  - valeur: "95"
+    libelle: "Mac migrés vers Intune"

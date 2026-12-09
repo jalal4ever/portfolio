@@ -851,6 +851,52 @@ code, kbd, pre, samp {
     margin: 0 0 var(--space-24);
 }
 
+/* --- Accueil : bandeau de chiffres --------------------------------------- */
+
+/* Quatre reperes chiffres sous l accroche. Aucun fond, aucun filet
+   lourd : la grille et l espacement portent la separation. */
+.chiffres {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--space-32);
+    list-style: none;
+    margin: 0 0 var(--space-24);
+    padding: 0;
+}
+
+/* Quatre colonnes au-dessus de 768 px. */
+@media screen and (min-width: 768px) {
+    .chiffres {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.chiffres__valeur {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+}
+
+/* Qualificatif eventuel (« environ ») : meme gris que les libelles. */
+.chiffres__prefixe {
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-right: 0.25em;
+}
+
+.chiffres__libelle {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: var(--space-4) 0 0;
+}
+
+
 /* Portrait : la photo seule, recadree en cercle, avec au plus un filet
    d'un pixel de la couleur de bordure du theme. Aucun fond, aucune ombre. */
 .hero__figure {
