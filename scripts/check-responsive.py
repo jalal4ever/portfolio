@@ -18,7 +18,7 @@ Pour chaque page publiee, l'outil controle :
 * un menu mobile qui s'ouvre et se ferme sans chevauchement ;
 * la **continuité du rail** de la frise : le filet relie chaque point au suivant ;
 * l'absence de **filet dans les points** de la frise (marge de 4 px) ;
-* l'etat de la **console d'accueil** : commande, quatre lignes, separateurs,
+* l'etat de la **console d'accueil** : commande, trois lignes, separateurs,
   absence de lien, absence de doublon avec le reste de la page, alignement
   des libelles sur la premiere ligne de leur valeur et retrait suspendu.
 
@@ -363,11 +363,11 @@ JS_CONTROLES = r"""
       anomalies.push({type: 'console-etat', detail: 'la commande affiche « ' + commande + ' » au lieu de « $ jalal --status »', element: '.console__bar', texte: commande});
     }
     const lignesConsole = Array.from(blocConsole.querySelectorAll('.console__row'));
-    if (lignesConsole.length !== 4) {
-      anomalies.push({type: 'console-etat', detail: 'la console compte ' + lignesConsole.length + ' lignes (4 attendues)', element: '.console', texte: ''});
+    if (lignesConsole.length !== 3) {
+      anomalies.push({type: 'console-etat', detail: 'la console compte ' + lignesConsole.length + ' lignes (3 attendues)', element: '.console', texte: ''});
     }
     const libelles = lignesConsole.map(l => norm((l.querySelector('.console__key') || {}).textContent));
-    const attendus = ['référent', 'socle', 'chantiers', 'basé en'];
+    const attendus = ['référent', 'chantiers', 'basé en'];
     if (libelles.join('|') !== attendus.join('|')) {
       anomalies.push({type: 'console-etat', detail: 'libelles « ' + libelles.join(', ') + ' » au lieu de « ' + attendus.join(', ') + ' »', element: '.console', texte: ''});
     }
