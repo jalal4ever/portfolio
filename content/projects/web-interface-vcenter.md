@@ -4,7 +4,7 @@ description: "Conception d'une interface web dédiée à la création des machin
 date: 2024-01-01
 dateString: "De janvier 2024 à avril 2024"
 draft: false
-tags: ["Powershell", "Batch", "PHP", "Ansible", "Vagrant", "VMware", "Vcenter", "JSON", "Python"]
+tags: ["PowerShell", "Batch", "PHP", "Ansible", "Vagrant", "VMware", "Vcenter", "JSON", "Python"]
 # Quatre etiquettes affichees au maximum, dans cet ordre. Les tags restent
 # le vocabulaire de la taxonomie.
 etiquettes:

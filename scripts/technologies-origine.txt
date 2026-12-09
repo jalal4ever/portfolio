@@ -49,7 +49,6 @@ PKI
 Packer
 Passbolt
 PowerShell
-Powershell
 Python
 RDS
 RGPD
