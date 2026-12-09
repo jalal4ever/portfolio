@@ -1,0 +1,4 @@
+Contact: mailto:jalal@elharda.com
+Expires: 2027-06-09T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://portfolio.elharda.com/.well-known/security.txt
