@@ -822,6 +822,8 @@ code, kbd, pre, samp {
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
+    /* Interligne fixe : la bascule de police ne decale pas la page. */
+    line-height: 1.4;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted);
@@ -869,6 +871,11 @@ code, kbd, pre, samp {
     .chiffres {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+
+    /* Une seule ligne suffixe a cette largeur. */
+    .chiffres__libelle {
+        min-height: 1.4em;
+    }
 }
 
 .chiffres__valeur {
@@ -879,6 +886,7 @@ code, kbd, pre, samp {
     letter-spacing: -0.01em;
     color: var(--ink);
     margin: 0;
+    white-space: nowrap;
 }
 
 /* Qualificatif eventuel (« environ ») : meme gris que les libelles. */
@@ -894,6 +902,9 @@ code, kbd, pre, samp {
     font-size: 1rem;
     line-height: 1.4;
     margin: var(--space-4) 0 0;
+    /* Deux lignes reservees : le repli de police ne change ni la hauteur
+       du bandeau ni la position du contenu qui suit. */
+    min-height: 2.8em;
 }
 
 /* Certifications : une ligne d etiquettes standards sous le bandeau. */
