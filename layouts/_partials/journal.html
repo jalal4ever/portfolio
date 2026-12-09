@@ -29,7 +29,9 @@
                 <p class="journal__title"><span class="journal__role__text"><a href="{{ $page.RelPermalink }}">{{ .Title }}</a></span>{{ with $page.Params.roleNote }}<span class="journal__qualifier">{{ . }}</span>{{ end }}{{ if $ongoing }}<span class="badge">En cours</span>{{ end }}</p>
                 {{- end }}
             </div>
-            <p class="journal__ctx">{{ $ctx }}</p>
+            {{- /* Le logo de l'employeur precede le nom dans la phrase de
+                   contexte : le nom de l'employeur ouvre la phrase. */ -}}
+            <p class="journal__ctx">{{ with $page.Params.employerLogo }}{{ partial "employer_logo.html" (dict "key" . "variant" "frise") }}{{ end }}{{ $ctx }}</p>
             <div class="journal__meta">
                 {{- $labels := $page.Params.friseEtiquettes | default ($page.Params.etiquettes | default (slice)) }}
                 {{- range first 4 $labels }}

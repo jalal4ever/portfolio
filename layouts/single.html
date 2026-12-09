@@ -25,6 +25,11 @@
 
   {{- if .Content }}
   <div class="post-content md-content article__content">
+    {{- /* Employeur : le logo officiel et le nom sont rendus par le
+           gabarit, pour que la frise et la fiche portent la meme marque. */ -}}
+    {{- with .Params.employer }}
+    <p class="article__org">{{ partial "employer_logo.html" (dict "key" $.Params.employerLogo) }}<a href="{{ $.Params.employerURL }}">{{ . }}</a></p>
+    {{- end }}
     {{- if not (.Param "disableAnchoredHeadings") }}
     {{- partial "anchored_headings.html" .Content -}}
     {{- else }}{{ .Content }}{{ end }}

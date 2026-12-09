@@ -1636,6 +1636,65 @@ code, kbd, pre, samp {
     border-top: var(--hairline) solid var(--rule);
 }
 
+/* --- Logo d'employeur ---------------------------------------------------- */
+
+/* Le logotype est decoratif : le nom de l'employeur est ecrit a cote, dans
+   la meme phrase. Il ne porte donc aucun texte alternatif et n'est pas une
+   image : c'est une surface peinte a travers un masque SVG, declare en
+   CSS. La meme geometrie sert ainsi aux deux themes, sans script et sans
+   changement de CSP ; la couleur peinte est celle du texte qui accompagne
+   le logotype. Le fichier SVG est la declinaison monochrome officielle de
+   la marque, repris sans modification. */
+.employer-logo {
+    display: inline-block;
+    width: var(--employer-logo-width, 32px);
+    height: var(--employer-logo-height, 32px);
+    background-color: currentColor;
+    -webkit-mask-image: var(--employer-logo-image);
+    mask-image: var(--employer-logo-image);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+/* Logotype « Groupe Entis » : declinaison monochrome officielle
+   (618,96 x 318,02), reprise sans modification. La largeur suit le rapport
+   de la declinaison : 62 x 32 px dans l'en-tete de fiche, 39 x 20 px dans
+   la frise. */
+.employer-logo--entis {
+    --employer-logo-image: url("/logos/groupe-entis.svg");
+}
+
+/* Le logotype et le nom sont sur une meme ligne, alignes par le centre. */
+.article__org:has(.employer-logo) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.article__org .employer-logo {
+    --employer-logo-height: 32px;
+    --employer-logo-width: 62px;
+}
+
+/* Dans la frise, le logotype precede le nom de l'employeur, qui ouvre la
+   phrase de contexte. */
+.journal__ctx:has(.employer-logo) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-8);
+}
+
+.journal__ctx .employer-logo {
+    --employer-logo-height: 20px;
+    --employer-logo-width: 39px;
+    /* Aligne sur la premiere ligne du texte, pas sur la hauteur du bloc. */
+    margin-top: 3px;
+}
+
 /* --- Page « Marques et logos » ------------------------------------------- */
 
 /* La page est plus large que la mesure du texte : le tableau des marques a
