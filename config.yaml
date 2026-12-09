@@ -38,6 +38,13 @@ params:
   # Site monolingue : pas de selecteur de langue.
   disableLangToggle: true
 
+  # Auteur declare : balise meta author et JSON-LD.
+  author: "Jalal EL HARDA"
+
+  # Image de partage de l'accueil (1200 x 630), utilisee par og:image et
+  # twitter:image quand la page n'a pas d'image propre.
+  ogImage: "/og/accueil.png"
+
   # Description utilisee pour la balise meta description, le JSON-LD et
   # le partage social (audit phase 0).
   description: "18 ans d'expérience IT, dont 12 dans l'infrastructure. J'encadre l'équipe support d'un groupement mutualiste et je suis référent de plusieurs domaines."

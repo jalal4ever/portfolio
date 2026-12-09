@@ -18,6 +18,7 @@ showToc: false
 aliases:
   - /projects/web-interface-ivanti/
 weight: 202
+ogImage: "/og/refonte-chaine-deploiement-ivanti-epm.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

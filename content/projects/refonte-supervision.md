@@ -9,6 +9,7 @@ draft: false
 tags: ["Zabbix", "Grafana", "Uptime Kuma", "Supervision"]
 showToc: false
 weight: 200
+ogImage: "/og/refonte-supervision.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

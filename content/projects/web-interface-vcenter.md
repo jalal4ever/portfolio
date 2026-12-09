@@ -14,6 +14,7 @@ etiquettes:
   - "Ansible"
 showToc: false
 weight: 203
+ogImage: "/og/web-interface-vcenter.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

@@ -9,6 +9,7 @@ draft: false
 tags: ["Forgejo", "Git", "Ansible", "Semaphore UI", "Ubuntu", "Windows Server"]
 showToc: false
 weight: 201
+ogImage: "/og/forgejo-ansible-semaphore-ui.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

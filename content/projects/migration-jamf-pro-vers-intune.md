@@ -7,6 +7,7 @@ draft: false
 tags: ["Microsoft Intune", "macOS", "Jamf", "Apple Business Manager", "Microsoft 365"]
 showToc: false
 weight: 198
+ogImage: "/og/migration-jamf-pro-vers-intune.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

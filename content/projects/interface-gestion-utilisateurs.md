@@ -7,6 +7,7 @@ draft: false
 tags: ["Python", "PowerShell", "Microsoft 365", "Active Directory", "Microsoft Entra ID", "Git", "SharePoint", "Letsignit"]
 showToc: false
 weight: 202
+ogImage: "/og/interface-gestion-utilisateurs.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"

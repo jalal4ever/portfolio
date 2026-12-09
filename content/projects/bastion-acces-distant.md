@@ -9,6 +9,7 @@ draft: false
 tags: ["Apache Guacamole", "Linux"]
 showToc: false
 weight: 199
+ogImage: "/og/bastion-acces-distant.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
