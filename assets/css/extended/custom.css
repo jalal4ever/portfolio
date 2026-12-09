@@ -1549,6 +1549,29 @@ code, kbd, pre, samp {
     background: var(--surface);
 }
 
+/* Le media de la couverture est le reference de positionnement de la zone
+   reservee aux logos : elle suit la taille de l'image, quelle que soit la
+   largeur de la fiche. */
+.entry-cover__media {
+    position: relative;
+}
+
+/* Zone reservee pour une rangee de logos en bas a gauche de la couverture.
+   La regle de composition : alignement sur la marge de 96 px d'une
+   couverture de 1280 px de large (7,5 %), hauteur optique de 40 px sur
+   720 px de haut (5,55 %), ecart de 32 px entre les logos. Aucune marque
+   n'ayant un logotype monochrome utilisable sans autorisation prealable, la
+   zone ne contient rien : elle n'est pas peinte. */
+.entry-cover__logos {
+    position: absolute;
+    left: 7.5%;
+    bottom: 6.6667%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-32);
+    height: 5.5555%;
+}
+
 .article .entry-cover img {
     /* L image est affichee en entier, sans recadrage : pas de object-fit, pas
        de hauteur fixe. La place est reservee par les attributs width et height

@@ -11,6 +11,7 @@
     {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
     {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
     {{- $sizes := cond ($.IsSingle) "(min-width: 768px) 760px, 100vw" "(min-width: 768px) 560px, 100vw" }}
+    <div class="entry-cover__media">
     {{- $imgdl := (.Params.cover.image) | absURL }}
     {{- with .Params.cover.imageLight }}{{ $imgdl = . | absURL }}{{ end }}
     {{- if $addLink }}
@@ -19,7 +20,16 @@
     {{- partial "cover_img.html" (dict "page" . "src" .Params.cover.image "srcLight" .Params.cover.imageLight "loading" $loading "sizes" $sizes "alt" $alt) }}
     {{- if $addLink }}
         </a>
-    {{- end -}}
+    {{- end }}
+    {{- /* Zone reservee pour une rangee de logos, en bas a gauche de la
+           couverture. Elle reste vide : la regle de composition prevoyait
+           une rangee de logos officiels, mais aucune des marques citees
+           dans les projets ne publie de logotype monochrome utilisable par
+           un tiers sans autorisation prealable. La zone est reservee pour
+           que la composition reste stable le jour ou un logo est ajoute ;
+           elle ne peint rien. */ -}}
+    <div class="entry-cover__logos" aria-hidden="true"></div>
+    </div>
     {{- /*  Display Caption  */ -}}
     {{- if $.IsSingle }}
         {{ with .Params.cover.caption -}}
