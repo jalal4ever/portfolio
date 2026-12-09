@@ -49,6 +49,11 @@
             </li>
             {{- end }}
         </ul>
+        {{- /* Certifications : une ligne d etiquettes standards sous le
+               bandeau de chiffres. */ -}}
+        <ul class="certifications" aria-label="Certifications">
+            {{ partial "etiquettes.html" (dict "labels" hugo.Data.accueil.certifications "standard" true "tag" "li") }}
+        </ul>
         <ul class="cta">
             <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
             {{- with $cv }}

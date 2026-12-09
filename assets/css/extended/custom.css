@@ -851,7 +851,7 @@ code, kbd, pre, samp {
     margin: 0 0 var(--space-24);
 }
 
-/* --- Accueil : bandeau de chiffres --------------------------------------- */
+/* --- Accueil : bandeau de chiffres et certifications -------------------- */
 
 /* Quatre reperes chiffres sous l accroche. Aucun fond, aucun filet
    lourd : la grille et l espacement portent la separation. */
@@ -894,6 +894,16 @@ code, kbd, pre, samp {
     font-size: 1rem;
     line-height: 1.4;
     margin: var(--space-4) 0 0;
+}
+
+/* Certifications : une ligne d etiquettes standards sous le bandeau. */
+.certifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0 0 var(--space-24);
+    padding: 0;
 }
 
 
@@ -2146,6 +2156,3 @@ code, kbd, pre, samp {
         max-width: 100%;
     }
 }
-
-
-
