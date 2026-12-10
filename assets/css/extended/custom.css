@@ -1627,6 +1627,14 @@ code, kbd, pre, samp {
 .post-entry .entry-cover {
     margin: 0 0 var(--space-16);
     overflow: hidden;
+    /* En liste, la couverture est un bandeau 3/1 et non une image 16/9
+       pleine largeur : la page de liste respirait trop, chaque projet
+       occupait pres de 800 px de hauteur. Les couvertures sont composees
+       entre 24 % et 79 % de leur hauteur (titre a gauche, graphique au
+       centre) ; le bandeau ne retire que les marges blanches haute et
+       basse, sans jamais couper le titre ni le graphique. La place est
+       reservee par le ratio, la mise en page ne bouge pas au chargement. */
+    aspect-ratio: 3 / 1;
     /* Filet d'un pixel et coins arrondis identiques partout : la couverture
        se detache du fond de page, dans les deux themes. */
     border: var(--hairline) solid var(--rule);
@@ -1635,13 +1643,21 @@ code, kbd, pre, samp {
 }
 
 .post-entry .entry-cover img {
-    /* La couverture est affichee en entier, comme dans les fiches : pas de
-       bande de 230 px, pas de object-fit, pas de recadrage. La place est
-       reservee par les attributs width et height (1280 x 720, donc 16/9) :
-       la mise en page ne bouge pas au chargement. */
+    /* Cadrage centre dans le bandeau : le titre et le graphique de la
+       couverture restent entierement visibles. */
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
     display: block;
+}
+
+@media screen and (max-width: 640px) {
+    .post-entry .entry-cover {
+        /* Sous 640 px, un bandeau 3/1 serait trop fin pour une largeur de
+           300 px : on garde le 16/9 d'origine. */
+        aspect-ratio: 16 / 9;
+    }
 }
 
 
