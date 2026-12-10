@@ -21,7 +21,7 @@ L'automatisation du cycle de vie des identités repose aujourd'hui sur un orches
 
 ## Des scripts PowerShell indépendants à un orchestrateur Python
 
-Les opérations reposaient sur plusieurs scripts PowerShell indépendants, difficiles à maintenir au fil des versions. J'ai réécrit ces traitements en Python dans un orchestrateur commun, dont l'équipe se sert au quotidien. Chaque administrateur travaille ainsi avec les mêmes composants et les mêmes paramètres d'exécution.
+Les opérations reposaient sur plusieurs scripts PowerShell indépendants, difficiles à maintenir au fil des versions. Les traitements sont désormais réunis dans un orchestrateur commun, dont l'équipe se sert au quotidien. Chaque administrateur travaille ainsi avec les mêmes composants et les mêmes paramètres d'exécution.
 
 ## Un point d'entrée unique pour les opérations
 
