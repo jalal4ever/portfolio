@@ -23,11 +23,15 @@ L'automatisation du cycle de vie des identités repose aujourd'hui sur un orches
 
 Les opérations reposaient sur plusieurs scripts PowerShell indépendants, difficiles à maintenir au fil des versions. J'ai réécrit ces traitements en Python dans un orchestrateur commun, dont l'équipe se sert au quotidien. Chaque administrateur travaille ainsi avec les mêmes composants et les mêmes paramètres d'exécution.
 
-## Automatiser le cycle de vie des comptes
+## Un point d'entrée unique pour les opérations
 
-L'orchestrateur automatise la création, la modification, la désactivation et la suppression des comptes. Il intervient dans Active Directory et dans Microsoft Entra ID. Toutes les opérations sont accessibles depuis une interface unique, cohérente et standardisée, ce qui sécurise les arrivées comme les départs.
+Depuis l'orchestrateur, les opérations du cycle de vie des comptes sont accessibles depuis une interface unique, cohérente et standardisée. Créer, modifier, désactiver ou supprimer un compte se fait de la même manière, dans Active Directory comme dans Microsoft Entra ID.
 
-## Une configuration centralisée
+## Active Directory et Microsoft Entra ID dans le même traitement
+
+L'orchestrateur intervient dans les deux référentiels. Les comptes d'Active Directory et de Microsoft Entra ID sont gérés par le même traitement Python.
+
+## Une configuration centralisée sur SharePoint
 
 Les fichiers de configuration sont centralisés sur SharePoint, ce qui assure la cohérence des paramètres appliqués en production. L'orchestrateur récupère les modules validés depuis le dépôt Git de l'équipe, ce qui simplifie la maintenance et la gouvernance des évolutions. Letsignit est également utilisé par la plateforme pour le déploiement des signatures.
 
