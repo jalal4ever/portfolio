@@ -436,6 +436,35 @@ JS_CONTROLES = r"""
     });
   }
 
+
+  // 10. Colonne de lecture : chaque bloc de texte a exactement les memes
+  //     bords gauche et droit que la couverture (tolerance 1 px).
+  const couverture = document.querySelector('.article .entry-cover');
+  if (couverture) {
+    const rc = rect(couverture);
+    const cibles = [
+      '.article__title', '.article__org', '.article__desc', '.article__meta',
+      '.article__content p', '.article__content h2', '.article__content h3',
+      '.article__content ul', '.article__content ol', '.article__content blockquote',
+      '.article__footer', '.article__footer .tags'
+    ].join(', ');
+    document.querySelectorAll(cibles).forEach(el => {
+      if (!visible(el)) return;
+      const r = rect(el);
+      if (r.width < 4 || r.height < 4) return;
+      const gauche = Math.abs(r.left - rc.left);
+      const droite = Math.abs(r.right - rc.right);
+      if (gauche > 1 || droite > 1) {
+        anomalies.push({
+          type: 'colonne-lecture',
+          detail: 'bord gauche a ' + Math.round(gauche) + ' px et bord droit a ' + Math.round(droite) + ' px de la couverture (tolerance 1 px)',
+          element: chemin(el),
+          texte: texte(el)
+        });
+      }
+    });
+  }
+
   return anomalies;
 }
 """
