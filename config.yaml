@@ -66,7 +66,7 @@ params:
     enabled: true
     title: "Hello👋!"
     subtitle: Je suis <b>Jalal</b>, professionnel de l'infrastructure IT, j'accompagne l'évolution et la sécurisation des systèmes d'information grâce à l'automatisation, la gouvernance et l'amélioration continue, avec pour objectif de garantir des services fiables, performants et une expérience utilisateur contribuant durablement à la satisfaction des collaborateurs et des métiers.
-    imageUrl: "home/Jalal.png"
+    imageUrl: "images/home/Jalal.png"
     imageWidth: 240
     imageHeight: 240
 
@@ -88,8 +88,10 @@ params:
       url: mailto:jalal@elharda.com
     - name: "linkedin"
       url: "https://www.linkedin.com/in/jalalelharda"
-    - name: "cv"
-      url: "https://drive.google.com/file/d/1dUIndF4NM4ANwPGiZncKD7NwhZQEi8h4/view"
+
+  # CV public : chemin du PDF telechargeable (dossier static/cv).
+  # Une valeur vide masque le bouton partout, sans toucher aux gabarits.
+  cv_url: "/cv/CV_Jalal_EL_HARDA.pdf"
 
   # text search
   fuseOpts:

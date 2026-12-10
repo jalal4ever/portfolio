@@ -1,21 +1,21 @@
 ---
 title: "Responsable Support & Infrastructure IT"
 description: "Groupe Entis (Annecy) — Responsable Support & Infrastructure IT depuis janvier 2026 ; administrateur systèmes et réseaux de février 2025 à décembre 2025."
-date: 2025-02-01
-dateString: "Fév 2025 – aujourd'hui"
+date: 2026-01-01
+dateString: "Janv. 2026 – aujourd'hui"
 draft: false
 tags: ["Microsoft 365", "Microsoft Entra ID", "Active Directory", "Python", "PowerShell", "Intune", "macOS", "Grafana", "Uptime Kuma", "Zabbix", "Automatisation", "Support IT", "Exchange Online", "Windows", "Linux", "Ansible", "Git", "Forgejo", "Semaphore UI", "Apache Guacamole"]
 showToc: false
 weight: 300
 ---
 
-### 🔗 [Groupe Entis](https://groupe-entis.fr)
+### [Groupe Entis](https://groupe-entis.fr)
 
 ## Description
 
 ### Février 2025 – décembre 2025 — Administrateur systèmes et réseaux
 
-Rejoignant Entis Mutuelles en février 2025, j'ai administré les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, à la gestion des accès et à l'automatisation des opérations récurrentes. J'ai ensuite déployé et administré les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux.
+Rejoignant Entis Mutuelles en février 2025, j'ai administré les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, à la gestion des accès et à l'automatisation des opérations récurrentes. J'ai ensuite déployé et administré les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux : la migration depuis Jamf vers Microsoft Intune a porté sur 95 Mac, avec le recours à Apple Business Manager.
 
 ### Janvier 2026 – aujourd'hui — Responsable Support & Infrastructure IT
 
@@ -27,7 +27,7 @@ Je suis référent désigné de plusieurs domaines :
 * **Poste de travail et terminaux** : Microsoft Intune, packaging Windows et macOS, téléphonie mobile.
 * **Gouvernance des systèmes Windows et Linux** : politique des versions, gestion de l'obsolescence, images de référence.
 * **Services d'infrastructure** : DNS, DHCP, contrôleurs de domaine, NTP, administration de la PKI.
-* **Bastion d'accès distant**, supervision et gestion des correctifs serveurs.
+* **Bastion d'accès distant** (dont Nginx Proxy Manager), supervision et gestion des correctifs serveurs.
 
 ### Industrialisation du parcours utilisateurs
 

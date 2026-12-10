@@ -1,17 +1,17 @@
 ---
-title: "[INTITULÉ RETENU — identique à LinkedIn et Indeed]"
-description: "Sully Group — mission chez NTN Europe (Annecy), de novembre 2019 à janvier 2025."
+title: "Administrateur systèmes – Ingénierie du poste de travail"
+description: "Sully Group (mission chez NTN Europe, Annecy) — de novembre 2019 à janvier 2025."
 date: 2019-11-01
 dateString: "Nov 2019 – Jan 2025"
 draft: false
-tags: ["Windows", "Linux", "Ivanti Endpoint Manager", "Microsoft 365", "Exchange", "Teams", "SCCM", "Intune", "VMware", "Veeam", "Zabbix", "Ansible", "Packer", "Terraform", "PowerShell", "Azure Entra ID", "Docker", "Apache Guacamole", "Passbolt", "ShareGate", "Vagrant"]
+tags: ["Windows", "Linux", "Ivanti Endpoint Manager", "Microsoft 365", "SCCM", "Intune", "VMware", "Veeam", "Zabbix", "Ansible", "PowerShell", "Azure Entra ID", "Docker", "Apache Guacamole", "Vagrant"]
 showToc: false
 weight: 301
 ---
 
 ## Description
 
-De novembre 2019 à janvier 2025, j'ai exercé au sein de **Sully Group** (ESN) en tant qu'administrateur systèmes et réseaux, **en mission chez NTN Europe** à Annecy. Sully Group recruiting et portait la relation contractuelle avec le client ; j'étais intégré dans l'équipe informatique de NTN Europe et rattaché aux référents de Sully Group.
+De novembre 2019 à janvier 2025, j'ai exercé au sein de **Sully Group** (ESN), **en mission chez NTN Europe** à Annecy, en tant qu'administrateur systèmes, en ingénierie du poste de travail. Sully Group recruiting et portait la relation contractuelle avec le client ; j'étais intégré dans l'équipe informatique de NTN Europe et rattaché aux référents de Sully Group.
 
 ### Poste de travail et systèmes
 

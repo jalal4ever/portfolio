@@ -15,11 +15,11 @@ Seul responsable informatique de la Fédération ADMR de Haute-Savoie, rattaché
 
 ### Administration des postes et des serveurs
 
-Gestion des comptes, des droits et des GPO Active Directory ; administration de [À COMPLÉTER : nombre et versions des serveurs Windows et Linux] ; supervision de la plateforme de virtualisation VMware. J'ai piloté le déploiement des applications métiers via SCCM et conçu l'image SCCM (image, packages, séquences de tâches) pour la migration de Windows 7 vers Windows 10 : **103 postes ont été migrés en un an**, l'exécution ayant été réalisée avec un prestataire et un alternant.
+Gestion des comptes, des droits et des GPO Active Directory pour environ 250 postes et clients légers ; administration d'environ 5 serveurs Windows (migrés vers Windows Server 2012) et de 2 serveurs Linux (dont un sous Debian) ; supervision de la plateforme de virtualisation VMware. J'ai piloté le déploiement des applications métiers via SCCM et conçu l'image SCCM (image, packages, séquences de tâches) pour la migration de Windows 7 vers Windows 10 : **103 postes ont été migrés en un an**, l'exécution ayant été réalisée avec un prestataire et un alternant.
 
 ### Messagerie et applications
 
-Administration d'un serveur Exchange 2013 (320 boîtes aux lettres, [À COMPLÉTER : nombre de groupes de distribution]) et d'un serveur RDS Windows Server 2012 R2.
+Administration d'un serveur Exchange 2013 (320 boîtes aux lettres) et d'un serveur RDS Windows Server 2012 R2.
 
 ### Sauvegardes
 
@@ -34,4 +34,4 @@ Gestion des sauvegardes centralisées de données pour 50 associations avec Iper
 
 ### Support et périmètre
 
-Support utilisateur de niveau 2 et 3 ; gestion de [À COMPLÉTER : périmètre de la téléphonie IP] ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones Android** via Telelogos.
+Support utilisateur de niveau 2 et 3 ; relais informatique du DPO pour le RGPD. J'ai également pris en charge le cycle de vie d'une flotte de **1 400 smartphones Android** via Telelogos.

@@ -13,13 +13,9 @@ weight: 304
 
 Les premières années du parcours, entre 2008 et 2012, ont été consacrées à l'informatique de proximité, au développement web et au support technique.
 
-### LABENCO — technicien
+### LABENCO — technicien informatique et réseaux, janvier 2008 – février 2010
 
-[À COMPLÉTER : missions, période et localisation]
-
-### SANT — développeur web
-
-[À COMPLÉTER : missions, période et localisation]
+### SANT (Société Africaine de Nouvelles Technologies) — développeur site web, février 2010 – avril 2011
 
 ### ADK Media (El Jadida, Maroc) — développeur de sites web, avril 2011 – mars 2012
 

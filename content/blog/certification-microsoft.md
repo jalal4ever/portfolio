@@ -3,7 +3,7 @@ title: "[NOM EXACT TEL QU'IL APPARAÎT DANS MON PROFIL MICROSOFT LEARN]"
 description: "Certification Microsoft obtenue en 2025."
 date: 2025-01-01
 dateString: "2025"
-draft: false
+draft: true
 tags: ["Microsoft 365", "Microsoft Entra ID", "Identité", "Sécurité", "Gouvernance", "Cloud"]
 showToc: false
 weight: 101

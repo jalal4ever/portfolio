@@ -45,6 +45,9 @@ layouts/
 assets/css/extended/     personnalisations CSS (point d'extension officiel du theme)
 static/                  images, favicons, robots.txt
 scripts/generate-csp.py  regeneration des hachages de la CSP
+scripts/check-csp.py      controle de coherence de la CSP (execute a chaque build)
+scripts/check-technologies.py  controle des technologies (execute a chaque build)
+scripts/check-placeholders.py  garde-fou de contenu : aucun marqueur publie (production)
 netlify.toml             build, en-tetes de securite, redirections
 ```
 
@@ -57,23 +60,162 @@ les points d'extension prevus par PaperMod :
 * `layouts/_partials/footer.html` : retrait du bloc « Powered by » (credit deplace dans `params.footer.text`).
 * `layouts/_partials/post_meta.html` : affichage du champ `dateString` (les pages n'ont pas de date Hugo).
 * `layouts/list.html` : parametre `hideDescriptionInList`, affichage de `description` plutot que du resume auto.
-* `assets/css/extended/custom.css` : largeur de colonne, tailles de police, focus visible, menu mobile.
+* `layouts/list.html` : section `experiences`, `projets` et `tags` en listes de cartes.
+* `assets/css/extended/custom.css` : charte graphique complete (voir ci-dessous).
+* `assets/css/extended/00-fonts.css` : declarations `@font-face` des polices auto-hebergees.
+* `layouts/index.html` : page d'accueil sur mesure (identite, console de poste, journal, index des projets, contact).
+
+### Bouton « CV (PDF) »
+
+Le lien vers le CV public est pilote par un seul parametre : `params.cv_url`
+(dans `config.yaml`), aujourd'hui `/cv/CV_Jalal_EL_HARDA.pdf`. **Tant qu'il
+est vide, aucun bouton CV n'est affiche** (console de poste et bloc contact de
+l'accueil) ; renseigner une URL le reactive partout, sans modifier aucun
+gabarit. Le fichier est versionne dans `static/cv/` (il est servi tel quel,
+avec les en-tetes `/cv/*` de `netlify.toml`) ; la taille affichee sur le
+bouton est calculee au build (`readFile`), sans aucun script.
+* `layouts/_partials/extend_head.html` : prechargement des deux polices critiques.
+
+### Charte graphique (phase 1)
+
+Identite : **« poste de supervision »** — papier technique clair, filets d'un pixel,
+un accent vert-de-gris unique, et une console monospace qui porte la signature du
+site. Le reste reste calme.
+
+* Polices : **Bricolage Grotesque** (titres), **IBM Plex Sans** (texte),
+  **IBM Plex Mono** (console, journal, etiquettes). Sous-ensembles latin et
+  latin-ext servis depuis `static/fonts/` : **aucune requete vers un tiers**,
+  la CSP reste inchangee (`font-src 'self'`).
+* Palette : `--paper`, `--surface`, `--ink`, `--muted`, `--rule`, `--signal`
+  (variante sombre dans `:root[data-theme="dark"]`).
+* Les polices sont declarees avant `custom.css` (`00-` prefixe) afin que
+  `font-display: swap` s'applique des le premier rendu.
+* Le portrait est genere par Hugo Pipes (240x240, WebP + PNG de repli) :
+  `741 Ko` -> `7 Ko`.
+
+## Technologies affichees
+
+Regle en vigueur : une technologie peut figurer sur une page d'experience ou de
+projet **si elle a reellement ete utilisee dans ce poste ou ce projet**, tel que
+decrit dans le contenu existant du site. La liste d'interdits s'applique en
+permanence, partout sur le site. **Aucun nouveau nom de technologie, de produit ou
+de chiffre ne peut etre introduit.**
+
+Le controle `scripts/check-technologies.py` est execute a chaque build Netlify,
+avec le controle de CSP :
+
+* il echoue si un nom interdit apparait, dans le contenu ou dans le HTML genere ;
+* il echoue si un nom de technologie absent du contenu d'origine
+  (`scripts/technologies-origine.txt`) et de la liste des autorisations
+  (`scripts/technologies-autorisees.txt`) apparait ;
+* il **ne signale pas les tags d'origine** : seuls les tags absents du contenu
+  d'origine sont signales.
+
+Lancer le controle en local :
+
+```bash
+python3 scripts/check-technologies.py content layouts config.yaml public
+```
+
+Fichiers de reference, a la racine du depot (hors themes) :
+
+| Fichier | Role |
+|---|---|
+| `scripts/technologies-origine.txt` | vocabulaire present dans le contenu publie avant la phase 1 |
+| `scripts/technologies-autorisees.txt` | noms explicitement autorises (brief et faits ajoutes) |
+| `scripts/technologies-interdites.txt` | noms jamais affichables |
+
+## Garde-fou de contenu : marqueurs `[À COMPLÉTER]`
+
+Les pages du site portent des **marqueurs editorial** la ou une information
+manquante doit encore etre fournie par l'auteur : `[À COMPLÉTER : ...]` pour
+une information manquante, `[INTITULÉ RETENU : ...]` pour un intitule de poste
+ou de certification qui doit etre confirme. Ces marqueurs sont des **outils de
+travail** : ils ne doivent jamais etre visibles du public.
+
+Le controle `scripts/check-placeholders.py` est execute a chaque build Netlify :
+
+* il **echoue le build de production** (`CONTEXT=production`) si un marqueur
+  apparait dans le site genere — pages HTML (y compris le balisage `<title>`
+  et `og:title`), flux RSS, sitemap ou index de recherche ;
+* il **ne bloque pas les apercus de deploiement** (`CONTEXT=deploy-preview`,
+  `deploy-branch`), qui servent a la relecture visuelle de pages en cours ;
+* en cas d'echec, il indique le fichier et l'emplacement du marqueur
+  (`<title>`, `og:title`, JSON-LD ou corps de page).
+
+Lancer le controle en local :
+
+```bash
+hugo --gc --minify -d public
+CONTEXT=production python3 scripts/check-placeholders.py public   # doit reporter OK
+CONTEXT=deploy-preview python3 scripts/check-placeholders.py public   # non bloquant
+```
+
+Pour republier une page mise en brouillon (`draft: true`), corriger son
+contenu puis repasser `draft: false` : la page redevient automatiquement
+visible dans le sitemap, l'index de recherche et les listes.
 
 ## Securite
 
-* `netlify.toml` pose `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
-  `Permissions-Policy` et une **Content-Security-Policy sans `unsafe-inline`**.
-* La CSP autorise les scripts inline **par hachage SHA-256**. Les scripts utilises par
-  le theme (bascule de theme, menu, retour en haut, copie de code) sont identiques sur
-  toutes les pages : leurs hachages restent valides tant que le contenu ne change pas.
-* Apres toute modification de gabarit :
+### Ou sont definis les en-tetes
 
-  ```bash
-  hugo --gc --minify -d public
-  python3 scripts/generate-csp.py public netlify.toml
-  ```
+**Uniquement dans `netlify.toml`.** Il n'y a ni fichier `_headers`, ni reglage
+equivalent dans l'interface Netlify : Netlify lit `netlify.toml` a chaque
+deploiement et applique les regles `[[headers]]` telles quelles.
 
-  puis reconstruire et controler l'apercu Netlify.
+Concretement, **rien n'a faire dans l'interface Netlify pour les en-tetes** :
+* ne pas ajouter de regle dans *Site configuration > HTTP headers* : elle
+  s'ajouterait a celles du fichier et pourrait diverger sans qu'on le voie ;
+* le section *Build & deploy > Environment variables* reste reservee aux
+  variables d'eventuel deploiement, jamais a un secret du code.
+
+Les en-tetes poses par `netlify.toml` :
+
+| En-tete | Valeur |
+|---|---|
+| `Content-Security-Policy` | mode hachage, **jamais** `unsafe-inline` pour les scripts |
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | camera, microphone, geolocalisation, topics, paiement, USB desactives |
+| `Cache-Control` (sur `/assets/*`) | `public, max-age=31536000, immutable` |
+
+### Controle automatique de la CSP
+
+La CSP autorise les scripts inline **par hachage SHA-256**. Si un script inline
+change sans que la CSP soit mise a jour, le navigateur le bloque : le site peut
+donc casser. Pour que cela ne puisse pas arriver silencieusement,
+**`scripts/check-csp.py` est execute a chaque build par Netlify** (voir la
+commande `build.command` dans `netlify.toml`) :
+
+* il recalcule le hachage de chaque script inline et de chaque bloc `<style>`
+  du build ;
+* il compare avec les hachages declares dans la CSP ;
+* **le build echoue** (et donc le deploiement) si un script inline n'est pas
+  autorise, si un hachage de la CSP ne correspond plus a rien, ou si l'attribut
+  `style` injecte par Netlify n'est plus couvert ;
+* en cas d'echec, le script affiche le hachage a coller.
+
+Lancer le controle en local :
+
+```bash
+hugo --gc --minify -d public
+python3 scripts/check-csp.py public netlify.toml
+```
+
+Apres **toute** modification de gabarit produisant du script inline, regenerer
+la CSP et commiter le fichier `netlify.toml` qui en contient la valeur :
+
+```bash
+hugo --gc --minify -d public
+python3 scripts/generate-csp.py public netlify.toml   # met a jour netlify.toml
+python3 scripts/check-csp.py public netlify.toml     # doit reporter OK
+```
+
+Le generateur preserve les directives propres au deploiement (`frame-src`,
+`frame-ancestors`) et le hachage de l'attribut `style="position:fixed"`
+injecte par Netlify (autorise via `'unsafe-hashes'`).
+
 * Aucun secret dans le depot. Les variables d'environnement Netlify (si besoin) se
   declarent dans l'interface Netlify, jamais dans le code.
 * `main` n'est pas fusionnee automatiquement : chaque phase passe par une branche
