@@ -30,25 +30,25 @@ cover:
 
 La refonte de la chaîne de déploiement Ivanti Endpoint Manager que j'ai menée seul chez NTN Europe s'est déroulée de novembre 2019 à janvier 2025. Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI.
 
-## Reprendre la chaîne de déploiement à zéro
+## Reprendre la chaîne de déploiement à NTN Europe
 
-J'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager au sein de l'équipe STPI de NTN Europe, à Annecy. Le travail a commencé par la réinstallation du serveur, en version 2019, et par le remplacement de l'agent.
+J'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager au sein de l'équipe STPI de NTN Europe, à Annecy. J'étais garant des stratégies de déploiement et de gestion des correctifs du poste de travail, et membre du comité poste de travail. Le cadre de la mission est détaillé dans la fiche [Sully Group](/experience/sully/).
+
+## Un serveur réinstallé et un nouvel agent
+
+Le travail a commencé par la réinstallation du serveur, en version 2019, et par le remplacement de l'agent. La refonte a porté sur l'ensemble de la chaîne, du serveur jusqu'au poste de travail.
 
 ## Des images Windows 10 et 11 multilingues
 
 J'ai construit des images Windows 10 et 11 multilingues. J'ai également créé une interface de sélection des paramètres de déploiement, qui permet de retenir la configuration à appliquer.
 
+## Une interface pour les opérations courantes
+
+L'interface exploite les capacités du kit de développement logiciel (MBSDK) d'Ivanti Management and Control Service, associé au duo PowerShell et PHP, qui automatisent les processus. Elle permet de provisionner le système d'exploitation, de distribuer les logiciels et de publier des applications.
+
 ## Le déploiement sans intervention
 
-Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI.
-
-## Les opérations courantes
-
-L'interface permet de provisionner le système d'exploitation, de distribuer les logiciels et de publier des applications. Elle exploite les capacités du kit de développement logiciel (MBSDK) d'Ivanti Management and Control Service, associé au duo PowerShell et PHP, qui automatisent les processus.
-
-## Poste de travail et certification
-
-J'étais garant des stratégies de déploiement et de gestion des correctifs du poste de travail, et membre du comité poste de travail. J'ai obtenu la certification Ivanti Certified Administrator en 2024. Le contexte de cette mission est détaillé dans la fiche [Sully Group](/experience/sully/).
+Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI. J'ai obtenu la certification Ivanti Certified Administrator en 2024.
 
 ## Technologies
 
