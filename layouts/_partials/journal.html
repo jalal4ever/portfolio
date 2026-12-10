@@ -1,0 +1,44 @@
+{{- /* Journal d exploitation : frise partagee par l accueil et la page
+       Experiences. Chaque entree : rail et point, periode, intitule du
+       poste, precision en texte secondaire, postes anterieurs, contexte et
+       etiquettes. Les periodes sont portees par dateString, les postes
+       successifs par la liste roles du front matter, la precision par
+       roleNote, les etiquettes de la frise par friseEtiquettes.
+
+       La liste complete des etiquettes reste sur la fiche de l experience ;
+       celle de la frise est courte, pour tenir en une ou deux lignes. */ -}}
+<ol class="journal">
+    {{- range . }}
+    {{- $page := . -}}
+    {{- $ongoing := or (eq .Params.ongoing true) (strings.Contains (.Params.dateString | default "") "aujourd hui") -}}
+    {{- $ctx := .Params.ctx | default .Description -}}
+    <li class="journal__item{{ if $ongoing }} journal__item--ongoing{{ end }}">
+        <p class="journal__period">{{ .Params.dateString | default "" }}</p>
+        <div class="journal__rail"><span class="journal__dot" aria-hidden="true"></span></div>
+        <div class="journal__body">
+            <div class="journal__head">
+                {{- if .Params.roles }}
+                {{- range $i, $role := .Params.roles }}
+                {{- if eq $i 0 }}
+                <p class="journal__title"><span class="journal__role__text"><a href="{{ $page.RelPermalink }}">{{ $role }}</a></span>{{ with $page.Params.roleNote }}<span class="journal__qualifier">{{ . }}</span>{{ end }}{{ if $ongoing }}<span class="badge">En cours</span>{{ end }}</p>
+                {{- else }}
+                <p class="journal__role--past">{{ $role }}</p>
+                {{- end }}
+                {{- end }}
+                {{- else }}
+                <p class="journal__title"><span class="journal__role__text"><a href="{{ $page.RelPermalink }}">{{ .Title }}</a></span>{{ with $page.Params.roleNote }}<span class="journal__qualifier">{{ . }}</span>{{ end }}{{ if $ongoing }}<span class="badge">En cours</span>{{ end }}</p>
+                {{- end }}
+            </div>
+            <p class="journal__ctx">{{ $ctx }}</p>
+            {{- /* Etiquettes de la frise : composant commun. Les deux premieres
+                   sont des etiquettes cles, sauf pour les parcours dont la
+                   liste ne comporte que des etiquettes standards. */ -}}
+            {{- $labels := $page.Params.friseEtiquettes | default ($page.Params.etiquettes | default (slice)) }}
+            {{- $standard := $page.Params.etiquettesStandard | default false }}
+            <div class="journal__meta">
+                {{ partial "etiquettes.html" (dict "labels" $labels "standard" $standard "max" 4) }}
+            </div>
+        </div>
+    </li>
+    {{- end }}
+</ol>

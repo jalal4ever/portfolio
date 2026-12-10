@@ -52,9 +52,19 @@
 {{- end }}
 
 {{- $term := .Data.Term }}
+{{- if eq .Section "experience" }}
+{{- /* Journal d exploitation : meme frise que sur l accueil, avec les
+       deux lignes de poste de l entree Groupe Entis. */ -}}
+{{- partial "journal.html" (sort (where site.RegularPages "Section" "experience") "Weight") }}
+{{- else }}
 {{- range $index, $page := $paginator.Pages }}
 
 {{- $class := "post-entry" }}
+
+{{- /* Intitule non valide : la description fait office d'intitule (idem accueil). */ -}}
+{{- $pending := strings.Contains $page.Title "[" -}}
+{{- $role := $page.Title -}}
+{{- if $pending -}}{{- $role = $page.Description -}}{{- end -}}
 
 {{- $user_preferred := or site.Params.disableSpecial1stPost site.Params.homeInfoParams }}
 {{- if (and $.IsHome (eq $paginator.PageNumber 1) (eq $index 0) (not $user_preferred)) }}
@@ -65,10 +75,10 @@
 
 <article class="{{ $class }}">
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
-  {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden) }}
+  {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden "isFirst" (eq $index 0)) }}
   <header class="entry-header">
     <h2 class="entry-hint-parent">
-      <a class="entry-title-link" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <a class="entry-title-link" href="{{ .RelPermalink }}">{{ $role }}</a>
       {{- if .Draft }}
       <span class="entry-hint" title="Draft">
         <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" fill="currentColor">
@@ -82,15 +92,29 @@
   {{- /* Personnalisation du site : hideDescriptionInList + .Description (au lieu du résumé automatique) */}}
   {{- if (ne (.Param "hideDescriptionInList") true) }}
   <div class="entry-content">
+    {{- if not $pending }}
     <p>{{ .Description }}</p>
+    {{- end }}
   </div>
   {{- end }}
   {{- if not (.Param "hideMeta") }}
   <footer class="entry-footer">
-    {{- partial "post_meta.html" . -}}
+    <div class="entry__meta">
+      {{- with .Params.dateString }}
+      <span class="entry__date">{{ . }}</span>
+      {{- end }}
+      {{- /* Etiquettes de l'entree : composant commun. Sur les projets,
+             les deux premieres sont des etiquettes cles ; ailleurs la
+             liste est integralement standard. */ -}}
+      {{- $etiq := .Params.etiquettes | default (.Params.tags | default (slice)) }}
+      {{- $std := true }}
+      {{- if eq .Section "projects" }}{{ $std = false }}{{ end }}
+      {{ partial "etiquettes.html" (dict "labels" $etiq "standard" $std) }}
+    </div>
   </footer>
   {{- end }}
 </article>
+{{- end }}
 {{- end }}
 
 {{- if gt $paginator.TotalPages 1 }}
@@ -114,6 +138,11 @@
     {{- end }}
   </nav>
 </footer>
+{{- end }}
+
+{{- /* Bloc de fin de page (certifications) : apres la liste des pages. */ -}}
+{{- if .Params.certifications }}
+{{- partial "certifications.html" . }}
 {{- end }}
 
 {{- end }}{{/* end profileMode */}}

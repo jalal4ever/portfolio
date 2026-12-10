@@ -1,35 +1,105 @@
 /* ==========================================================================
-   Charte graphique du site — phase 1 (refonte).
-   Identite : "poste de supervision" — papier technique clair, filet d'un
-   pixel, un seul accent vert-de-gris, et une console monospace qui porte
-   la signature du site. Tout le reste reste calme.
-   Polices : Bricolage Grotesque (titres), IBM Plex Sans (texte),
-   IBM Plex Mono (console, journal, etiquettes) — auto-hebergees, voir
-   assets/css/extended/00-fonts.css.
+   Charte graphique du site — phase 2 (evolution de la charte "poste de
+   supervision" validee en phase 1).
+
+   Ce qui change par rapport a la phase 1 :
+   - le contact devient un bouton primaire dans le hero (au lieu de liens
+     texte disperses) ;
+   - le journal d'exploitation devient une frise : rail vertical d'un pixel,
+     point centre sur la premiere ligne de l'intitule du poste, periode et
+     intitule sur la meme ligne de base, contexte et etiquettes en puces ;
+   - les projets deviennent des cartes avec couverture ;
+   - le contact de fin de page est regroupe dans un encadre ;
+   - la navigation est en police body, lisible sur mobile ;
+   - toutes les cibles interactives font au moins 44 px sur pointeur
+     grossier, et le focus reste visible au clavier.
+
+   Polices : IBM Plex Sans (titres et texte), IBM Plex Mono (console,
+   journal, etiquettes) — auto-hebergees, voir assets/css/extended/00-fonts.css.
    ========================================================================== */
 
 :root {
-    --gap: 24px;
-    --content-gap: 20px;
+    /* Echelle d'espacement : la seule source de valeurs d'espacement du
+       site. Tout espacement passe par l'une de ces neuf variables. */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+    --space-64: 64px;
+    --space-96: 96px;
+
+    /* Alias de compatibilite pour le theme PaperMod, qui lit --gap et
+       --content-gap : ils pointent sur un pas de l'echelle. */
+    --gap: var(--space-24);
+    --content-gap: var(--space-24);
+
+    /* Conteneur : 1120 px de contenu au maximum, marges laterales
+       variables selon la largeur (16 px sous 640, 24 px jusqu'a 1024,
+       32 px au-dela). */
+    --container-max: 1120px;
+    --container-pad: var(--space-16);
+
+    /* Rythme vertical : 64 px entre les sections sur desktop, 48 px sur
+       mobile ; 16 a 24 px entre un titre de section et son contenu. */
+    --section-gap: var(--space-64);
+    --section-title-gap: var(--space-24);
+
+    /* Distance entre le bandeau collant et le haut de chaque page :
+       identique sur toutes les pages. */
+    --page-offset: var(--space-48);
+
+    /* Longueur de ligne : environ 70 caracteres (chasse moyenne de 7 px
+       a 16 px). */
+    --measure: 52ch;
+    --measure-wide: 60ch;
+    --measure-lede: 62ch;
+    --measure-narrow: 56ch;
+    --measure-article: 760px;
+
+    /* Metriques de composants (ni espacement ni texte) : cible tactile,
+       filet d'un pixel, rayons. */
+    --size-touch: 44px;
+    --size-chip: 28px;
+    --size-menu: 72px;
+    --portrait-size: 288px;
+    --hairline: 1px;
+    --radius: 4px;
+    --radius-sm: 2px;
+
     --nav-width: 1120px;
-    --main-width: 1080px;
+    --main-width: 1120px;
     --header-height: 64px;
     --footer-height: 64px;
-    --radius: 4px;
 
-    --paper: #f1f2ef;
-    --surface: #ffffff;
-    --ink: #14181b;
-    --muted: #5a646c;
-    --rule: #dbdfe1;
-    --signal: #0b6e4f;
-    --signal-wash: rgba(11, 110, 79, 0.08);
+    /* Palette unique des deux themes : fond, surface, texte principal,
+       texte secondaire, bordure, accent, accent au survol, focus. */
+    --paper: #f1f2ef;          /* fond */
+    --surface: #ffffff;        /* surface */
+    --ink: #14181b;            /* texte principal */
+    --muted: #55606a;          /* texte secondaire */
+    --rule: #dbdfe1;           /* filet decoratif */
+    --rule-strong: #7c868d;    /* bordure utile (ratio 3,31 sur fond) */
+    --signal: #0b6e4f;         /* accent */
+    --signal-hover: #085a41;   /* accent au survol */
+    --signal-active: #074a36;  /* accent a l appui */
+    --focus: #0b6e4f;          /* contour de focus */
+    --signal-wash: rgba(11, 110, 79, 0.09);
+    --signal-ink: #ffffff;
+    /* Etiquette cle : fond teinte de l accent a 12 % (theme clair),
+       texte en accent fonce (ratio 6,18 sur le fond papier). */
+    --chip-key-bg: rgba(11, 110, 79, 0.12);
+    --chip-key-ink: #085a41;
     --console-bg: #14181b;
     --console-ink: #e7eae8;
-    --console-muted: #8b959c;
+    --console-muted: #9aa4ab;
     --console-key: #6fcaab;
+    --console-edge: #333b41;
+    --console-rule: #2b3237;
 
-    --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+    --font-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", monospace;
 
@@ -45,18 +115,41 @@
     color-scheme: light;
 }
 
+@media screen and (min-width: 640px) {
+    :root {
+        --container-pad: var(--space-24);
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    :root {
+        --container-pad: var(--space-32);
+    }
+}
+
 :root[data-theme="dark"] {
     --paper: #101416;
     --surface: #171c1f;
     --ink: #e7eae8;
-    --muted: #9aa4ab;
+    --muted: #a2acb3;
     --rule: #272e32;
+    --rule-strong: #616b70;    /* bordure utile (ratio 3,39 sur fond) */
     --signal: #45c295;
+    --signal-hover: #6ad9b1;
+    --signal-active: #3ab183;
+    --focus: #45c295;
     --signal-wash: rgba(69, 194, 149, 0.12);
-    --console-bg: #080b0d;
+    --signal-ink: #0c1512;
+    /* Etiquette cle : fond teinte de l accent a 18 % (theme sombre),
+       texte en accent clair (ratio 7,83 sur le fond papier). */
+    --chip-key-bg: rgba(69, 194, 149, 0.18);
+    --chip-key-ink: #6ad9b1;
+    --console-bg: #060809;
     --console-ink: #e7eae8;
-    --console-muted: #8b959c;
+    --console-muted: #9aa4ab;
     --console-key: #6fcaab;
+    --console-edge: #333c42;
+    --console-rule: #242b30;
     --code-bg: #1b2124;
 
     --theme: var(--paper);
@@ -72,10 +165,16 @@
 
 /* --- Base ------------------------------------------------------------- */
 
+/* Le theme PaperMod donne aux pages listes un fond de code : il est
+   remplace par le fond du theme, dans les deux themes. */
+.list {
+    background: var(--paper);
+}
+
 body {
     font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.65;
+    font-size: 16px;
+    line-height: 1.75;
     color: var(--ink);
     background: var(--paper);
     -webkit-font-smoothing: antialiased;
@@ -87,6 +186,14 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 600;
     letter-spacing: -0.015em;
     color: var(--ink);
+    /* Le bandeau est collant : les ancres doivent laisser la place. */
+    scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Toute cible d'ancre (section, bloc identifie) laisse la place du
+   bandeau collant, y compris apres un saut d'ancre. */
+:where([id]) {
+    scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
 a {
@@ -102,14 +209,20 @@ a:hover {
     background-color: var(--signal-wash);
 }
 
+/* Etat actif des liens de texte : la meme teinte, sans transition. */
+a:active {
+    background-color: var(--signal-wash);
+}
+
 ::selection {
     background: var(--signal);
     color: var(--paper);
 }
 
 :focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
+    border-radius: var(--radius-sm);
 }
 
 code, kbd, pre, samp {
@@ -117,77 +230,443 @@ code, kbd, pre, samp {
     font-size: 0.9em;
 }
 
+/* Lien d'evitement : visible des la premiere tabulation. */
+.skip-link {
+    position: absolute;
+    left: -9999px; /* hors ecran : technique, pas un espacement */
+    top: 0;
+    z-index: 10000;
+    padding: var(--space-12) var(--space-16);
+    background: var(--signal);
+    color: var(--signal-ink);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: var(--space-12);
+    top: var(--space-12);
+}
+
 /* --- En-tete ---------------------------------------------------------- */
 
+/* Bandeau : hauteur fixe, fond du theme, filet d'un pixel en bas, aucune
+   ombre. Position sticky : la taille ne change pas au defilement et aucun
+   script n'est necessaire. */
 .header {
-    border-bottom: 1px solid var(--rule);
-    background: var(--paper);
-}
-
-.sticky-header {
-    position: fixed;
+    position: sticky;
+    top: 0;
     z-index: 9999;
-    width: 100%;
+    height: var(--header-height);
     background: var(--paper);
-    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: var(--hairline) solid var(--rule);
 }
 
-.header .logo a {
+.header__inner {
+    display: grid;
+    /* Trois colonnes : le nom a gauche, le menu au centre, les actions a
+       droite. Les deux colonnes laterales ont la meme largeur, donc le
+       menu est centre dans le bandeau, quel que soit le contenu des
+       colonnes voisines. */
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--space-24);
+    height: 100%;
+    /* Meme conteneur que le contenu : le nom du site et les liens sont
+       alignes sur les colonnes du texte. */
+    max-width: calc(var(--container-max) + var(--container-pad) * 2);
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+}
+
+/* Nom a gauche : lien vers l'accueil, sans logo ni icone. */
+.header__brand {
+    justify-self: start;
+    min-width: 0;
+    /* Sur tres petit ecran, le nom est tronque plutot que de pousser les
+       boutons hors du bandeau. */
+    overflow: hidden;
+    text-overflow: ellipsis;
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-size: 1.05rem;
     letter-spacing: -0.01em;
-    text-decoration: none;
     color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.header .logo a:hover {
+.header__brand:hover {
+    color: var(--ink);
     background: transparent;
-    color: var(--signal);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.menu {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.02em;
+/* Menu : au centre du bandeau, entre le nom et les actions. */
+.header__nav {
+    justify-self: center;
 }
 
-.menu a {
+/* Liens du menu : texte secondaire au repos, texte principal au survol.
+   La page courante passe en texte principal, avec un soulignement de 2 px
+   en couleur accent, decale sous le texte. */
+.header__nav,
+.header__list {
+    display: flex;
+    align-items: center;
+}
+
+.header__list {
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header__link {
+    display: inline-flex;
+    align-items: center;
+    height: var(--size-touch);
+    padding: 0 var(--space-8);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
     color: var(--muted);
+    background: transparent;
     text-decoration: none;
-    padding: 0 2px;
 }
 
-.menu a:hover {
+.header__link:hover {
     color: var(--ink);
     background: transparent;
 }
 
-.menu .active {
-    color: var(--signal);
-    box-shadow: inset 0 -2px 0 var(--signal);
+.header__link[aria-current="page"] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
 }
 
-.theme-toggle {
-    border: 1px solid var(--rule);
+/* Actions de droite : bouton CV secondaire (contour d'un pixel, pas de fond
+   plein) puis bouton de theme (icone seule). */
+.header__actions {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.header__cv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--size-touch);
+    min-width: var(--size-touch);
+    padding: 0 var(--space-16);
+    margin-right: var(--space-4);
+    border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.header__cv:hover {
+    color: var(--ink);
+    background: var(--signal-wash);
+    border-color: var(--signal);
+}
+
+/* Bouton de theme : icone seule, cible de 44 px, aucune animation. */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-touch);
+    height: var(--size-touch);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    color: var(--ink);
+    background: transparent;
+}
+
+/* Icone unique : elle annonce le theme vers lequel le bouton bascule.
+   Lune en theme clair (passage en sombre), soleil en theme sombre
+   (passage en clair). Le theme actif est porte par l'attribut data-theme
+   de la racine. */
+.theme-toggle .moon {
+    display: block;
+}
+
+.theme-toggle .sun {
+    display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .moon {
+    display: block;
+}
+
+:root[data-theme="light"] .theme-toggle .sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .sun {
+    display: block;
+}
+
+/* Libelle du bouton, invisible mais lu par les lecteurs d'ecran : il suit
+   l'icone, donc le theme vers lequel on bascule. Un seul des deux
+   libelles est expose a la fois, selon le theme actif. */
+.theme-toggle {
+    position: relative;
+}
+
+.theme-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.theme-toggle__label--to-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__label--to-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__label--to-light {
+    display: block;
+}
+
+/* --- En-tete : panneau mobile (moins de 768 px) ------------------------ */
+
+.header__more {
+    display: none;
+}
+
+@media screen and (max-width: 767px) {
+    :root {
+        --header-height: 56px;
+        /* Rythme mobile : 48 px entre les sections, 16 px entre un titre
+           de section et son contenu. */
+        --section-gap: var(--space-48);
+        --section-title-gap: var(--space-16);
+        --page-offset: var(--space-32);
+    }
+
+    /* Sur mobile : une seule rangee. Le nom est a gauche, le bouton de
+       theme et le bouton Menu a droite, le menu passe dans le panneau
+       deroulant. */
+    .header__inner {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-12);
+        padding: 0 var(--container-pad);
+    }
+
+    /* Sur mobile : nom a gauche, bouton de theme et bouton Menu a droite. */
+    .header__nav,
+    .header__cv {
+        display: none;
+    }
+
+    .header__more {
+        display: block;
+    }
+
+    .header__summary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-8);
+        height: var(--size-touch);
+        min-width: var(--size-menu);
+        padding: 0 var(--space-12);
+        border: var(--hairline) solid var(--rule-strong);
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .header__summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* Icone du bouton : trois barres, qui deviennent une croix quand le
+       panneau est ouvert. L'icone garde la meme zone dans les deux etats :
+       le bandeau ne bouge pas a l'ouverture. */
+    .header__burger {
+        position: relative;
+        display: block;
+        flex: none;
+        width: 16px;
+        height: 12px;
+        background-image:
+            linear-gradient(currentColor, currentColor),
+            linear-gradient(currentColor, currentColor),
+            linear-gradient(currentColor, currentColor);
+        background-size: 100% 2px;
+        background-position: 0 0, 0 5px, 0 10px;
+        background-repeat: no-repeat;
+    }
+
+    .header__more[open] .header__burger {
+        background-image: none;
+    }
+
+    .header__more[open] .header__burger::before,
+    .header__more[open] .header__burger::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 16px;
+        height: 2px;
+        background: currentColor;
+    }
+
+    .header__more[open] .header__burger::before {
+        transform: rotate(45deg);
+    }
+
+    .header__more[open] .header__burger::after {
+        transform: rotate(-45deg);
+    }
+
+    /* Panneau deroulant sous le bandeau : le bandeau etant en position
+       sticky, le panneau s'ancre sur sa bordure basse. */
+    .header__panel {
+        position: absolute;
+        top: calc(100% + var(--hairline));
+        left: 0;
+        right: 0;
+        /* Sur un ecran bas (paysage), le panneau reste dans la fenetre :
+           il defile plutot que de deborder hors de l'ecran. */
+        max-height: calc(100vh - var(--header-height) - var(--hairline));
+        max-height: calc(100dvh - var(--header-height) - var(--hairline));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--paper);
+        border-bottom: var(--hairline) solid var(--rule);
+    }
+
+    /* Ouverture : une transition d'opacite de 200 ms, sans transformation :
+       la position du panneau ne change pas, il ne peut donc pas recouvrir
+       le bandeau pendant l'animation. */
+    .header__more[open] .header__panel {
+        animation: header-panel-in 200ms ease-out;
+    }
+
+    @keyframes header-panel-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Entrees en pleine largeur, une par ligne, 48 px de haut, separees
+       par des filets d'un pixel. */
+    .header__panel-link {
+        display: flex;
+        align-items: center;
+        height: var(--space-48);
+        padding: 0 var(--space-24);
+        border-top: var(--hairline) solid var(--rule);
+        color: var(--muted);
+        font-size: 1.0625rem;
+        text-decoration: none;
+        background: transparent;
+    }
+
+    .header__panel-link:first-child {
+        border-top: 0;
+    }
+
+    .header__panel-link:hover {
+        color: var(--ink);
+        background: transparent;
+    }
+
+    .header__panel-link[aria-current="page"] {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: var(--signal);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+    }
+
+    .header__panel-cv {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: var(--space-48);
+        margin: var(--space-16) var(--space-24) var(--space-24);
+        border: var(--hairline) solid var(--rule-strong);
+        border-radius: var(--radius);
+        color: var(--ink);
+        font-size: 1rem;
+        text-decoration: none;
+        background: transparent;
+    }
+
+    .header__panel-cv:hover {
+        color: var(--ink);
+        background: var(--signal-wash);
+        border-color: var(--signal);
+    }
+
+    /* Choix d'une ancre : le panneau se referme sans script. L'ancre est
+       atteinte par le navigateur (URL mise a jour), l'etat :target permet
+       alors de masquer le panneau. */
+    body:has(:target) .header__panel {
+        display: none;
+    }
 }
 
 /* --- Zone de contenu -------------------------------------------------- */
 
 .main {
-    max-width: var(--main-width);
-    padding-top: calc(var(--header-height) + var(--gap) * 2);
-    padding-bottom: calc(var(--gap) * 3);
-}
-
-.post-single {
-    max-width: 740px;
+    /* Conteneur unique du site : 1120 px de contenu au maximum, marges
+       laterales variables (16 / 24 / 32 px). Le bandeau est sticky : il
+       occupe le flux, et le haut de chaque page commence a la meme
+       distance sous le bandeau. */
+    max-width: calc(var(--container-max) + var(--container-pad) * 2);
+    margin: 0 auto;
+    padding: var(--page-offset) var(--container-pad) var(--space-96);
 }
 
 .post-content {
-    font-size: 1.02rem;
+    font-size: 1rem;
+    margin: 0 0 var(--space-24);
 }
 
 .entry-content {
@@ -201,112 +680,310 @@ code, kbd, pre, samp {
     color: var(--muted);
 }
 
+/* --- Boutons et puces (composants communs) ------------------------------ */
+
+.cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--size-touch);
+    min-width: var(--size-touch);
+    padding: var(--space-12) var(--space-24);
+    border: var(--hairline) solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--signal);
+    color: var(--signal-ink);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+    background: var(--signal-hover);
+    color: var(--signal-ink);
+}
+
+/* Etat actif : changement immediat, aucune animation. */
+.btn:active {
+    background: var(--signal-active);
+    color: var(--signal-ink);
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--signal);
+    border-color: var(--rule-strong);
+}
+
+.btn--ghost:hover {
+    background: var(--signal-wash);
+    color: var(--signal-hover);
+    border-color: var(--signal);
+}
+
+.btn--ghost:active {
+    background: var(--signal-active);
+    color: var(--signal-ink);
+    border-color: var(--signal-active);
+}
+
+/* --- Composant etiquettes ------------------------------------------------
+   Un seul composant, deux variantes, utilise partout : frise du parcours,
+   fiches d experience, cartes et fiches de projet, section Competences.
+
+   Forme : pilule, 28 px de hauteur, 12 px de padding horizontal, texte en
+   IBM Plex Sans 500 a 13 px, 8 px entre deux etiquettes.
+
+   Les etiquettes ne sont pas cliquables : ni zone tactile de 44 px, ni
+   effet de survol, ni curseur pointeur, ni animation. Le style au repos
+   est le seul etat. */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--size-chip);
+    padding: 0 var(--space-12);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: normal;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: default;
+}
+
+/* Variante cle : fond teinte de l accent (12 % en theme clair, 18 % en
+   theme sombre), texte en accent fonce en theme clair et en accent clair
+   en theme sombre, sans filet. */
+.chip--key {
+    border-color: transparent;
+    background: var(--chip-key-bg);
+    color: var(--chip-key-ink);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-24);
+    padding: 0 var(--space-8);
+    border: var(--hairline) solid var(--signal);
+    border-radius: 999px;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
 /* --- Accueil : identite ------------------------------------------------ */
 
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--gap) * 2;
+    /* Poste sur sa propre rangee, puis identite a gauche et portrait a
+       droite, aligne sur le nom. Le texte (accroche, chiffres,
+       certifications, boutons) occupe la colonne de gauche sur toute sa
+       hauteur. Sur telephone et tablette, le portrait passe a gauche du
+       nom : voir les media queries plus bas. */
+    grid-template-areas:
+        "role   role"
+        "id     figure"
+        "body   figure";
+    column-gap: var(--space-48);
+    row-gap: 0;
     align-items: start;
-    padding-bottom: var(--gap) * 2;
-    border-bottom: 1px solid var(--rule);
+    padding-bottom: var(--space-48);
+    border-bottom: var(--hairline) solid var(--rule);
 }
 
-.eyebrow {
+.hero__id {
+    grid-area: id;
+    min-width: 0;
+}
+
+.hero__body {
+    grid-area: body;
+    min-width: 0;
+}
+
+.hero__role {
+    grid-area: role;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     font-weight: 500;
+    /* Interligne fixe : la bascule de police ne decale pas la page. */
+    line-height: 1.4;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--signal);
-    margin: 0 0 0.6rem;
+    color: var(--muted);
+    margin: 0 0 var(--space-8);
 }
 
 .hero__name {
-    font-size: clamp(2.4rem, 6vw, 3.6rem);
-    line-height: 1.02;
-    margin: 0 0 0.8rem;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    line-height: 1.04;
+    margin: 0 0 var(--space-12);
 }
 
+/* Accroche : une seule phrase-souris, lisible jusqu'a 60 caracteres. */
 .hero__lede {
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.5;
     color: var(--ink);
-    margin: 0 0 0.9rem;
-    max-width: 34ch;
+    margin: 0 0 var(--space-16);
+    max-width: var(--measure-lede);
 }
 
 .hero__text {
     color: var(--muted);
-    max-width: 60ch;
-    margin: 0 0 1.4rem;
+    max-width: var(--measure-wide);
+    margin: 0 0 var(--space-24);
 }
 
-.hero__links {
+/* --- Accueil : bandeau de chiffres et certifications -------------------- */
+
+/* Quatre reperes chiffres sous l accroche. Aucun fond, aucun filet
+   lourd : la grille et l espacement portent la separation. */
+.chiffres {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24) var(--space-32);
+    list-style: none;
+    margin: 0 0 var(--space-24);
+    padding: 0;
+}
+
+/* Quatre colonnes au-dessus de 768 px. */
+@media screen and (min-width: 768px) {
+    .chiffres {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Une seule ligne suffixe a cette largeur. */
+    .chiffres__libelle {
+        min-height: 1.4em;
+    }
+}
+
+.chiffres__valeur {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Qualificatif eventuel (« environ ») : meme gris que les libelles. */
+.chiffres__prefixe {
+    font-weight: 400;
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-right: 0.25em;
+}
+
+.chiffres__libelle {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: var(--space-4) 0 0;
+    /* Deux lignes reservees : le repli de police ne change ni la hauteur
+       du bandeau ni la position du contenu qui suit. */
+    min-height: 2.8em;
+}
+
+/* Certifications : une ligne d etiquettes standards sous le bandeau. */
+.certifications {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem 1.6rem;
+    gap: var(--space-8);
     list-style: none;
+    margin: 0 0 var(--space-24);
     padding: 0;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
 }
 
-.hero__links a {
-    text-decoration: none;
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 2px;
-}
 
-.hero__links a:hover {
-    border-bottom-color: var(--signal);
-    background: transparent;
-}
-
+/* Portrait : la photo seule, recadree en cercle, avec au plus un filet
+   d'un pixel de la couleur de bordure du theme. Aucun fond, aucune ombre. */
 .hero__figure {
+    grid-area: figure;
+    /* Le portrait s aligne sur le nom, pas au milieu du bloc de texte. */
+    align-self: start;
     margin: 0;
-    padding: 10px;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    padding: 0;
+    background: transparent;
+    border: none;
 }
 
 .hero__figure img {
     display: block;
-    width: 200px;
-    height: 200px;
+    width: var(--portrait-size);
+    height: var(--portrait-size);
+    /* Le recadrage de la photo est deja centre sur le visage. */
     object-fit: cover;
-    border-radius: 2px;
+    border-radius: 50%;
+    border: var(--hairline) solid var(--rule);
+    background: transparent;
+    box-shadow: none;
 }
 
-/* --- Accueil : console de poste (signature) ---------------------------- */
+/* --- Accueil : console d'etat du poste (signature) --------------------- */
 
+/* Le bloc garde un fond sombre dans les deux themes : c'est la seule
+   surface du site qui ne suit pas le theme. Il se distingue du fond de
+   page par un filet d'un pixel et par une teinte legerement differente.
+   Contrastes (texte sur le fond du bloc, AA = 4,5:1) :
+   theme clair, fond #14181b : libelles #6fcaab = 9,1:1 ; valeurs #e7eae8 =
+   14,7:1 ; texte de la barre #9aa4ab = 7,0:1.
+   theme sombre, fond #060809 : libelles 10,2:1 ; valeurs 16,6:1 ;
+   texte de la barre 7,9:1. */
 .console {
-    margin: var(--gap) * 1.5 0;
+    margin: var(--space-32) 0;
     background: var(--console-bg);
     border-radius: var(--radius);
-    border: 1px solid #000;
+    border: var(--hairline) solid var(--console-edge);
     overflow: hidden;
 }
 
+/* Une seule barre de titre, fine, de la meme teinte que le corps du
+   bloc : un filet d'un pixel la separe du contenu. Plus de bandeau noir
+   plein, trop contrasté en theme clair. */
 .console__bar {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--console-muted);
-    background: #000;
-    border-bottom: 1px solid #000;
-    padding: 0.5rem 1.1rem;
-    margin: 0;
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: var(--space-8);
+    margin: 0;
+    padding: var(--space-4) var(--space-24);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--console-muted);
+    background: var(--console-bg);
+    border-bottom: var(--hairline) solid var(--console-rule);
 }
 
-.console__bar::before {
-    content: "";
+/* Point vert : decoratif, masque aux lecteurs d'ecran. */
+.console__dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -314,11 +991,21 @@ code, kbd, pre, samp {
     flex: none;
 }
 
-.console__bar::after {
-    content: "";
+.console__prompt {
+    color: var(--console-key);
+}
+
+.console__cmd {
+    color: var(--console-ink);
+}
+
+/* Curseur : seule animation du bloc, immobile si le mouvement est
+   reduit. */
+.console__caret {
     width: 7px;
     height: 13px;
     background: var(--console-key);
+    flex: none;
     animation: caret 1.15s steps(1) infinite;
 }
 
@@ -329,17 +1016,25 @@ code, kbd, pre, samp {
 
 .console__body {
     margin: 0;
-    padding: 1.1rem 1.2rem 1.3rem;
+    padding: var(--space-16) var(--space-24);
     font-family: var(--font-mono);
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     line-height: 1.75;
     color: var(--console-ink);
 }
 
+/* Une ligne = un libelle et sa valeur. Le libelle occupe une colonne
+   fixe de dix caracteres ; la valeur remplit le reste. L'alignement de
+   base place le libelle sur la premiere ligne de sa valeur. */
 .console__row {
     display: grid;
-    grid-template-columns: 13ch minmax(0, 1fr);
-    gap: 0 1rem;
+    grid-template-columns: 10ch minmax(0, 1fr);
+    column-gap: var(--space-16);
+    align-items: baseline;
+}
+
+.console__row + .console__row {
+    margin-top: var(--space-12);
 }
 
 .console__key {
@@ -352,40 +1047,36 @@ code, kbd, pre, samp {
     color: var(--console-muted);
 }
 
+/* Valeur longue : retour a la ligne avec retrait suspendu. La suite
+   reste alignee sous la valeur, jamais sous le libelle. */
 .console__val {
     margin: 0;
-    color: var(--console-ink);
+    padding-left: 2ch;
+    text-indent: -2ch;
 }
 
-.console__val a {
-    color: var(--console-key);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--console-key);
-}
-
-.console__val a:hover {
-    background: transparent;
-    border-bottom-style: solid;
-}
-
-/* --- Accueil : sections et journal ------------------------------------- */
+/* --- Accueil : sections ------------------------------------------------ */
 
 .section {
-    padding-top: calc(var(--gap) * 1.9);
-    margin-top: calc(var(--gap) * 1.7);
-    border-top: 1px solid var(--rule);
+    /* Rythme vertical commun a toutes les pages : 64 px entre deux
+       sections (48 px sur mobile), puis l'espacement du titre de
+       section a son contenu. */
+    margin-top: var(--section-gap);
+    padding-top: var(--section-title-gap);
+    border-top: var(--hairline) solid var(--rule);
 }
 
 .section__head {
     display: flex;
     align-items: baseline;
-    gap: 1rem;
-    margin-bottom: 1.4rem;
+    gap: var(--space-16);
+    /* Entre le titre de section et son contenu. */
+    margin-bottom: var(--section-title-gap);
 }
 
 .section__eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -395,173 +1086,463 @@ code, kbd, pre, samp {
 }
 
 .section__title {
-    font-size: 1.65rem;
+    font-size: 1.75rem;
     margin: 0;
 }
 
 .section__more {
-    margin: 1.6rem 0 0;
+    margin: var(--space-24) 0 0;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: 0.875rem;
 }
 
+.section__more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
+}
+
+/* --- Journal d'exploitation (accueil et page Experiences) ------------- */
+
+/* Composant partage : la meme frise sur les deux pages.
+
+   Geometrie : un rail vertical d'un pixel a gauche, un point par
+   experience. Le point est centre sur le rail et sur la premiere ligne
+   de l'intitule du poste. Sa position verticale se calcule a partir de
+   --title-line-height : aucune valeur en dur. Aucune animation : la frise
+   est un etat.
+
+   Une seule disposition, a toutes les largeurs : le rail est a gauche, la
+   periode est en petit au-dessus de l'intitule, puis viennent la
+   structure, la description et les etiquettes. C'est la variante B de
+   l'essai : la colonne des periodes a gauche et le rail au milieu ont ete
+   ecartes, ils laissaient une gouttiere morte et la date se lisait a
+   distance de l'intitule. */
+
 .journal {
+    /* Rail et points. */
+    --rail-w: 24px;                 /* largeur de la colonne du rail */
+    --rail-x: 12px;                 /* axe du rail et des points */
+    --dot-size: 10px;               /* diametre du point des postes passes */
+    --rail-clearance: 4px;          /* espace entre le filet et un point */
+    --title-line-height: 28px;      /* hauteur de ligne de l'intitule */
+    --period-line-height: 20px;     /* hauteur de ligne de la periode */
+    --journal-gap: 48px;            /* espacement vertical entre les entrees */
+    /* Decalage du rail sous la periode : la periode occupe une ligne au
+       dessus de l'intitule, le point doit rester centre sur l'intitule. */
+    --rail-offset: calc(var(--period-line-height) + var(--space-8));
     list-style: none;
     margin: 0;
     padding: 0;
 }
+
+/* --- Disposition : rail a gauche, periode au-dessus de l'intitule ------- */
 
 .journal__item {
     display: grid;
-    grid-template-columns: 12ch minmax(0, 1fr);
-    grid-template-areas:
-        "period role"
-        "period ctx";
-    gap: 0.1rem 1.4rem;
-    padding: 1.05rem 0 1.05rem 1rem;
-    border-bottom: 1px solid var(--rule);
-    position: relative;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: var(--space-16);
+    align-items: start;
+    min-width: 0;
+    padding-bottom: var(--journal-gap);
+    /* Diametre du point suivant : le filet s'arrete 4 px avant lui. Le poste
+       en cours a un point plus grand, le segment precedent s'arrete donc plus
+       tot pour garder la meme marge. */
+    --dot-size-next: 10px;
 }
 
-.journal__item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 1.05rem;
-    bottom: 1.05rem;
-    width: 2px;
-    background: transparent;
-}
-
-.journal__item--ongoing::before {
-    background: var(--signal);
+/* L'entree dont le point suivant est le poste en cours : le segment doit
+   s'arreter plus tot pour garder la meme marge de 4 px. */
+.journal__item:has(+ .journal__item--ongoing) {
+    --dot-size-next: 12px;
 }
 
 .journal__period {
-    grid-area: period;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--muted);
-    padding-top: 0.28rem;
+    grid-column: 2;
+    grid-row: 1;
 }
 
-.journal__role {
-    grid-area: role;
+.journal__rail {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    padding-top: var(--rail-offset);
+}
+
+.journal__body {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: var(--space-8);
+    min-width: 0;
+}
+
+.journal__head {
+    min-width: 0;
+}
+
+/* Colonne du rail : elle porte le point et le filet qui relie les entrees.
+   Elle s'etire sur toute la hauteur de l'entree : sans cela le filet
+   s'arrete a quelques pixels sous le point et la frise se lit comme une
+   suite de tirets. */
+.journal__rail {
+    align-self: stretch;
+    position: relative;
+    display: grid;
+    /* La premiere rangee a la hauteur de l'intitule : le point y est centre. */
+    grid-template-rows: var(--title-line-height) 1fr;
+}
+
+/* Filet d'un pixel, couleur de bordure du theme. Il est trace en segments,
+   un par intervalle : chaque segment part du bord bas d'un point et s'arrete
+   au bord haut du point suivant, a 4 px de chaque cote. Aucun pixel du rail
+   ne touche donc un point. Le dernier point ne trace rien. */
+.journal__rail::before {
+    content: "";
+    position: absolute;
+    left: var(--rail-x);
+    top: calc(var(--rail-offset) + var(--title-line-height) / 2 + var(--dot-size) / 2 + var(--rail-clearance));
+    bottom: calc(-1 * (var(--journal-gap) + var(--rail-offset) + var(--title-line-height) / 2 - var(--dot-size-next) / 2 - var(--rail-clearance)));
+    width: var(--hairline);
+    background: var(--rule-strong);
+}
+
+.journal__item:last-child .journal__rail::before {
+    display: none;
+}
+/* Point : centre sur le rail, centre sur la premiere ligne de l'intitule.
+   L'interieur du point vide est rempli par la couleur de fond du theme, opaque
+   (--paper est une couleur pleine) : le disque masque ce qu'il derriere et
+   reste lisible sur le filet qui passe a cote. */
+.journal__dot {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: center;
+    align-self: center;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border: 2px solid var(--rule-strong);
+    border-radius: 50%;
+    background: var(--paper);
+}
+
+/* Poste en cours : point plein accent vert-de-gris, un peu plus grand, avec
+   un anneau de la couleur du fond qui le detache du rail. */
+.journal__item--ongoing {
+    --dot-size: 12px;
+}
+
+.journal__item--ongoing .journal__dot {
+    border-color: var(--signal);
+    background: var(--signal);
+    box-shadow: 0 0 0 3px var(--paper);
+}
+
+/* Intitule du poste. */
+.journal__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-12);
+    margin: 0;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.12rem;
-    line-height: 1.35;
+    font-size: 1.25rem;
+    line-height: var(--title-line-height);
 }
 
-.journal__ctx {
-    grid-area: ctx;
+.journal__role__text {
+    min-width: 0;
+}
+
+/* Precision en texte secondaire, apres l'intitule : la periode du poste en
+   cours et sa promotion. */
+.journal__qualifier {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
     color: var(--muted);
-    font-size: 0.98rem;
 }
 
-/* Intitule de poste non valide : la description fait office d'intitule. */
-.journal__role--long {
+/* Le lien garde sa ligne de texte : la zone tactile est agrandie par une
+   pseudo-boite, sans modifier la position du texte ni celle du point. */
+.journal__title a {
+    position: relative;
+    color: inherit;
+    text-decoration: none;
+}
+
+.journal__title a::after {
+    content: "";
+    position: absolute;
+    /* Zone tactile de 45 px : la zone cliquable deborde vers le haut, ou
+       l'espace libre est grand, et de 4 px vers le bas seulement. */
+    inset: calc(-1 * var(--space-12)) 0 calc(-1 * var(--space-4));
+}
+
+.journal__title a:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
+/* Etat en cours : la pastille s'aligne sur la ligne de l'intitule sans
+   la hauteur de la ligne, sinon l'intitule de l'entree en cours serait
+   plus haut que les autres et le point ne serait plus a la meme hauteur. */
+.journal__title .badge {
+    align-self: flex-start;
+    margin-top: var(--space-4);
+}
+
+/* Poste anterieur : meme entree, texte secondaire. */
+.journal__role--past {
+    margin: var(--space-4) 0 0;
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.02rem;
-    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
 }
 
-.journal__state {
-    position: absolute;
-    right: 0;
-    top: 1.15rem;
+/* Periode : monospace, taille reduite, chiffres a chasse fixe, une seule
+   ligne : elle ne se coupe jamais. */
+.journal__period {
+    margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--signal);
-    border: 1px solid var(--signal);
-    border-radius: 2px;
-    padding: 0.1rem 0.45rem;
+    font-size: 0.75rem;
+    line-height: var(--period-line-height);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
-/* --- Accueil : index des projets --------------------------------------- */
+/* Description : un ton plus sourd que la structure, pour que les deux
+   lignes ne se confondent pas, et un peu plus d'air au-dessus. */
+.journal__ctx {
+    margin: var(--space-16) 0 0;
+    color: var(--muted-soft);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: var(--measure-wide);
+}
 
-.idx {
+/* Etiquettes : compactes, huit pixels entre elles. */
+.journal__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: center;
+    margin-top: var(--space-16);
+}
+
+/* La frise, les fiches et les cartes utilisent le composant unique :
+   aucune retouche locale sur la taille ou la typographie. */
+
+/* --- Petits ecrans ------------------------------------------------------ */
+
+@media screen and (max-width: 767px) {
+    .journal {
+        --rail-w: 20px;
+        --rail-x: 10px;
+        --journal-gap: 32px;
+    }
+
+    .journal__item {
+        column-gap: var(--space-12);
+    }
+}
+
+/* --- Accueil : cartes projets ------------------------------------------ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--rule);
 }
 
-.idx__item {
-    border-bottom: 1px solid var(--rule);
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.idx__link {
-    display: grid;
-    grid-template-columns: 12ch minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 0 1.4rem;
-    padding: 1.1rem 0.6rem 1.1rem 0;
-    text-decoration: none;
-    color: inherit;
-    transition: background-color 0.15s ease;
+.card:hover {
+    border-color: var(--signal);
+    transform: translateY(-2px);
 }
 
-.idx__link:hover {
-    background: var(--signal-wash);
+.card:active {
+    border-color: var(--signal);
+    transform: translateY(0);
 }
 
-.idx__meta {
+.card__cover {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    /* Filet et coins arrondis identiques aux autres couvertures. */
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--rule);
+}
+
+.card__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-16) var(--space-24) var(--space-24);
+    flex: 1;
+}
+
+.card__date {
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--muted);
-    padding-top: 0.3rem;
 }
 
-.idx__title {
+.card__title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.08rem;
+    font-size: 1.25rem;
     line-height: 1.35;
-    color: var(--ink);
+    margin: 0;
 }
 
-.idx__desc {
+.card__title a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
+}
+
+.card__title a:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
+.card__desc {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* --- Accueil : section Competences ------------------------------------- */
+
+/* Grille : trois colonnes au-dessus de 1024 px, deux colonnes de 640 a
+   1023 px, une colonne en dessous. */
+.competences {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.competences__domaine {
+    /* Carte sobre : filet d'un pixel, aucun fond plein. Les cartes d une
+       meme ligne ont la meme hauteur (alignement de la grille). */
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
+    padding: var(--space-16);
+}
+
+.competences__titre {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0 0 var(--space-12);
+}
+
+.competences__etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Un libelle long ne doit jamais deborder de sa carte : le texte passe a la
+   ligne a l'interieur de la pilule, qui garde 28 px de hauteur minimale. */
+.competences__etiquettes .chip {
+    white-space: normal;
+    height: auto;
+    min-height: var(--size-chip);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+    line-height: 1.25;
+    text-align: center;
+}
+
+/* Deux colonnes de 640 a 1023 px. */
+@media screen and (min-width: 640px) and (max-width: 1023px) {
+    .competences {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Trois colonnes au-dessus de 1024 px. */
+@media screen and (min-width: 1024px) {
+    .competences {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* --- Accueil : etiquettes des cartes projets ---------------------------- */
+
+.card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-top: var(--space-4);
 }
 
 /* --- Accueil : contact --------------------------------------------------- */
 
-.contact__text {
-    color: var(--muted);
-    margin: 0 0 1rem;
+.contact {
+    background: var(--surface);
+    border: var(--hairline) solid var(--rule);
+    border-left: 3px solid var(--signal);
+    border-radius: var(--radius);
+    padding: var(--space-24) var(--space-32);
 }
 
-.contact__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 2rem;
-    font-family: var(--font-mono);
-    font-size: 0.92rem;
+.contact__text {
+    color: var(--muted);
+    margin: 0 0 var(--space-16);
 }
 
 /* --- Listes de section (experiences, projets, tags) ------------------------ */
 
 .page-header {
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: var(--gap) * 1.2;
-    padding-bottom: 0.8rem;
+    border-bottom: var(--hairline) solid var(--rule);
+    margin-bottom: var(--space-32);
+    padding-bottom: var(--space-12);
 }
 
 .page-header h1 {
-    font-size: 2rem;
-    margin: 0.3rem 0 0;
+    font-size: 2.25rem;
+    margin: var(--space-4) 0 0;
 }
 
 .breadcrumbs {
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted);
@@ -570,6 +1551,9 @@ code, kbd, pre, samp {
 .breadcrumbs a {
     color: var(--muted);
     text-decoration: none;
+    min-height: var(--size-touch);
+    display: inline-flex;
+    align-items: center;
 }
 
 .breadcrumbs a:hover {
@@ -579,15 +1563,15 @@ code, kbd, pre, samp {
 
 .post-description {
     color: var(--muted);
-    max-width: 62ch;
+    max-width: var(--measure-lede);
 }
 
 .post-entry {
     background: var(--surface);
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
-    padding: 1.2rem 1.3rem;
-    margin-bottom: 1rem;
+    padding: var(--space-24);
+    margin-bottom: var(--space-16);
     position: relative;
     transition: border-color 0.15s ease, transform 0.15s ease;
 }
@@ -597,10 +1581,15 @@ code, kbd, pre, samp {
     transform: translateY(-2px);
 }
 
+.post-entry:active {
+    border-color: var(--signal);
+    transform: translateY(0);
+}
+
 .post-entry .entry-header h2 {
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     line-height: 1.3;
-    margin: 0 0 0.4rem;
+    margin: 0 0 var(--space-8);
 }
 
 .post-entry .entry-link {
@@ -611,6 +1600,9 @@ code, kbd, pre, samp {
 .post-entry .entry-title-link {
     color: inherit;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
 }
 
 .post-entry:hover .entry-title-link,
@@ -619,59 +1611,275 @@ code, kbd, pre, samp {
     background: transparent;
 }
 
+/* Intitule non valide : la description fait office d'intitule. */
+.post-entry .entry-title-fallback {
+    margin: 0;
+}
+
 /* Visuels de couverture : hauteur bornee, cadrage cover, pour une lecture
    en liste qui reste sobre. */
 .post-entry .entry-cover {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-16);
     overflow: hidden;
-    border-radius: 2px;
+    /* Filet d'un pixel et coins arrondis identiques partout : la couverture
+       se detache du fond de page, dans les deux themes. */
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
 }
 
 .post-entry .entry-cover img {
+    /* La couverture est affichee en entier, comme dans les fiches : pas de
+       bande de 230 px, pas de object-fit, pas de recadrage. La place est
+       reservee par les attributs width et height (1280 x 720, donc 16/9) :
+       la mise en page ne bouge pas au chargement. */
     width: 100%;
-    max-height: 230px;
-    object-fit: cover;
+    height: auto;
+    display: block;
+}
+
+
+.entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    align-items: center;
+}
+
+.entry__date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
 }
 
 .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
 }
 
-.tags a {
-    display: inline-block;
-    padding: 0.1rem 0.45rem;
-    margin: 0 0.25rem 0.25rem 0;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
+/* Aucun survol, aucun curseur pointeur, aucune animation : les
+   etiquettes ne sont pas cliquables. Les etats de survol et d appui
+   reproduisent a l identique l etat au repos. */
+.chip:hover,
+.chip:active,
+.chip:focus,
+.tags .chip:hover,
+.tags .chip:active {
     color: var(--muted);
-    text-decoration: none;
+    border-color: var(--rule-strong);
     background: transparent;
 }
 
-.tags a:hover {
-    color: var(--signal);
-    border-color: var(--signal);
-    background: var(--signal-wash);
+.chip--key:hover,
+.chip--key:active,
+.chip--key:focus,
+.tags .chip--key:hover,
+.tags .chip--key:active {
+    color: var(--chip-key-ink);
+    border-color: transparent;
+    background: var(--chip-key-bg);
 }
 
 .tag-entry {
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--space-8);
+}
+
+/* --- Bloc certifications (fin de la page Experiences) ------------------ */
+
+/* Registre sobre : filets 1 px, intitules en display, mention en mono. */
+.certs {
+    margin-top: var(--space-48);
+    padding-top: var(--space-32);
+    border-top: var(--hairline) solid var(--rule);
+}
+
+.certs__title {
+    font-size: 1.75rem;
+    margin: 0 0 var(--space-24);
+}
+
+.certs__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.certs__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-4) var(--space-24);
+    align-items: baseline;
+    padding: var(--space-12) 0;
+    border-bottom: var(--hairline) solid var(--rule);
+}
+
+.certs__name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0;
+    max-width: var(--measure-narrow);
+}
+
+.certs__meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* --- Fiche (experience, projet) ------------------------------------------- */
+
+.article {
+    max-width: var(--measure-article);
+    padding-top: var(--space-32);
+}
+
+.article__title {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    line-height: 1.2;
+    margin: var(--space-4) 0 var(--space-12);
+}
+
+/* Sur-titre de l employeur : un paragraphe, pas un titre — la hierarchie
+   des titres reste H1 > H2 > H3 sur toutes les fiches. */
+.article__org {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin: 0 0 var(--space-12);
+}
+
+.article__org a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.article__org a:hover {
+    color: var(--signal);
+    background: transparent;
+}
+
+.article__desc {
+    color: var(--muted);
+    font-size: 1rem;
+    margin: 0 0 var(--space-12);
+    max-width: var(--measure);
+}
+
+/* Precision en texte secondaire, sous un titre d article : la   periode du poste et sa promotion. */.article__sub {    font-family: var(--font-body);    font-weight: 500;    font-size: 1rem;    line-height: 1.5;    color: var(--muted);    margin: var(--space-4) 0 var(--space-16);}
+
+.article__meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: var(--space-24);
+}
+
+.article .entry-cover {
+    /* 32 px au-dessus et au-dessous : la couverture se detache du titre et du
+       contenu. Elle occupe la largeur du texte de la fiche, centree. */
+    margin: var(--space-32) 0 var(--space-32);
+    margin-inline: auto;
+    max-width: var(--measure-article);
+    border: var(--hairline) solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.article .entry-cover img {
+    /* L image est affichee en entier, sans recadrage : pas de object-fit, pas
+       de hauteur fixe. La place est reservee par les attributs width et height
+       (1280 x 720, donc 16/9) : la mise en page ne bouge pas au chargement. */
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Deux versions de la couverture : la version foncee (fond sombre) est
+   affichee en theme clair, la version claire (fond papier) en theme sombre.
+   La bascule se fait sur l attribut data-theme : aucun script, la CSP ne
+   change pas. La version masquee reste dans le HTML, pour etre affichee a la
+   bascule du theme ; le navigateur la charge malgre son affichage masque,
+   ce qui est mesure dans l onglet reseau et signale dans le rapport. */
+.entry-cover img.entry-cover__img--light,
+.card__cover img.entry-cover__img--light {
+    display: none;
+}
+
+:root[data-theme="dark"] .entry-cover img.entry-cover__img--light,
+:root[data-theme="dark"] .card__cover img.entry-cover__img--light {
+    display: block;
+}
+
+:root[data-theme="dark"] .entry-cover img.entry-cover__img--dark,
+:root[data-theme="dark"] .card__cover img.entry-cover__img--dark {
+    display: none;
+}
+
+/* Longueur de ligne des fiches : environ 70 caracteres (la chasse
+   moyenne d'IBM Plex Sans a 16 px est de 7 px, soit 52ch). */
+.article__content p,
+.article__content ul,
+.article__content ol {
+    max-width: var(--measure);
+}
+
+.article__content h2 {
+    font-size: 1.5rem;
+    margin: var(--space-32) 0 var(--space-16);
+    padding-top: var(--space-24);
+    border-top: var(--hairline) solid var(--rule);
+}
+
+.article__content h3 {
+    font-size: 1.25rem;
+    margin: var(--space-32) 0 var(--space-8);
+}
+
+.article__content ul {
+    padding-left: var(--space-24);
+}
+
+.article__content li {
+    margin-bottom: var(--space-8);
+}
+
+.article__footer {
+    margin-top: var(--space-32);
+    padding-top: var(--space-24);
+    border-top: var(--hairline) solid var(--rule);
 }
 
 /* --- Pied de page --------------------------------------------------------- */
 
 .footer {
-    border-top: 1px solid var(--rule);
+    /* Meme conteneur que le contenu : le pied de page s'aligne sur la
+       meme grille. */
+    max-width: calc(var(--container-max) + var(--container-pad) * 2);
+    margin: 0 auto;
+    padding: var(--space-24) var(--container-pad);
+    border-top: var(--hairline) solid var(--rule);
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--muted);
-    padding: 1.2rem 0;
 }
 
 .footer a {
     color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
 }
 
 .footer a:hover {
@@ -680,40 +1888,48 @@ code, kbd, pre, samp {
 }
 
 .top-link {
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
+    min-width: var(--size-touch);
+    min-height: var(--size-touch);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* --- Recherche ------------------------------------------------------------- */
 
 .searchbox input {
-    border: 1px solid var(--rule);
+    border: var(--hairline) solid var(--rule-strong);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--ink);
     font-family: var(--font-mono);
-    font-size: 0.95rem;
-    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    padding: var(--space-12) var(--space-16);
     width: 100%;
+    min-height: var(--size-touch);
 }
 
+/* Le focus reste visible au clavier : contour + halo, jamais neutralise. */
 .searchbox input:focus {
     border-color: var(--signal);
-    outline: none;
+    outline: 3px solid var(--signal);
+    outline-offset: 2px;
     box-shadow: 0 0 0 3px var(--signal-wash);
 }
 
 .searchResults {
     list-style: none;
-    margin: 1rem 0 0;
+    margin: var(--space-16) 0 0;
     padding: 0;
 }
 
 .searchResults li {
-    border-bottom: 1px solid var(--rule);
-    padding: 0.8rem 0;
+    border-bottom: var(--hairline) solid var(--rule);
+    padding: var(--space-12) 0;
 }
 
 .searchResults li a {
@@ -721,6 +1937,9 @@ code, kbd, pre, samp {
     color: var(--ink);
     font-family: var(--font-display);
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--size-touch);
 }
 
 .searchResults li a:hover {
@@ -730,19 +1949,113 @@ code, kbd, pre, samp {
 
 /* --- Adaptation mobile ------------------------------------------------------ */
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1024px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Tablette et telephone : le portrait passe a gauche du nom, sur la
+   meme rangee que l identite, et le poste occupe toute la largeur. Le texte
+   (accroche, chiffres, certifications, boutons) recupere ensuite toute la
+   largeur de la page : rien n est comprime dans une colonne etroite. */
+@media screen and (max-width: 1023px) {
+    :root {
+        --portrait-size: 144px;
+    }
+
     .hero {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "role   role"
+            "figure id"
+            "body   body";
+        column-gap: var(--space-24);
+        row-gap: 0;
+        align-items: center;
+    }
+}
+
+/* Telephone : portrait de 112 px a cote du nom, nom a 32 px. */
+@media screen and (max-width: 767px),
+       screen and (max-height: 499px) and (max-width: 1023px) {
+    :root {
+        --portrait-size: 112px;
     }
 
-    .hero__figure img {
-        width: 150px;
-        height: 150px;
+    .hero {
+        column-gap: var(--space-20);
     }
 
-    .idx__link {
+    .hero__name {
+        font-size: 2rem;
+    }
+}
+
+/* Sous 480 px : portrait de 80 px a 16 px du nom, nom a 28 px
+   (il ne passe pas sur trois lignes a 320 px) et boutons en pleine largeur,
+   empiles. */
+@media screen and (max-width: 479px) {
+    :root {
+        --portrait-size: 80px;
+    }
+
+    .hero {
+        column-gap: var(--space-16);
+    }
+
+    .hero__name {
+        font-size: 1.75rem;
+    }
+
+    .hero .cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero .cta li,
+    .hero .cta a {
+        width: 100%;
+    }
+
+    /* Sous 480 px : le libelle passe au-dessus de sa valeur, a 4 px,
+       et les lignes de la console restent espacees de 12 px. */
+    .console__row {
         grid-template-columns: minmax(0, 1fr);
-        gap: 0.25rem;
+        row-gap: var(--space-4);
+        align-items: start;
+    }
+
+    .console__val {
+        padding-left: 0;
+        text-indent: 0;
+    }
+}
+
+/* Telephone en paysage (hauteur inferieure a 500 px) : meme disposition en
+   ligne, portrait de 80 px, pour que le haut de page ne remplisse pas tout
+   l ecran. */
+@media screen and (max-height: 499px) and (max-width: 1023px) {
+    :root {
+        --portrait-size: 80px;
+    }
+
+    .hero {
+        column-gap: var(--space-16);
+    }
+
+    .hero__name {
+        font-size: 1.75rem;
+    }
+
+    .hero .cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero .cta li,
+    .hero .cta a {
+        width: 100%;
     }
 }
 
@@ -751,49 +2064,115 @@ code, kbd, pre, samp {
         font-size: 16px;
     }
 
-    .main {
-        padding-top: calc(var(--header-height) * 2 + var(--gap));
+
+    .cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .header__brand {
+        font-size: 0.95rem;
     }
 
-    .menu {
-        flex-wrap: wrap;
+    /* L accroche est un paragraphe : sur petit ecran il se resserre
+       pour que les boutons du hero restent dans le premier ecran. */
+    .hero__lede {
+        font-size: 1.0625rem;
+        line-height: 1.5;
+    }
+
+    /* Bloc certifications : intitule puis mention, empiles sur une
+       colonne (la mention peut etre longue). */
+    .certs__item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .certs__meta {
+        text-align: left;
         white-space: normal;
-        overflow-x: visible;
+    }
+}
+
+/* --- Cibles tactiles (pointeur grossier) ----------------------------------- */
+
+@media (pointer: coarse) {
+    .btn,
+    .tags a,
+    .header__link,
+    .header__brand,
+    .header__panel-link,
+    .header__panel-cv,
+    .section__more a,
+    .footer a,
+    .top-link,
+    .breadcrumbs a {
+        min-height: var(--size-touch);
     }
 
-    .journal__item {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-            "period"
-            "role"
-            "ctx";
-        gap: 0.2rem;
+    .tags a,
+    .terms-tags a {
+        min-height: var(--size-touch);
     }
 
-    .journal__state {
-        position: static;
-        display: inline-block;
-        justify-self: start;
-        margin-top: 0.5rem;
+    /* Les pastilles de la page /tags/ viennent du theme : leur texte est
+       centre sur une cible de 44 px. */
+    .terms-tags a {
+        display: inline-flex;
+        align-items: center;
     }
 
-    .console__row {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .console__key {
-        margin-top: 0.6rem;
+    /* Le sur-titre de l employeur reste une cible tactile de 44 px. */
+    .article__org a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--size-touch);
     }
 }
 
 /* --- Mouvement reduit -------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .console__bar::after {
+    .console__caret {
         animation: none;
     }
 
-    a, .post-entry {
+    .header__more[open] .header__panel {
+        animation: none;
+    }
+
+    a, .post-entry, .card, .btn {
         transition: none;
+    }
+
+    .post-entry:hover,
+    .card:hover {
+        transform: none;
+    }
+}
+
+/* --- Impression ---------------------------------------------------------------- */
+
+@media print {
+    .header, .footer, .top-link, .console, .cta, .skip-link {
+        display: none !important;
+    }
+
+    /* Sur papier : fond blanc et texte noir, les valeurs restant
+       dans la palette. */
+    :root {
+        --paper: #ffffff;
+        --surface: #ffffff;
+        --ink: #000000;
+    }
+
+    body {
+        background: var(--paper);
+        color: var(--ink);
+    }
+
+    .main {
+        padding-top: 0;
+        max-width: 100%;
     }
 }

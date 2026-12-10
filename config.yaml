@@ -19,34 +19,18 @@ languages:
     label: Français
     weight: 1
 
+# Menu principal : ecrit en dur dans layouts/_partials/header.html.
+# Le menu natif de Hugo n'est plus utilise : il introduisait un separateur
+# (" | ") et des entrees hors charte (Accueil, Tags, Recherche).
+# Les pages /tags/ et /search/ restent publiees et accessibles.
 menu:
-  main:
-    - identifier: home
-      name: Accueil
-      url: /
-      weight: 10
-    # Blog temporairement retire du menu : aucun article publie.
-    # Reactivation prevue avec de vrais retours d'experience techniques.
-    - identifier: projects
-      name: Projets
-      url: /projects
-      weight: 30
-    - identifier: experience
-      name: Expériences
-      url: /experience
-      weight: 40
-    - identifier: tags
-      name: Tags
-      url: /tags
-      weight: 50
-    - identifier: search
-      name: Recherche
-      url: /search
-      weight: 60
+  main: []
 
 params:
   # theme
-  defaultTheme: dark
+  # Theme par defaut : preference du systeme (prefers-color-scheme).
+  # Le choix fait avec le bouton est memorise dans le navigateur.
+  defaultTheme: auto
   showToc: true
   TocOpen: false
   ShowCodeCopyButtons: true
@@ -54,9 +38,16 @@ params:
   # Site monolingue : pas de selecteur de langue.
   disableLangToggle: true
 
+  # Auteur declare : balise meta author et JSON-LD.
+  author: "Jalal EL HARDA"
+
+  # Image de partage de l'accueil (1200 x 630), utilisee par og:image et
+  # twitter:image quand la page n'a pas d'image propre.
+  ogImage: "/og/accueil.png"
+
   # Description utilisee pour la balise meta description, le JSON-LD et
   # le partage social (audit phase 0).
-  description: "Responsable Support & Infrastructure IT — 18 ans d'expérience IT, dont 12 dans l'infrastructure et les systèmes d'information. Exploitation, identités, poste de travail et automatisation."
+  description: "18 ans d'expérience IT, dont 12 dans l'infrastructure. J'encadre l'équipe support d'un groupement mutualiste et je suis référent de plusieurs domaines."
 
   # for enchanced SEO
   env: production
@@ -78,10 +69,11 @@ params:
     hiddenInList: false # hide on list pages and home
     hiddenInSingle: false # hide on single page
 
-  # Credit discret du theme (le bloc "Powered by" du theme a ete retire
-  # dans layouts/_partials/footer.html).
+  # Le bloc "Powered by" du theme a ete retire dans
+  # layouts/_partials/footer.html : le pied de page ne porte plus de credit
+  # de theme.
   footer:
-    text: 'Thème [PaperMod](https://github.com/adityatelange/hugo-PaperMod/)'
+    hideCopyright: false
 
   socialIcons:
     - name: "email"
@@ -114,7 +106,29 @@ outputs:
 # qui dilue le crawl (audit phase 0). Filtre applique dans layouts/sitemap.xml.
 
 # allow HTML in MD
+# --------------------------------------------------------------------------- #
+# Securite du build : le build est hermetique.
+#   - aucun programme externe n'est autorise ;
+#   - les gabarits ne lisent que les variables HUGO_ ;
+#   - aucun telechargement distant (pas de ressources.GetRemote).
+# Aucune de ces regles n'est utilisee par le site actuel : le rendu est
+# identique, la surface d'attaque du build est reduite.
+# --------------------------------------------------------------------------- #
+security:
+  exec:
+    allow: []
+    osEnv:
+      - "^HUGO_"
+  funcs:
+    getenv:
+      - "^HUGO_"
+  http:
+    urls: []
+
 markup:
   goldmark:
     renderer:
-      unsafe: true
+      # Le HTML brut est desactive dans le contenu : les quelques balises
+      # necessaires passent par des shortcodes (org, sous-titre). Le rendu
+      # produit est identique au pixel pres.
+      unsafe: false

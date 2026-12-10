@@ -49,7 +49,6 @@ PKI
 Packer
 Passbolt
 PowerShell
-Powershell
 Python
 RDS
 RGPD
@@ -57,15 +56,16 @@ SCCM
 Semaphore UI
 ShareGate
 SharePoint
+Supervision
 Support IT
 System
 Sécurité
 Teams
 Telelogos
 Terraform
+Ubuntu
 Uptime Kuma
 VAE
-VMWare
 VMware
 Vagrant
 Vcenter

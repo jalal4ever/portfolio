@@ -1,11 +1,14 @@
 {{- define "main" }}
 
-{{- /* Accueil : composition sur mesure (phase 1 - refonte graphique).
-       Structure : identite -> console de poste -> journal d'exploitation -> index des projets -> contact. */ -}}
+{{- /* Accueil : composition sur mesure (phase 2 - evolution de la charte).
+       Structure : identite + contact -> console de poste -> journal d'exploitation
+       -> livrables -> contact. Chaque poste et projet est un lien. */ -}}
 {{- $exp := where site.RegularPages "Section" "experience" -}}
 {{- $exp = sort $exp "Weight" -}}
 {{- $prj := where site.RegularPages "Section" "projects" -}}
-{{- $prj = sort $prj "Date" "desc" -}}
+{{- /* Ordre des projets : poids croissant (fiches les plus recentes d abord),
+       puis date decroissante a poids egal. */ -}}
+{{- $prj = sort $prj "Weight" "asc" "Date" "desc" -}}
 {{- $email := "jalal@elharda.com" -}}
 {{- $linkedin := "https://www.linkedin.com/in/jalalelharda" -}}
 {{- /* CV public : bouton present uniquement si params.cv_url est renseigne.
@@ -27,47 +30,108 @@
 {{- end -}}
 
 <section class="hero" aria-labelledby="hero-name">
-    <div class="hero__intro">
-        <p class="eyebrow">Responsable Support &amp; Infrastructure IT</p>
+    {{- /* Le poste est une rangee a part entiere : sur telephone et tablette
+           il occupe toute la largeur, et le portrait se place ensuite a
+           cote du nom. */ -}}
+    <p class="hero__role">Responsable Support &amp; Infrastructure IT</p>
+    <div class="hero__id">
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
-        <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure et les syst&egrave;mes d'information.</p>
-        <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information gr&acirc;ce &agrave; l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
-        <ul class="hero__links">
-            <li><a href="{{ "/experience/" | absLangURL }}">Exp&eacute;riences</a></li>
-            <li><a href="{{ "/projects/" | absLangURL }}">Projets</a></li>
-            <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
+    </div>
+    <div class="hero__body">
+        <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent de plusieurs domaines d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
+        <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
+        {{- /* Bandeau de chiffres : quatre reperes sous l accroche. Le chiffre
+               est en IBM Plex Sans 600, le libelle en texte secondaire.
+               Aucun fond, aucun filet lourd : la grille et l espacement
+               portent la separation. */ -}}
+        <ul class="chiffres" aria-label="Rep&egrave;res chiffr&eacute;s">
+            {{- range hugo.Data.accueil.chiffres }}
+            <li class="chiffres__item">
+                <p class="chiffres__valeur">{{ with .prefixe }}<span class="chiffres__prefixe">{{ . }}</span>{{ end }}{{ .valeur }}</p>
+                <p class="chiffres__libelle">{{ .libelle }}</p>
+            </li>
+            {{- end }}
+        </ul>
+        {{- /* Certifications : une ligne d etiquettes standards sous le
+               bandeau de chiffres. */ -}}
+        <ul class="certifications" aria-label="Certifications">
+            {{ partial "etiquettes.html" (dict "labels" hugo.Data.accueil.certifications "standard" true "tag" "li") }}
+        </ul>
+        <ul class="cta">
+            <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
+            {{- with $cv }}
+            <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
+            {{- end }}
         </ul>
     </div>
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
-    {{- $res := resources.Get $imgPath -}}
-    {{- $src := $imgPath | absURL -}}
-    {{- $webp := "" -}}
-    {{- with $res -}}
-        {{- $src = (.Resize "240x240").RelPermalink -}}
-        {{- $webp = (.Resize "240x240 webp").RelPermalink -}}
-    {{- end -}}
+    {{- with resources.Get $imgPath -}}
+        {{- /* Portrait : une seule region (le visage, hors disque decoratif de
+               la photo d'origine), declinee en quatre paliers d'affichage
+               (80, 112, 144 et 288 px), chacun avec ses densites 1x, 2x et 3x
+               pour les telephones haute resolution. Le recadrage est genere
+               au build par Hugo Pipes. */ -}}
+        {{- $crop := .Fill "674x674 top" -}}
+        {{- $dens := slice 1 2 3 -}}
+        {{- $paliers := slice (slice 80 160 240) (slice 112 224 336) (slice 144 288 432) (slice 288 576 864) -}}
+        {{- $webp := slice -}}
+        {{- $png := slice -}}
+        {{- range $paliers -}}
+            {{- $ligneWebp := slice -}}
+            {{- $lignePng := slice -}}
+            {{- range $i, $taille := . -}}
+                {{- $d := index $dens $i -}}
+                {{- $ligneWebp = $ligneWebp | append (printf "%s %dx" (($crop.Resize (printf "%dx%d webp" $taille $taille)).RelPermalink) $d) -}}
+                {{- $lignePng = $lignePng | append (printf "%s %dx" (($crop.Resize (printf "%dx%d" $taille $taille)).RelPermalink) $d) -}}
+            {{- end -}}
+            {{- $webp = $webp | append (delimit $ligneWebp ", ") -}}
+            {{- $png = $png | append (delimit $lignePng ", ") -}}
+        {{- end -}}
+        {{- $png288 := ($crop.Resize "288x288").RelPermalink -}}
     <figure class="hero__figure">
-        {{- with $webp }}
         <picture>
-            <source srcset="{{ . }}" type="image/webp">
-        {{- end }}
-            <img src="{{ $src }}" alt="Portrait de Jalal EL HARDA" width="240" height="240" loading="eager" decoding="async">
-        {{- with $webp }}
+            <source media="(max-height: 499px) and (max-width: 1023px)" type="image/webp" srcset="{{ index $webp 0 }}" sizes="80px">
+            <source media="(max-width: 479px)" type="image/webp" srcset="{{ index $webp 0 }}" sizes="80px">
+            <source media="(max-width: 767px)" type="image/webp" srcset="{{ index $webp 1 }}" sizes="112px">
+            <source media="(max-width: 1023px)" type="image/webp" srcset="{{ index $webp 2 }}" sizes="144px">
+            <source type="image/webp" srcset="{{ index $webp 3 }}" sizes="288px">
+            <source media="(max-height: 499px) and (max-width: 1023px)" srcset="{{ index $png 0 }}" sizes="80px">
+            <source media="(max-width: 479px)" srcset="{{ index $png 0 }}" sizes="80px">
+            <source media="(max-width: 767px)" srcset="{{ index $png 1 }}" sizes="112px">
+            <source media="(max-width: 1023px)" srcset="{{ index $png 2 }}" sizes="144px">
+            <source srcset="{{ index $png 3 }}" sizes="288px">
+            <img src="{{ $png288 }}"
+                srcset="{{ index $png 3 }}" sizes="288px"
+                width="288" height="288"
+                alt="Portrait de Jalal EL HARDA"
+                fetchpriority="high" decoding="async">
         </picture>
-        {{- end }}
     </figure>
+    {{- end -}}
 </section>
 
-<section class="console" aria-label="Console de poste">
-    <p class="console__bar">$ jalal --profile</p>
+{{- /* Console d'etat du poste : trois lignes de commande, sans lien.
+       Le contact (e-mail, LinkedIn, CV) reste dans l'en-tete, le haut de
+       page et la section Contact : il n'est pas repete ici. */ -}}
+<section class="console" aria-label="Console d'&eacute;tat du poste">
+    <p class="console__bar">
+        <span class="console__dot" aria-hidden="true"></span>
+        <span class="console__prompt" aria-hidden="true">$</span>
+        <span class="console__cmd">jalal --status</span>
+        <span class="console__caret" aria-hidden="true"></span>
+    </p>
     <dl class="console__body">
         <div class="console__row">
-            <dt class="console__key">socle</dt>
-            <dd class="console__val">Windows Server &middot; Linux &middot; Active Directory &middot; VMware &middot; Ansible &middot; Docker</dd>
+            <dt class="console__key">r&eacute;f&eacute;rent</dt>
+            <dd class="console__val">identit&eacute;s, poste de travail, standards syst&egrave;mes, services d'infrastructure, bastion, supervision</dd>
         </div>
         <div class="console__row">
-            <dt class="console__key">contact</dt>
-            <dd class="console__val"><a href="{{ $linkedin }}">LinkedIn</a>{{ with $cv }} &middot; <a href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a>{{ end }}</dd>
+            <dt class="console__key">chantiers</dt>
+            <dd class="console__val">refonte de la supervision, migration Paragon, int&eacute;gration RoboPack</dd>
+        </div>
+        <div class="console__row">
+            <dt class="console__key">bas&eacute; en</dt>
+            <dd class="console__val">Haute-Savoie (74)</dd>
         </div>
     </dl>
 </section>
@@ -77,21 +141,28 @@
         <p class="section__eyebrow">Journal</p>
         <h2 class="section__title" id="journal-title">Journal d'exploitation</h2>
     </div>
-    <ol class="journal">
-        {{- range $exp }}
-        {{- $pending := strings.Contains .Title "[" -}}
-        {{- $role := .Title -}}
-        {{- if $pending -}}{{- $role = .Description -}}{{- end -}}
-        {{- $ongoing := strings.Contains (.Params.dateString | default "") "aujourd'hui" -}}
-        <li class="journal__item{{ if $ongoing }} journal__item--ongoing{{ end }}">
-            <span class="journal__period">{{ .Params.dateString | default "" }}</span>
-            <span class="journal__role{{ if $pending }} journal__role--long{{ end }}">{{ $role }}</span>
-            {{- if not $pending }}<span class="journal__ctx">{{ .Description }}</span>{{ end }}
-            {{- if $ongoing }}<span class="journal__state">en cours</span>{{ end }}
+    {{- /* Journal d exploitation : meme frise que sur la page Experiences. */ -}}
+    {{ partial "journal.html" $exp }}
+    <p class="section__more"><a href="{{ "/experience/" | absLangURL }}">D&eacute;tail des exp&eacute;riences</a></p>
+</section>
+
+{{- /* Section Competences : six domaines en grille, apres la frise du
+       parcours et avant les projets. Chaque domaine est un h3 suivi d une
+       liste ul d etiquettes (composant commun). */ -}}
+<section class="section" aria-labelledby="competences-title">
+    <div class="section__head">
+        <h2 class="section__title" id="competences-title">Comp&eacute;tences</h2>
+    </div>
+    <ul class="competences">
+        {{- range hugo.Data.competences.domaines }}
+        <li class="competences__domaine">
+            <h3 class="competences__titre">{{ .titre }}</h3>
+            <ul class="competences__etiquettes">
+                {{ partial "etiquettes.html" (dict "labels" .etiquettes "standard" false "tag" "li") }}
+            </ul>
         </li>
         {{- end }}
-    </ol>
-    <p class="section__more"><a href="{{ "/experience/" | absLangURL }}">D&eacute;tail des exp&eacute;riences</a></p>
+    </ul>
 </section>
 
 <section class="section" aria-labelledby="projects-title">
@@ -99,33 +170,49 @@
         <p class="section__eyebrow">Livrables</p>
         <h2 class="section__title" id="projects-title">Projets</h2>
     </div>
-    <ul class="idx">
+    <ul class="cards">
         {{- range $prj }}
-        <li class="idx__item">
-            <a class="idx__link" href="{{ .RelPermalink }}">
-                <span class="idx__meta">{{ .Params.dateString | default "" }}</span>
-                <span class="idx__title">{{ .Title }}</span>
-                <span class="idx__desc">{{ .Description }}</span>
-            </a>
+        {{- $prj := . }}
+        <li class="card">
+            {{- with .Params.cover.image }}
+            <div class="card__cover">{{ partial "cover_img.html" (dict "page" $prj "src" . "srcLight" $prj.Params.cover.imageLight "loading" "lazy" "sizes" "(min-width: 768px) 560px, 100vw" "alt" "") }}</div>
+            {{- end }}
+            <div class="card__body">
+                <span class="card__date">{{ .Params.dateString | default "" }}</span>
+                <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+                <p class="card__desc">{{ .Description }}</p>
+                {{- /* Etiquettes de la carte : composant commun, deux
+                       premieres etiquettes cles. Une fiche peut avoir ses
+                       propres etiquettes d affichage (etiquettes) : les
+                       tags restent alors le vocabulaire de la taxonomie. */ -}}
+                {{- $cardLabels := .Params.etiquettes | default .Params.tags }}
+                {{- with $cardLabels }}
+                <div class="card__tags">
+                    {{ partial "etiquettes.html" (dict "labels" . "standard" false) }}
+                </div>
+                {{- end }}
+            </div>
         </li>
         {{- end }}
     </ul>
     <p class="section__more"><a href="{{ "/projects/" | absLangURL }}">Tous les projets</a></p>
 </section>
 
-<section class="section section--contact" aria-labelledby="contact-title">
+<section class="section section--contact" id="contact" aria-labelledby="contact-title">
     <div class="section__head">
         <p class="section__eyebrow">Contact</p>
-        <h2 class="section__title" id="contact-title">&Eacute;crire ou appeler</h2>
+        <h2 class="section__title" id="contact-title">Me joindre</h2>
     </div>
-    <p class="contact__text">Pour une mission d'infrastructure, de poste de travail ou d'identit&eacute;s&nbsp;:</p>
-    <ul class="contact__list">
-        <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
-        <li><a href="{{ $linkedin }}">LinkedIn</a></li>
-        {{- with $cv }}
-        <li><a href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
-        {{- end }}
-    </ul>
+    <div class="contact">
+        <p class="contact__text">Pour &eacute;changer sur un poste ou un projet d'infrastructure, &eacute;crivez-moi.</p>
+        <ul class="cta">
+            <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
+            <li><a class="btn btn--ghost" href="{{ $linkedin }}">LinkedIn</a></li>
+            {{- with $cv }}
+            <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
+            {{- end }}
+        </ul>
+    </div>
 </section>
 
 {{- end }}

@@ -1,0 +1,45 @@
+{{- /* Image de partage (Open Graph, Twitter, JSON-LD) d'une page.
+
+       Ordre de resolution :
+       1. image declaree dans la page (front matter ogImage) ;
+       2. couverture de la page (cover.image) ;
+       3. image de partage du site (params ogImage), pour l'accueil ;
+       4. premiere image de la page (get-page-images).
+
+       Les ressources d'un page bundle sont resolues en URL reelle : la
+       couverture d'un projet n'est plus annoncee a la racine du site.
+
+       Contexte : page. Retourne l'URL absolue de l'image, ou une chaine
+       vide si la page n'a pas d'image de partage. */ -}}
+{{- $page := . -}}
+{{- $url := "" -}}
+{{- with $page.Params.ogImage -}}
+    {{- $res := $page.Resources.GetMatch (printf "*%s*" .) -}}
+    {{- if $res -}}
+        {{- $url = $res.Permalink -}}
+    {{- else -}}
+        {{- $url = . | absURL -}}
+    {{- end -}}
+{{- else -}}
+    {{- with $page.Params.cover.image -}}
+        {{- $res := $page.Resources.GetMatch (printf "*%s*" .) -}}
+        {{- if $res -}}
+            {{- $url = $res.Permalink -}}
+        {{- else -}}
+            {{- $url = . | absURL -}}
+        {{- end -}}
+    {{- else -}}
+        {{- if $page.IsHome -}}
+            {{- with site.Params.ogImage -}}
+                {{- $url = . | absURL -}}
+            {{- end -}}
+        {{- else -}}
+            {{- with partial "templates/_funcs/get-page-images" $page -}}
+                {{- with index . 0 -}}
+                    {{- $url = .Permalink -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+{{- $url -}}

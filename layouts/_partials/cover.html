@@ -1,0 +1,31 @@
+{{- /* Surcharge locale du partial PaperMod (themes/PaperMod) : la strategie de
+     chargement de l image de couverture change. Deux versions sont servies,
+     une par theme (voir _partials/cover_img.html) ; le balisage du theme et
+     les attributs restent identiques. */ -}}
+{{- with .cxt}}
+{{- if (and .Params.cover.image (not $.isHidden)) }}
+<figure class="entry-cover">
+    {{- /* La premiere carte d une liste est dans le champ de vision : elle est
+           chargee immediatement (LCP). Les suivantes restent differees. */ -}}
+    {{- $loading := cond (or $.IsSingle $.isFirst) "eager" "lazy" }}
+    {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
+    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
+    {{- $sizes := cond ($.IsSingle) "(min-width: 768px) 760px, 100vw" "(min-width: 768px) 560px, 100vw" }}
+    {{- $imgdl := (.Params.cover.image) | absURL }}
+    {{- with .Params.cover.imageLight }}{{ $imgdl = . | absURL }}{{ end }}
+    {{- if $addLink }}
+        <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
+    {{- end }}
+    {{- partial "cover_img.html" (dict "page" . "src" .Params.cover.image "srcLight" .Params.cover.imageLight "loading" $loading "sizes" $sizes "alt" $alt) }}
+    {{- if $addLink }}
+        </a>
+    {{- end -}}
+    {{- /*  Display Caption  */ -}}
+    {{- if $.IsSingle }}
+        {{ with .Params.cover.caption -}}
+            <figcaption>{{ . | markdownify }}</figcaption>
+        {{- end }}
+    {{- end }}
+</figure>
+{{- end }}{{/* End image */}}
+{{- end }}{{/* End context */ -}}
