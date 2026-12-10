@@ -23,7 +23,7 @@ La chaîne Semaphore UI Ansible que j'ai conçue et mise en production fait tour
 
 ## Un dépôt commun pour les runbooks, les playbooks et les scripts
 
-J'ai mis en place un dépôt Forgejo commun à l'équipe pour les runbooks, les playbooks Ansible et les scripts. Ce dépôt est la source des playbooks que Semaphore UI exécute : il rassemble dans un seul endroit la documentation d'exploitation et les automatisations qui l'appliquent.
+J'ai mis en place un dépôt Forgejo commun à l'équipe. Ce dépôt est la source des playbooks que Semaphore UI exécute : il rassemble dans un seul endroit la documentation d'exploitation et les automatisations qui l'appliquent.
 
 ## Une règle simple : la validation par la DSI
 

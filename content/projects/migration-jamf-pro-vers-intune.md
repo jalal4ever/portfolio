@@ -1,7 +1,7 @@
 ---
 title: "Migration Jamf vers Intune"
 h1: "Migration des macOS de Jamf Pro vers Microsoft Intune"
-description: "Migration en douceur de 95 Mac de Jamf Pro vers Microsoft Intune : préparation du tenant, des packages, des stratégies et du patch management macOS."
+description: "Migration en douceur des macOS de Jamf Pro vers Microsoft Intune : préparation du tenant, des packages, des stratégies et du patch management macOS."
 date: 2025-11-01
 dateString: "De novembre 2025 à mars 2026"
 draft: false

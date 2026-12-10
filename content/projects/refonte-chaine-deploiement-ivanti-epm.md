@@ -1,7 +1,7 @@
 ---
 title: "Ivanti Endpoint Manager"
 h1: "Refonte de la chaîne de déploiement Ivanti Endpoint Manager"
-description: "J'ai refondu seul la chaîne de déploiement Ivanti Endpoint Manager chez NTN Europe : serveur réinstallé, nouvel agent, images Windows 10 et 11."
+description: "J'ai refondu seul la chaîne de déploiement Ivanti Endpoint Manager chez NTN Europe : serveur réinstallé, nouvel agent et images multilingues."
 date: 2019-11-01
 dateString: "De novembre 2019 à janvier 2025"
 draft: false
@@ -32,7 +32,7 @@ La refonte de la chaîne de déploiement Ivanti Endpoint Manager que j'ai menée
 
 ## Reprendre la chaîne de déploiement à NTN Europe
 
-J'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager au sein de l'équipe STPI de NTN Europe, à Annecy. J'étais garant des stratégies de déploiement et de gestion des correctifs du poste de travail, et membre du comité poste de travail. Le cadre de la mission est détaillé dans la fiche [Sully Group](/experience/sully/).
+J'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager au sein de l'équipe STPI de NTN Europe, à Annecy. Le cadre de la mission est détaillé dans la fiche [Sully Group](/experience/sully/).
 
 ## Un serveur réinstallé et un nouvel agent
 
@@ -46,9 +46,9 @@ J'ai construit des images Windows 10 et 11 multilingues. J'ai également créé 
 
 L'interface exploite les capacités du kit de développement logiciel (MBSDK) d'Ivanti Management and Control Service, associé au duo PowerShell et PHP, qui automatisent les processus. Elle permet de provisionner le système d'exploitation, de distribuer les logiciels et de publier des applications.
 
-## Le déploiement sans intervention
+## Le poste de travail et la certification
 
-Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI. J'ai obtenu la certification Ivanti Certified Administrator en 2024.
+J'étais garant des stratégies de déploiement et de gestion des correctifs du poste de travail, et membre du comité poste de travail. J'ai obtenu la certification Ivanti Certified Administrator en 2024.
 
 ## Technologies
 

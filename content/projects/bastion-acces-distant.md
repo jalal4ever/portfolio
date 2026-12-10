@@ -1,7 +1,7 @@
 ---
 title: "Bastion Apache Guacamole"
 h1: "Bastion d'accès distant avec Apache Guacamole"
-description: "J'ai conçu et mis en production un bastion Apache Guacamole sur trois environnements, pour 40 administrateurs et prestataires et 20 utilisateurs RemoteApp."
+description: "Bastion d'accès distant conçu et mis en production avec Apache Guacamole, pour les administrateurs, les prestataires et les utilisateurs RemoteApp."
 date: 2026-07-01
 dateString: "De juillet 2026 à octobre 2026"
 draft: false

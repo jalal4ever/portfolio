@@ -57,7 +57,13 @@
     --measure-wide: 60ch;
     --measure-lede: 62ch;
     --measure-narrow: 56ch;
-    --measure-article: 760px;
+
+    /* Colonne de lecture des pages de detail (fiches projets, fiches
+       d'experience, articles du blog) : une seule colonne, de la meme
+       largeur que la couverture. Le titre, le chapo, la date, la
+       couverture, les paragraphes, les intertitres, les listes, les filets
+       et le bloc Technologies partagent exactement les memes bords. */
+    --reading-width: 760px;
 
     /* Metriques de composants (ni espacement ni texte) : cible tactile,
        filet d'un pixel, rayons. */
@@ -1739,7 +1745,9 @@ code, kbd, pre, samp {
 /* --- Fiche (experience, projet) ------------------------------------------- */
 
 .article {
-    max-width: var(--measure-article);
+    /* Colonne de lecture : meme largeur que la couverture, centree dans la
+       page sur desktop, pleine largeur sous 800 px. */
+    max-width: var(--reading-width);
     padding-top: var(--space-32);
 }
 
@@ -1771,9 +1779,9 @@ code, kbd, pre, samp {
 
 .article__desc {
     color: var(--muted);
-    font-size: 1rem;
+    font-size: 18px;
+    line-height: 1.6;
     margin: 0 0 var(--space-12);
-    max-width: var(--measure);
 }
 
 /* Precision en texte secondaire, sous un titre d article : la   periode du poste et sa promotion. */.article__sub {    font-family: var(--font-body);    font-weight: 500;    font-size: 1rem;    line-height: 1.5;    color: var(--muted);    margin: var(--space-4) 0 var(--space-16);}
@@ -1790,7 +1798,7 @@ code, kbd, pre, samp {
        contenu. Elle occupe la largeur du texte de la fiche, centree. */
     margin: var(--space-32) 0 var(--space-32);
     margin-inline: auto;
-    max-width: var(--measure-article);
+    max-width: var(--reading-width);
     border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     overflow: hidden;
@@ -1827,12 +1835,13 @@ code, kbd, pre, samp {
     display: none;
 }
 
-/* Longueur de ligne des fiches : environ 70 caracteres (la chasse
-   moyenne d'IBM Plex Sans a 16 px est de 7 px, soit 52ch). */
-.article__content p,
-.article__content ul,
-.article__content ol {
-    max-width: var(--measure);
+/* Texte courant des fiches : il remplit la colonne de lecture, comme la
+   couverture. La longueur de ligne est reglee par la taille de police
+   (18 px) et l'interlignage (1,7), pas par une largeur de paragraphe :
+   environ 75 a 85 caracteres par ligne sur desktop. */
+.article__content {
+    font-size: 18px;
+    line-height: 1.7;
 }
 
 .article__content h2 {
@@ -1859,6 +1868,19 @@ code, kbd, pre, samp {
     margin-top: var(--space-32);
     padding-top: var(--space-24);
     border-top: var(--hairline) solid var(--rule);
+}
+
+/* Sous 800 px, la colonne occupe toute la largeur disponible (les marges
+   laterales habituelles restent assurees par le conteneur : 16 px sous
+   640 px, 24 px au-dela). Le texte passe a 17 px. */
+@media screen and (max-width: 799px) {
+    .article__content {
+        font-size: 17px;
+    }
+
+    .article__desc {
+        font-size: 17px;
+    }
 }
 
 /* --- Pied de page --------------------------------------------------------- */

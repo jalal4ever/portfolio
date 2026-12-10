@@ -1,7 +1,7 @@
 ---
 title: "Supervision Zabbix Grafana"
 h1: "Refonte de la supervision avec Zabbix, Grafana et Uptime Kuma"
-description: "J'ai conçu la nouvelle plateforme de supervision avec Zabbix, Grafana et Uptime Kuma : modèles, tableaux de bord et alertes, 270 équipements à migrer."
+description: "J'ai conçu la nouvelle plateforme de supervision avec Zabbix, Grafana et Uptime Kuma : modèles, tableaux de bord et alertes, en cours de migration."
 date: 2026-10-01
 dateString: "Depuis octobre 2026, en cours"
 draft: false
@@ -27,9 +27,9 @@ La supervision du groupe couvrait des serveurs, des équipements et des services
 
 J'ai construit les modèles de la plateforme, ses tableaux de bord et ses alertes. Les modèles décrivent les équipements supervisés, les tableaux de bord donnent la vue d'ensemble et les alertes traduisent les dépassements en notifications. C'est le socle sur lequel s'appuie la migration des équipements.
 
-## Une plateforme validée, environ 270 équipements à migrer
+## Une plateforme validée, une migration en cours
 
-La nouvelle plateforme est validée : les modèles, les tableaux de bord et les alertes sont en place. La migration des équipements existants est engagée, environ 270 équipements sont en cours de migration vers le nouveau dispositif. Le chantier reste ouvert, la migration n'est pas achevée.
+La nouvelle plateforme est validée : les modèles, les tableaux de bord et les alertes sont en place. La migration des équipements existants est engagée et se poursuit vers le nouveau dispositif. Le chantier reste ouvert, la migration n'est pas achevée.
 
 ## Préparer l'exploitation quotidienne par l'équipe support
 
