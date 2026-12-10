@@ -84,6 +84,15 @@ to = "/tags/"
 status = 301
 force = true
 
+# Le chemin arrive encode dans la requete (/tags/s%C3%A9curit%C3%A9/) :
+# la regle accentuee ci-dessus ne correspond pas et repondait 404. La regle
+# encodee ci-dessous est celle qui s'applique reellement.
+[[redirects]]
+from = "/tags/s%C3%A9curit%C3%A9/"
+to = "/tags/"
+status = 301
+force = true
+
 [[redirects]]
 from = "/tags/identite/"
 to = "/tags/"
@@ -92,6 +101,13 @@ force = true
 
 [[redirects]]
 from = "/tags/identité/"
+to = "/tags/"
+status = 301
+force = true
+
+# Idem pour l'accent : regle encodee, c'est elle qui s'applique.
+[[redirects]]
+from = "/tags/identit%C3%A9/"
 to = "/tags/"
 status = 301
 force = true
