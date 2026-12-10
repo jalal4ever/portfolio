@@ -1,7 +1,7 @@
 ---
 title: "Création de machines virtuelles"
 h1: "Une interface web pour gérer la création des machines virtuelles"
-description: "Conception d'une interface web pour créer, configurer et provisionner les machines virtuelles de l'entreprise, avec vCenter, Vagrant et Ansible.
+description: "Conception d'une interface web pour créer, configurer et provisionner les machines virtuelles de l'entreprise, avec vCenter, Vagrant et Ansible."
 date: 2024-01-01
 dateString: "De janvier 2024 à avril 2024"
 draft: false
