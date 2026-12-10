@@ -70,15 +70,15 @@ Bastion d'accès distant, dont Nginx Proxy Manager, supervision et gestion des c
 ## Administrateur systèmes et réseaux
 {{< sous-titre "de février à décembre 2025" >}}
 
-Je rejoins Entis Mutuelles en février 2025 et j'administre les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, la gestion des accès et l'automatisation des opérations récurrentes. Je déploie ensuite et administre les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux. La migration depuis Jamf vers Microsoft Intune a porté sur 95 Mac, avec le recours à Apple Business Manager.
+Je rejoins Groupe Entis en février 2025 et j'administre les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, la gestion des accès et l'automatisation des opérations récurrentes. Je déploie ensuite et administre les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux. La migration depuis Jamf vers Microsoft Intune a porté sur 95 Mac, avec le recours à Apple Business Manager.
 
 ## Industrialisation du parcours utilisateurs
 
-J'ai repensé la gestion du cycle de vie des utilisateurs, jusqu'alors portée par plusieurs scripts PowerShell indépendants, autour d'une architecture Python centralisée. Elle repose sur un orchestrateur, des environnements virtuels dédiés, une gestion centralisée des configurations et une synchronisation avec les données RH. Cette plateforme, utilisée par l'équipe, couvre la création, la modification et la désactivation des comptes, l'attribution des licences Microsoft 365, le déploiement des signatures Letsignit et le suivi du matériel informatique.
+J'ai repensé la gestion du cycle de vie des utilisateurs, jusqu'alors portée par plusieurs scripts PowerShell indépendants, autour d'une architecture Python centralisée. Elle repose sur un orchestrateur, des environnements virtuels dédiés, une gestion centralisée des configurations. Cette plateforme, utilisée par l'équipe, couvre la création, la modification et la désactivation des comptes, l'attribution des licences Microsoft 365, le déploiement des signatures Letsignit et le suivi du matériel informatique.
 
-## Déploiement continu
+## Automatisation
 
-J'ai conçu et mis en production une chaîne de déploiement continue fondée sur Forgejo, Semaphore UI et Ansible, notamment pour les playbooks de durcissement Ubuntu. La gestion des correctifs serveurs s'appuie sur des playbooks de déploiement progressif.
+J'ai conçu et mis en production une chaîne d'automatisation fondée sur Forgejo, Semaphore UI et Ansible, notamment pour les playbooks de durcissement Ubuntu. La gestion des correctifs serveurs s'appuie sur des playbooks de déploiement progressif.
 
 ## Supervision
 
