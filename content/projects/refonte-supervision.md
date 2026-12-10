@@ -1,28 +1,44 @@
 ---
-title: "Refonte de la supervision"
-description: "Refonte complète de la supervision autour de Zabbix, Grafana et Uptime Kuma depuis octobre 2026 ; plateforme validée, migration d'environ 270 équipements en cours."
-# Periode confirmee : la refonte a demarre en octobre 2026 et est en cours. La
-# date du front matter est le debut du projet.
+title: "Supervision Zabbix Grafana"
+h1: "Refonte de la supervision avec Zabbix, Grafana et Uptime Kuma"
+description: "J'ai conçu la nouvelle plateforme de supervision avec Zabbix, Grafana et Uptime Kuma : modèles, tableaux de bord et alertes, 270 équipements à migrer."
 date: 2026-10-01
 dateString: "Depuis octobre 2026, en cours"
 draft: false
 tags: ["Zabbix", "Grafana", "Uptime Kuma", "Supervision"]
+keywords: ["supervision Zabbix Grafana", "refonte de la supervision", "Uptime Kuma", "tableaux de bord Grafana"]
+about: ["Zabbix", "Grafana", "Uptime Kuma"]
 showToc: false
 weight: 200
 ogImage: "/og/refonte-supervision.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
+    alt: "Couverture du projet de refonte de la supervision avec Zabbix, Grafana et Uptime Kuma"
 ---
 
-## Supervision sur plusieurs environnements
+La refonte de la supervision du Groupe Entis repose sur une nouvelle plateforme que j'ai conçue avec Zabbix, Grafana et Uptime Kuma. Le Groupe Entis supervise ses serveurs, ses équipements et ses services d'infrastructure sur plusieurs environnements, et la refonte a démarré en octobre 2026. La plateforme est validée et la migration d'environ 270 équipements est en cours : le chantier n'est pas terminé.
 
-Le Groupe Entis supervise ses serveurs, équipements et services d'infrastructure sur plusieurs environnements.
+## Concevoir la nouvelle plateforme de supervision
 
-## Concevoir la nouvelle plateforme
+La refonte a commencé par la conception d'une nouvelle plateforme. J'ai construit ses modèles, ses tableaux de bord et ses alertes : Zabbix assure la collecte, Grafana porte les tableaux de bord, Uptime Kuma suit la disponibilité.
 
-J'ai conçu la nouvelle plateforme de supervision avec Zabbix, Grafana et Uptime Kuma. J'ai construit les modèles, les tableaux de bord et les alertes. J'ai validé la plateforme puis organisé la migration des équipements existants. J'ai préparé l'exploitation quotidienne par l'équipe support.
+## Une plateforme validée, 270 équipements à migrer
 
-## Une plateforme validée, une migration en cours
+La nouvelle plateforme est validée : les modèles, les tableaux de bord et les alertes sont en place. La migration des équipements existants est engagée : environ 270 équipements sont en cours de migration vers le nouveau dispositif. Le chantier reste ouvert, la migration n'est pas achevée.
 
-La nouvelle plateforme est validée. La migration d'environ 270 équipements est en cours. Je suis référent de la supervision, avec l'administration, les mises à jour, les modèles, les tableaux de bord, les alertes et le maintien en conditions opérationnelles.
+## Préparer l'exploitation quotidienne par l'équipe support
+
+J'ai préparé l'exploitation quotidienne de la plateforme par l'équipe support, afin que la supervision soit reprise en routine une fois la migration terminée.
+
+## Référent de la supervision
+
+Je suis référent de la supervision chez le [Groupe Entis](/experience/groupe-entis/) : administration et mises à jour de la plateforme, maintenance des modèles, des tableaux de bord et des alertes, et maintien en conditions opérationnelles.
+
+Le [bastion d'accès distant](/projects/bastion-acces-distant/) fait partie des projets que j'ai conduits dans ce même périmètre.
+
+La [chaîne Forgejo, Ansible et Semaphore UI](/projects/forgejo-ansible-semaphore-ui/) en fait partie également.
+
+## Technologies
+
+Zabbix, Grafana et Uptime Kuma ont été utilisés sur ce projet. Statut : en cours.

@@ -63,9 +63,12 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": {{ .Title | plainify}},
-  "name": "{{ .Title | plainify }}",
+  {{- /* Les fiches projets sont des articles : le type Article est un
+         sous-type de CreativeWork. Le titre retenu est le h1 de la page
+         (parametre h1), sinon le titre. */ -}}
+  "@type": {{ if eq .Section "projects" }}"Article"{{ else }}"BlogPosting"{{ end }},
+  "headline": {{ (or .Params.h1 .Title) | plainify}},
+  "name": "{{ (or .Params.h1 .Title) | plainify }}",
   "description": {{ with .Description | plainify }}{{ . }}{{ else }}{{ .Summary | plainify  }}{{ end -}},
   "keywords": [
     {{- if .Params.keywords }}
@@ -81,8 +84,19 @@
   "image": {{ . }},
   {{- end -}}
   {{- if not .Date.IsZero }}
+  "dateCreated": "{{ .Date.Format "2006-01-02" }}",
   "datePublished": {{ .PublishDate }},
   "dateModified": {{ .Lastmod }},
+  {{- end }}
+  {{- with .Params.about }}
+  "about": [
+    {{- range $i, $e := . }}{{ if $i }}, {{ end }}
+    {
+      "@type": "Thing",
+      "name": "{{ $e }}"
+    }
+    {{- end }}
+  ],
   {{- end }}
   {{- with (.Params.author | default site.Params.author) }}
   "author":
@@ -91,13 +105,15 @@
   {{- if $i }}, {{end -}}
   {
     "@type": "Person",
-    "name": {{ $v }}
+    "name": {{ $v }},
+    "url": {{ site.Home.Permalink }}
   }
   {{- end }}],
     {{- else -}}
   {
     "@type": "Person",
-    "name": {{ . }}
+    "name": {{ . }},
+    "url": {{ site.Home.Permalink }}
   },
     {{- end -}}
   {{- end }}

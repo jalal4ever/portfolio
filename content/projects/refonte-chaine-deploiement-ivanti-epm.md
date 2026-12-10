@@ -1,6 +1,7 @@
 ---
-title: "Refonte de la chaîne de déploiement Ivanti EPM"
-description: "Sully Group, mission chez NTN Europe : refonte de la chaîne de déploiement Ivanti Endpoint Manager, de novembre 2019 à janvier 2025."
+title: "Ivanti Endpoint Manager"
+h1: "Refonte de la chaîne de déploiement Ivanti Endpoint Manager"
+description: "J'ai refondu seul la chaîne de déploiement Ivanti Endpoint Manager chez NTN Europe : serveur réinstallé, nouvel agent, images Windows 10 et 11."
 date: 2019-11-01
 dateString: "De novembre 2019 à janvier 2025"
 draft: false
@@ -12,6 +13,8 @@ etiquettes:
   - "Déploiement Windows"
   - "Gestion des correctifs"
   - "PowerShell"
+keywords: ["Ivanti Endpoint Manager", "déploiement Windows sans intervention", "images Windows 10 et 11", "gestion des correctifs du poste de travail"]
+about: ["Ivanti Endpoint Manager", "MBSDK", "PowerShell", "PHP"]
 showToc: false
 # L'ancienne fiche est fusionnee dans celle-ci : l'URL precedente reste
 # accessible et redirige (301 Netlify, alias Hugo en local).
@@ -22,22 +25,31 @@ ogImage: "/og/refonte-chaine-deploiement-ivanti-epm.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
+    alt: "Couverture du projet de refonte de la chaîne de déploiement Ivanti Endpoint Manager"
 ---
 
-## La chaîne de déploiement reprise à zéro
+La refonte de la chaîne de déploiement Ivanti Endpoint Manager que j'ai menée seul chez NTN Europe s'est déroulée de novembre 2019 à janvier 2025. Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI.
 
-Chez NTN Europe, j'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager : réinstallation du serveur, nouvel agent, images Windows 10 et 11 multilingues et une interface de sélection des paramètres de déploiement. Le déploiement sans intervention est atteint pour les postes standard et les applications métier homologuées, et la solution a été validée par le responsable du service.
+## Reprendre la chaîne de déploiement à zéro
 
-## Une interface pour Ivanti Endpoint Manager
+J'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager au sein de l'équipe STPI de NTN Europe, à Annecy. Le travail a commencé par la réinstallation du serveur, en version 2019, et par le remplacement de l'agent.
 
-Cette initiative vise à améliorer l'expérience utilisateur et l'efficacité opérationnelle en intégrant une interface web pour Ivanti Endpoint Manager. En tant que professionnel du domaine, je crée un hub centralisé accessible depuis votre blog. Cette plateforme simplifie l'accès aux fonctionnalités essentielles de gestion, pour une expérience utilisateur fluide et une gestion efficace des opérations.
+## Des images Windows 10 et 11 multilingues
 
-## Une interface en MBSDK, PowerShell et PHP
+J'ai construit des images Windows 10 et 11 multilingues. J'ai également créé une interface de sélection des paramètres de déploiement, qui permet de retenir la configuration à appliquer.
 
-Pour concrétiser cette vision, j'exploite les capacités du kit de développement logiciel (SDK) de Ivanti Management and Control Service (MBSDK). Associé au duo de PowerShell et de PHP, il constitue l'ossature de l'interface. Ces technologies me permettent d'automatiser les processus, avec un système fiable et réactif.
+## Le déploiement sans intervention
+
+Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI.
 
 ## Les opérations courantes
 
-L'interface permet aux utilisateurs d'accomplir des tâches telles que le provisionnement du système d'exploitation, la distribution des logiciels et la publication d'applications directement depuis le portail Ivanti. L'intégration de PowerShell et de PHP facilite un flux de travail fluide et efficace, qui rend les opérations quotidiennes simples pour les intervenants.
+L'interface permet de provisionner le système d'exploitation, de distribuer les logiciels et de publier des applications. Elle exploite les capacités du kit de développement logiciel (MBSDK) d'Ivanti Management and Control Service, associé au duo PowerShell et PHP, qui automatisent les processus.
 
-La gestion d'Ivanti Endpoint Manager se résume à quelques clics. L'interface n'est pas seulement un outil, elle simplifie les tâches quotidiennes de tous les intervenants, du professionnel IT à l'utilisateur final. Tout le monde y gagne un parcours plus intuitif, et la navigation dans Ivanti Endpoint Manager devient évidente.
+## Poste de travail et certification
+
+J'étais garant des stratégies de déploiement et de gestion des correctifs du poste de travail, et membre du comité poste de travail. J'ai obtenu la certification Ivanti Certified Administrator en 2024. Le contexte de cette mission est détaillé dans la fiche [Sully Group](/experience/sully/).
+
+## Technologies
+
+Ivanti Endpoint Manager, MBSDK, PowerShell et PHP ont été utilisés sur ce projet. Statut : terminé en janvier 2025.

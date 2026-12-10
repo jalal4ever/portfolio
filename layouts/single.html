@@ -3,7 +3,10 @@
 <article class="article">
   <header class="article__header">
     {{ partial "breadcrumbs.html" . }}
-    <h1 class="article__title">{{ .Title }}</h1>
+    {{- /* Le h1 peut differer du title SEO : la balise title porte le mot-cle
+           principal, le h1 est redige pour un humain. Les deux restent
+           proches ; sans parametre h1, le titre de la page est utilise. */ -}}
+    <h1 class="article__title">{{ .Params.h1 | default .Title }}</h1>
     {{- if .Description }}
     <p class="article__desc">{{ .Description }}</p>
     {{- end }}

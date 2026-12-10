@@ -1,32 +1,46 @@
 ---
-title: "Industrialiser l'exploitation avec Forgejo, Ansible et Semaphore UI"
-description: "Un dépôt commun pour les runbooks, playbooks et scripts validés par la DSI, et Semaphore UI pour exécuter les playbooks Ansible et gérer les correctifs des serveurs."
+title: "Semaphore UI Ansible"
+h1: "Forgejo, Ansible et Semaphore UI"
+description: "J'ai conçu une chaîne Forgejo, Ansible et Semaphore UI : dépôt commun pour les runbooks et les playbooks, correctifs des serveurs depuis Semaphore UI."
 # La date reelle de mise en production n est pas renseignee par le
 # responsable : elle reste a confirmer. Aucune date n est supposee ici,
 # le champ date est donc absent et la mention affichee reste generique.
 dateString: "En production"
 draft: false
 tags: ["Forgejo", "Git", "Ansible", "Semaphore UI", "Ubuntu", "Windows Server"]
+keywords: ["Semaphore UI Ansible", "patch management des serveurs", "centralisation des playbooks Ansible", "dépôt Forgejo pour runbooks"]
+about: ["Forgejo", "Ansible", "Semaphore UI", "Ubuntu"]
 showToc: false
 weight: 201
 ogImage: "/og/forgejo-ansible-semaphore-ui.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
+    alt: "Couverture du projet Forgejo, Ansible et Semaphore UI"
 ---
 
-## Un seul dépôt pour l'équipe
+La chaîne Semaphore UI Ansible que j'ai conçue et mise en production fait tourner les playbooks de l'équipe depuis une interface partagée, adossée à un dépôt Forgejo commun. J'ai voulu que l'équipe dispose d'un seul endroit pour ses runbooks, ses playbooks Ansible et ses scripts. La chaîne est en production et je suis référent de la gestion des correctifs des serveurs : l'intégration des serveurs Windows et Linux se poursuit.
 
-J'ai voulu que l'équipe dispose d'un seul endroit pour ses runbooks, ses playbooks Ansible et ses scripts, avec une règle simple : tout ce qui s'y trouve a été validé par la DSI. J'ai mis en place Forgejo comme dépôt commun. Chaque modification y est tracée et relue avant d'être retenue.
+## Un dépôt commun pour les runbooks, les playbooks et les scripts
 
-## Lancer les playbooks depuis une interface commune
+J'ai mis en place un dépôt Forgejo commun à l'équipe pour les runbooks, les playbooks Ansible et les scripts. La règle est simple : tout ce qui s'y trouve est validé par la DSI. Chaque modification est tracée dans le dépôt, ce qui garde l'historique des actions de l'équipe.
 
-Semaphore UI s'appuie sur ce dépôt. Les playbooks Ansible y sont centralisés et se lancent depuis une interface partagée par l'équipe. Les playbooks de durcissement Ubuntu tournent déjà en production.
+## Lancer les playbooks Ansible depuis Semaphore UI
 
-## Les correctifs des serveurs
+Semaphore UI s'appuie sur ce dépôt : les playbooks Ansible y sont centralisés et se lancent depuis une interface partagée par l'équipe. Les playbooks de durcissement Ubuntu sont en production.
 
-La gestion des correctifs des serveurs Windows et Linux passe progressivement par Semaphore UI. L'intégration des serveurs se poursuit et n'est pas encore terminée.
+## La gestion des correctifs des serveurs
 
-## Aujourd'hui
+La gestion des correctifs des serveurs Windows et Linux passe progressivement par Semaphore UI. L'intégration n'est pas terminée.
 
-J'ai conçu et mis en production cette chaîne. J'en assure la maintenance au quotidien : je suis référent de la gestion des correctifs des serveurs.
+## Référent de la gestion des correctifs
+
+J'ai conçu et mis en production cette chaîne, j'en assure la maintenance et je suis référent de la gestion des correctifs des serveurs chez le [Groupe Entis](/experience/groupe-entis/).
+
+Le [bastion d'accès distant](/projects/bastion-acces-distant/) fait partie des projets que j'ai conduits dans ce même périmètre.
+
+La [refonte de la supervision](/projects/refonte-supervision/) en fait partie également.
+
+## Technologies
+
+Forgejo, Ansible, Semaphore UI et Ubuntu ont été utilisés sur ce projet. Statut : en production.
