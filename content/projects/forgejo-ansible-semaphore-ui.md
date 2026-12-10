@@ -23,11 +23,19 @@ La chaîne Semaphore UI Ansible que j'ai conçue et mise en production fait tour
 
 ## Un dépôt commun pour les runbooks, les playbooks et les scripts
 
-J'ai mis en place un dépôt Forgejo commun à l'équipe pour les runbooks, les playbooks Ansible et les scripts. La règle est simple : tout ce qui s'y trouve est validé par la DSI. Chaque modification est tracée dans le dépôt, ce qui garde l'historique des actions de l'équipe.
+J'ai mis en place un dépôt Forgejo commun à l'équipe pour les runbooks, les playbooks Ansible et les scripts. Ce dépôt est la source des playbooks que Semaphore UI exécute : il rassemble dans un seul endroit la documentation d'exploitation et les automatisations qui l'appliquent.
+
+## Une règle simple : la validation par la DSI
+
+La règle du dépôt tient en une phrase : tout ce qui s'y trouve est validé par la DSI. Chaque modification est tracée dans le dépôt, ce qui garde l'historique des actions de l'équipe.
 
 ## Lancer les playbooks Ansible depuis Semaphore UI
 
-Semaphore UI s'appuie sur ce dépôt : les playbooks Ansible y sont centralisés et se lancent depuis une interface partagée par l'équipe. Les playbooks de durcissement Ubuntu sont en production.
+Semaphore UI s'appuie sur ce dépôt : les playbooks Ansible y sont centralisés et se lancent depuis une interface partagée par l'équipe. 
+
+## Les playbooks de durcissement Ubuntu en production
+
+Les playbooks de durcissement Ubuntu sont en production. Ils appliquent les règles de durcissement du système d'exploitation sur les serveurs concernés.
 
 ## La gestion des correctifs des serveurs
 
