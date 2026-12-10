@@ -175,7 +175,12 @@
         {{- $prj := . }}
         <li class="card">
             {{- with .Params.cover.image }}
-            <div class="card__cover">{{ partial "cover_img.html" (dict "page" $prj "src" . "srcLight" $prj.Params.cover.imageLight "loading" "lazy" "sizes" "(min-width: 768px) 560px, 100vw" "alt" "") }}</div>
+            {{- /* La carte fait 360 px de large au-dela de 1024 px (trois
+                   colonnes) et 720 px entre 640 et 1023 px (une colonne) :
+                   l'attribut sizes doit annoncer ces largeurs reelles, sinon
+                   le navigateur sert une variante trop petite et l'image est
+                   etiree. */ -}}
+            <div class="card__cover">{{ partial "cover_img.html" (dict "page" $prj "src" . "srcLight" $prj.Params.cover.imageLight "loading" "lazy" "sizes" "(min-width: 1100px) 360px, (min-width: 900px) 480px, (min-width: 640px) 720px, 100vw" "alt" "") }}</div>
             {{- end }}
             <div class="card__body">
                 <span class="card__date">{{ .Params.dateString | default "" }}</span>
