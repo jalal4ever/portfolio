@@ -33,7 +33,9 @@ Les fichiers de configuration sont centralisés sur SharePoint, ce qui assure la
 
 ## Référent de la gestion des identités
 
-Je suis référent de la gestion des identités chez le [Groupe Entis](/experience/groupe-entis/). Ce projet complète la [migration Jamf vers Intune](/projects/migration-jamf-pro-vers-intune/), qui unifie la gestion des postes Windows et macOS.
+Je suis référent de la gestion des identités chez le [Groupe Entis](/experience/groupe-entis/).
+
+La [migration Jamf vers Intune](/projects/migration-jamf-pro-vers-intune/) unifie la gestion des postes Windows et macOS.
 
 ## Technologies
 

@@ -33,7 +33,11 @@ J'ai préparé l'exploitation quotidienne de la plateforme par l'équipe support
 
 ## Référent de la supervision
 
-Je suis référent de la supervision chez le [Groupe Entis](/experience/groupe-entis/) : administration et mises à jour de la plateforme, maintenance des modèles, des tableaux de bord et des alertes, et maintien en conditions opérationnelles. Cette refonte s'articule avec le [bastion d'accès distant](/projects/bastion-acces-distant/) et la [chaîne Forgejo, Ansible et Semaphore UI](/projects/forgejo-ansible-semaphore-ui/), qui portent les playbooks d'exploitation.
+Je suis référent de la supervision chez le [Groupe Entis](/experience/groupe-entis/) : administration et mises à jour de la plateforme, maintenance des modèles, des tableaux de bord et des alertes, et maintien en conditions opérationnelles.
+
+Le [bastion d'accès distant](/projects/bastion-acces-distant/) fait partie des projets que j'ai conduits dans ce même périmètre.
+
+La [chaîne Forgejo, Ansible et Semaphore UI](/projects/forgejo-ansible-semaphore-ui/) en fait partie également.
 
 ## Technologies
 

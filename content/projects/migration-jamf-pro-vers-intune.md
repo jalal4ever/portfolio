@@ -29,7 +29,7 @@ La bascule a été planifiée avec les services concernés. J'ai organisé l'éq
 
 ## Une seule plateforme pour les postes Windows et macOS
 
-95 Mac ont été migrés vers Microsoft Intune et Jamf Pro a été arrêté. La gestion des postes Windows et macOS est désormais unifiée dans Intune, qui suit environ 400 terminaux Windows, macOS et iOS. J'exploite la plateforme au quotidien et je suis aujourd'hui référent du poste de travail et des terminaux au [Groupe Entis](/experience/groupe-entis/). Cette gestion s'articule avec [l'automatisation du cycle de vie des identités](/projects/interface-gestion-utilisateurs/), qui prépare les comptes des utilisateurs au fil de leur parcours.
+95 Mac ont été migrés vers Microsoft Intune et Jamf Pro a été arrêté. La gestion des postes Windows et macOS est désormais unifiée dans Intune, qui suit environ 400 terminaux Windows, macOS et iOS. J'exploite la plateforme au quotidien et je suis aujourd'hui référent du poste de travail et des terminaux au [Groupe Entis](/experience/groupe-entis/). L'[automatisation du cycle de vie des identités](/projects/interface-gestion-utilisateurs/) prépare les comptes des utilisateurs au fil de leur parcours.
 
 ## Technologies
 

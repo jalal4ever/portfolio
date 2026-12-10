@@ -35,7 +35,9 @@ J'ai conçu le bastion et je l'ai mis en production sur trois environnements. J'
 
 ## Un domaine d'exploitation dont je suis référent
 
-Je suis référent du bastion : je gère les comptes et les droits des partenaires (création, modification, révocation), l'accès aux serveurs, le maintien en conditions opérationnelles, le durcissement, les évolutions et le diagnostic des incidents. Ce projet s'inscrit dans mon poste de référent chez le [Groupe Entis](/experience/groupe-entis/), aux côtés de la [chaîne Forgejo, Ansible et Semaphore UI](/projects/forgejo-ansible-semaphore-ui/).
+Je suis référent du bastion : je gère les comptes et les droits des partenaires (création, modification, révocation), l'accès aux serveurs, le maintien en conditions opérationnelles, le durcissement, les évolutions et le diagnostic des incidents. Ce projet s'inscrit dans mon poste de référent chez le [Groupe Entis](/experience/groupe-entis/).
+
+La [chaîne Forgejo, Ansible et Semaphore UI](/projects/forgejo-ansible-semaphore-ui/) fait partie des projets que j'ai conduits dans ce même périmètre.
 
 ## Technologies
 

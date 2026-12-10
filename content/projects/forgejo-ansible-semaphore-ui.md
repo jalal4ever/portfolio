@@ -35,7 +35,11 @@ La gestion des correctifs des serveurs Windows et Linux passe progressivement pa
 
 ## Référent de la gestion des correctifs
 
-J'ai conçu et mis en production cette chaîne, j'en assure la maintenance et je suis référent de la gestion des correctifs des serveurs chez le [Groupe Entis](/experience/groupe-entis/). Elle s'articule avec le [bastion d'accès distant](/projects/bastion-acces-distant/) et la [refonte de la supervision](/projects/refonte-supervision/), qui reposent sur les mêmes playbooks d'exploitation.
+J'ai conçu et mis en production cette chaîne, j'en assure la maintenance et je suis référent de la gestion des correctifs des serveurs chez le [Groupe Entis](/experience/groupe-entis/).
+
+Le [bastion d'accès distant](/projects/bastion-acces-distant/) fait partie des projets que j'ai conduits dans ce même périmètre.
+
+La [refonte de la supervision](/projects/refonte-supervision/) en fait partie également.
 
 ## Technologies
 
