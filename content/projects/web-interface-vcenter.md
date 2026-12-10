@@ -1,6 +1,7 @@
 ---
-title: "Une interface web pour gérer la création des machines virtuelles"
-description: "Conception d'une interface web dédiée à la création des machines virtuelles de l'entreprise."
+title: "Création de machines virtuelles"
+h1: "Une interface web pour gérer la création des machines virtuelles"
+description: "Conception d'une interface web pour créer, configurer et provisionner les machines virtuelles de l'entreprise, avec vCenter, Vagrant et Ansible.
 date: 2024-01-01
 dateString: "De janvier 2024 à avril 2024"
 draft: false
@@ -12,24 +13,31 @@ etiquettes:
   - "PowerShell"
   - "Vagrant"
   - "Ansible"
+keywords: ["interface de création de machines virtuelles", "vCenter", "Vagrant", "provisionnement de machines virtuelles"]
+about: ["VMware vCenter", "PHP", "Vagrant", "Ansible", "PowerShell"]
 showToc: false
 weight: 203
 ogImage: "/og/web-interface-vcenter.png"
 cover:
     image: "cover-dark.webp"
     imageLight: "cover-light.webp"
+    alt: "Couverture du projet de création de machines virtuelles"
 ---
+
+Cette interface web que j'ai conçue permet de créer et de configurer les machines virtuelles de l'entreprise de façon centralisée. Elle s'appuie sur vCenter pour gérer les environnements virtuels et dessert les différents ESX. Le projet s'est déroulé de janvier à avril 2024.
 
 ## Une interface pour créer les machines virtuelles
 
-Mon objectif est d'optimiser, centraliser et rendre plus efficace la création des machines virtuelles sur les différents ESX de l'entreprise. En tant que spécialiste du domaine, je mets en place un hub centralisé accessible directement depuis votre espace de travail. Cette solution améliore l'expérience utilisateur en fournissant des fonctionnalités de gestion essentielles, avec une gestion fluide et efficace des opérations.
+Mon objectif était d'optimiser, centraliser et rendre plus efficace la création des machines virtuelles sur les différents ESX de l'entreprise. L'interface fournit les fonctions de gestion essentielles et offre un parcours simple aux intervenants.
 
 ## PHP, vCenter, Vagrant, Ansible, PowerShell et Batch
 
-J'ai mis en œuvre une combinaison de technologies, notamment PHP pour le développement de l'interface, vCenter pour la gestion des environnements virtuels, Vagrant pour la configuration des environnements de développement, Ansible pour l'automatisation des tâches de configuration, ainsi que PowerShell et Batch pour l'automatisation des opérations système. Cette approche intégrée a permis de créer une solution fiable et efficace pour la gestion centralisée des machines virtuelles sur les différents ESX de l'entreprise.
+J'ai mis en œuvre une combinaison de technologies : PHP pour le développement de l'interface, vCenter pour la gestion des environnements virtuels, Vagrant pour la configuration des environnements de développement, Ansible pour l'automatisation des tâches de configuration, ainsi que PowerShell et Batch pour l'automatisation des opérations système. Cette approche intégrée a permis de mettre en place un processus automatisé et cohérent pour la création et la configuration des machines virtuelles.
 
 ## Les opérations courantes
 
-L'interface web permet aux administrateurs d'accomplir des tâches de provisionnement des machines virtuelles sur les ESX de l'entreprise de manière centralisée et unifiée. Grâce à l'intégration de logiciels puissants tels que Ansible et Vagrant, nous avons mis en place un processus automatisé et cohérent pour la création et la configuration de ces machines virtuelles. Cette approche garantit une gestion efficace et optimisée de l'infrastructure virtuelle de l'entreprise, en simplifiant les opérations pour l'ensemble des intervenants.
+L'interface web permet aux administrateurs de provisionner les machines virtuelles sur les ESX de l'entreprise de manière centralisée et unifiée. Grâce à l'intégration de logiciels puissants tels que Ansible et Vagrant, le provisionnement se résume à quelques clics et la navigation dans la gestion des machines virtuelles devient évidente pour l'ensemble des intervenants. Le contexte de cette mission est détaillé dans la fiche [Sully Group](/experience/sully/).
 
-Le provisionnement des machines virtuelles se résume à quelques clics. L'interface n'est pas seulement un outil, elle simplifie les tâches quotidiennes de tous les intervenants, du professionnel IT à l'utilisateur final, et rend la navigation dans la gestion des machines virtuelles sur les ESX de l'entreprise évidente.
+## Technologies
+
+VMware vCenter, PHP, Vagrant, Ansible, PowerShell et Batch ont été utilisés sur ce projet. Statut : terminé en avril 2024.
