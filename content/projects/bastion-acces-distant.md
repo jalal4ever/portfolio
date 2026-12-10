@@ -21,21 +21,25 @@ Le bastion Apache Guacamole que j'ai conçu et mis en production donne aux admin
 
 Apache Guacamole est un client web : la connexion à un serveur se fait depuis un navigateur, sans client à installer.
 
-## Un accès contrôlé aux serveurs, sur trois environnements
+## Un accès encadré aux serveurs, sur trois environnements
 
 Les administrateurs internes et les prestataires partenaires devaient accéder aux serveurs du groupe de façon contrôlée, sur plusieurs environnements. Le bastion d'accès distant répond à ce besoin : chaque utilisateur passe par le service, qui centralise les comptes et les droits.
 
-## Choisir la solution : trois solutions comparées
+## Écrire le cahier des charges et comparer trois solutions
 
-J'ai rédigé le cahier des charges du bastion d'accès distant. J'ai ensuite comparé trois solutions du marché selon des critères techniques et économiques, puis recommandé et retenu Apache Guacamole.
+J'ai rédigé le cahier des charges du bastion d'accès distant. J'ai ensuite comparé trois solutions du marché selon des critères techniques et économiques, puis recommandé et retenu Apache Guacamole. La comparaison a porté sur les deux volets : ce que la solution apporte au projet et ce qu'elle coûte.
 
-## Concevoir et mettre en production
+## Concevoir la solution et la mettre en production
 
-J'ai conçu le bastion et je l'ai mis en production sur trois environnements. J'ai ensuite rédigé les procédures d'administration et d'exploitation, qui décrivent les accès aux serveurs et les gestes d'exploitation du service.
+J'ai conçu la solution et je l'ai mise en production sur trois environnements. La solution retenue s'appuie sur un client web, ce qui évite le déploiement d'un client sur chaque poste.
+
+## Les procédures d'administration et d'exploitation
+
+J'ai rédigé les procédures d'administration et d'exploitation du bastion. Elles décrivent les accès aux serveurs et les gestes d'exploitation du service.
 
 ## Un domaine d'exploitation dont je suis référent
 
-Je suis référent du bastion : je gère les comptes et les droits des partenaires (création, modification, révocation), l'accès aux serveurs, le maintien en conditions opérationnelles, le durcissement, les évolutions et le diagnostic des incidents. Ce projet s'inscrit dans mon poste de référent chez le [Groupe Entis](/experience/groupe-entis/).
+Depuis la mise en production, le bastion est un domaine d'exploitation dont je suis référent : je gère les comptes et les droits des partenaires (création, modification, révocation), l'accès aux serveurs, le maintien en conditions opérationnelles, le durcissement, les évolutions et le diagnostic des incidents. Ce projet s'inscrit dans mon poste de référent chez le [Groupe Entis](/experience/groupe-entis/).
 
 La [chaîne Forgejo, Ansible et Semaphore UI](/projects/forgejo-ansible-semaphore-ui/) fait partie des projets que j'ai conduits dans ce même périmètre.
 

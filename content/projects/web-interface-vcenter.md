@@ -26,7 +26,7 @@ cover:
 
 Cette interface web que j'ai conçue permet de créer et de configurer les machines virtuelles de l'entreprise de façon centralisée. Elle s'appuie sur vCenter pour gérer les environnements virtuels et dessert les différents ESX. Le projet s'est déroulé de janvier à avril 2024.
 
-## Une interface pour créer les machines virtuelles
+## Centraliser la création des machines virtuelles
 
 Mon objectif était d'optimiser, centraliser et rendre plus efficace la création des machines virtuelles sur les différents ESX de l'entreprise. L'interface fournit les fonctions de gestion essentielles et offre un parcours simple aux intervenants.
 
@@ -36,7 +36,9 @@ J'ai mis en œuvre une combinaison de technologies : PHP pour le développement 
 
 ## Les opérations courantes
 
-L'interface web permet aux administrateurs de provisionner les machines virtuelles sur les ESX de l'entreprise de manière centralisée et unifiée. Grâce à l'intégration de logiciels puissants tels que Ansible et Vagrant, le provisionnement se résume à quelques clics et la navigation dans la gestion des machines virtuelles devient évidente pour l'ensemble des intervenants. Le contexte de cette mission est détaillé dans la fiche [Sully Group](/experience/sully/).
+L'interface web permet aux administrateurs de provisionner les machines virtuelles sur les ESX de l'entreprise de manière centralisée et unifiée. Grâce à l'intégration de logiciels puissants tels que Ansible et Vagrant, le provisionnement se résume à quelques clics et la navigation dans la gestion des machines virtuelles devient évidente pour l'ensemble des intervenants.
+
+Le cadre de la mission est détaillé dans la fiche [Sully Group](/experience/sully/).
 
 ## Technologies
 

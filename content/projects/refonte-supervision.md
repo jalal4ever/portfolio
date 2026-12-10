@@ -19,13 +19,17 @@ cover:
 
 La refonte de la supervision du Groupe Entis repose sur une nouvelle plateforme que j'ai conçue avec Zabbix, Grafana et Uptime Kuma. Le Groupe Entis supervise ses serveurs, ses équipements et ses services d'infrastructure sur plusieurs environnements, et la refonte a démarré en octobre 2026. La plateforme est validée et la migration d'environ 270 équipements est en cours : le chantier n'est pas terminé.
 
-## Concevoir la nouvelle plateforme de supervision
+## Superviser plusieurs environnements, avec une seule plateforme
 
-La refonte a commencé par la conception d'une nouvelle plateforme. J'ai construit ses modèles, ses tableaux de bord et ses alertes : Zabbix assure la collecte, Grafana porte les tableaux de bord, Uptime Kuma suit la disponibilité.
+La supervision du groupe couvrait des serveurs, des équipements et des services d'infrastructure, répartis sur plusieurs environnements. La refonte a commencé en octobre 2026 par la conception d'une nouvelle plateforme. Chaque outil a un rôle : Zabbix assure la collecte, Grafana porte les tableaux de bord, Uptime Kuma suit la disponibilité.
 
-## Une plateforme validée, 270 équipements à migrer
+## Construire les modèles, les tableaux de bord et les alertes
 
-La nouvelle plateforme est validée : les modèles, les tableaux de bord et les alertes sont en place. La migration des équipements existants est engagée : environ 270 équipements sont en cours de migration vers le nouveau dispositif. Le chantier reste ouvert, la migration n'est pas achevée.
+J'ai construit les modèles de la plateforme, ses tableaux de bord et ses alertes. Les modèles décrivent les équipements supervisés, les tableaux de bord donnent la vue d'ensemble et les alertes traduisent les dépassements en notifications. C'est le socle sur lequel s'appuie la migration des équipements.
+
+## Une plateforme validée, environ 270 équipements à migrer
+
+La nouvelle plateforme est validée : les modèles, les tableaux de bord et les alertes sont en place. La migration des équipements existants est engagée, environ 270 équipements sont en cours de migration vers le nouveau dispositif. Le chantier reste ouvert, la migration n'est pas achevée.
 
 ## Préparer l'exploitation quotidienne par l'équipe support
 
