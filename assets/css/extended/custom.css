@@ -1644,6 +1644,35 @@ code, kbd, pre, samp {
     display: block;
 }
 
+/* Listes de projets : la couverture est un bandeau 3/1 et non une image
+   16/9 pleine largeur. A 1280 px, elle passait de 1068 x 601 px a
+   1070 x 357 px et chaque projet de 808 px a 562 px de hauteur : la page
+   de liste se lisait comme une serie de grandes affiches. Les couvertures
+   de projets sont composees entre 24 % et 79 % de leur hauteur (titre a
+   gauche, graphique au centre) ; le bandeau visible sur la bande
+   20,4 % - 79,6 %, donc aucun titre ni graphique n'est coupe : seules les
+   marges blanches haute et basse sont retirees. La place est reservee par
+   le ratio, la mise en page ne bouge pas au chargement. */
+.post-entry--projects .entry-cover {
+    aspect-ratio: 3 / 1;
+}
+
+.post-entry--projects .entry-cover img {
+    /* Cadrage centre dans le bandeau : le titre et le graphique de la
+       couverture restent entierement visibles. */
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media screen and (max-width: 640px) {
+    .post-entry--projects .entry-cover {
+        /* Sous 640 px, un bandeau 3/1 serait trop fin pour une largeur de
+           300 px : on garde le 16/9 d'origine. */
+        aspect-ratio: 16 / 9;
+    }
+}
+
 
 .entry__meta {
     display: flex;

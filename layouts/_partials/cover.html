@@ -10,7 +10,12 @@
     {{- $loading := cond (or $.IsSingle $.isFirst) "eager" "lazy" }}
     {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
     {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
-    {{- $sizes := cond ($.IsSingle) "(min-width: 768px) 760px, 100vw" "(min-width: 768px) 560px, 100vw" }}
+    {{- /* En fiche, la couverture fait 760 px ; en liste, elle occupe toute
+           la largeur de la colonne (1070 px au-dela de 1200 px de fenetre,
+           926 px a 1024 px, 670 px a 768 px). L attribut sizes doit
+           annoncer la largeur reelle, sinon le navigateur sert une variante
+           trop petite et l image est etiree. */ -}}
+    {{- $sizes := cond ($.IsSingle) "(min-width: 768px) 760px, 100vw" "(min-width: 1200px) 1070px, (min-width: 640px) 960px, 100vw" }}
     {{- $imgdl := (.Params.cover.image) | absURL }}
     {{- with .Params.cover.imageLight }}{{ $imgdl = . | absURL }}{{ end }}
     {{- if $addLink }}
