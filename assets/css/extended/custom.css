@@ -2194,6 +2194,18 @@ code, kbd, pre, samp {
 /* --- Mouvement reduit -------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+    /* Toutes les animations et transitions non essentielles sont
+       neutralisees : la duree ramenee a 0,01 ms, l'iteration unique. Le
+       contenu reste identique, seul le deplacement disparait. */
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
     .console__caret {
         animation: none;
     }
@@ -2209,6 +2221,14 @@ code, kbd, pre, samp {
     .post-entry:hover,
     .card:hover {
         transform: none;
+    }
+
+    /* Bouton de retour en haut : le fondu de 300 ms disparait, il apparait
+       et disparait sans transition. Le defilement lui-meme est traite par
+       le script des ancres, qui appelle deja scrollIntoView() sans
+       animation quand le mouvement est reduit. */
+    .top-link {
+        transition: none;
     }
 }
 
