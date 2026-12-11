@@ -1,0 +1,24 @@
+{{- /* Index de recherche (surcharge locale du gabarit du theme PaperMod,
+     themes/PaperMod/layouts/index.json).
+
+     Le theme n indexe que quatre champs : titre, contenu, permalien et
+     resume. Le titre est donc le seul champ discriminant, et les mots-cles
+     ecrits dans les fiches (keywords) ou dans leurs etiquettes (tags) ne
+     participaient pas au classement : une recherche sur un mot present
+     dans les etiquettes et dans le resume, mais absent du titre, remontait
+     au hasard selon la longueur du contenu.
+
+     L index ajoute quatre champs : les etiquettes affichees (tags), les
+     mots-cles de la fiche (keywords), la description (description) et la
+     section (section). Le classement se fait dans fastsearch.js, ou les
+     poids de chaque champ sont fixes dans config.yaml (params.fuseOpts).
+     Aucun script externe n est ajoute, la CSP reste inchangee. */ -}}
+{{- $index := slice -}}
+{{- range site.RegularPages -}}
+    {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
+        {{- $tags := .Params.etiquettes | default (.Params.tags | default (slice)) -}}
+        {{- $keywords := .Params.keywords | default (slice) -}}
+        {{- $index = $index | append (dict "title" .Title "section" .Section "tags" $tags "keywords" $keywords "description" .Description "permalink" .Permalink "summary" .Summary "content" .Plain) -}}
+    {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

@@ -86,14 +86,31 @@ params:
   cv_url: "/cv/CV_Jalal_EL_HARDA.pdf"
 
   # text search
+  # Classement de la recherche : le titre d'abord, puis les mots-cles
+  # ecrits dans la fiche, ses etiquettes et sa description, enfin le
+  # contenu. La correspondance est plus stricte qu'avant (seuil 0.3) et
+  # les suites d'un seul caractere sont ignorees, ce qui retire le bruit
+  # sans ecarter les fiches attendues.
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
     location: 0
     distance: 1000
-    threshold: 0.4
-    minMatchCharLength: 0
-    keys: ["title", "permalink", "summary", "content"]
+    threshold: 0.3
+    minMatchCharLength: 2
+    keys:
+      - name: title
+        weight: 0.45
+      - name: keywords
+        weight: 0.15
+      - name: tags
+        weight: 0.15
+      - name: description
+        weight: 0.10
+      - name: summary
+        weight: 0.05
+      - name: content
+        weight: 0.10
 
 # for search using Fuse.js
 outputs:
