@@ -80,6 +80,13 @@
     --header-height: 64px;
     --footer-height: 64px;
 
+    /* Echelle d'empilement (z-index) : trois niveaux nommes, suffisants
+       pour la page. Le contenu est a 0 (par defaut), le bandeau et le
+       bouton de retour en haut a 20, le lien d'evitement a 30 : le lien
+       d'evitement passe donc toujours au-dessus du bandeau. */
+    --z-header: 20;
+    --z-skip: 30;
+
     /* Palette unique des deux themes : fond, surface, texte principal,
        texte secondaire, bordure, accent, accent au survol, focus. */
     --paper: #f1f2ef;          /* fond */
@@ -241,7 +248,7 @@ code, kbd, pre, samp {
     position: absolute;
     left: -9999px; /* hors ecran : technique, pas un espacement */
     top: 0;
-    z-index: 10000;
+    z-index: var(--z-skip);
     padding: var(--space-12) var(--space-16);
     background: var(--signal);
     color: var(--signal-ink);
@@ -263,7 +270,7 @@ code, kbd, pre, samp {
 .header {
     position: sticky;
     top: 0;
-    z-index: 9999;
+    z-index: var(--z-header);
     height: var(--header-height);
     background: var(--paper);
     border-bottom: var(--hairline) solid var(--rule);
@@ -634,6 +641,10 @@ code, kbd, pre, samp {
         display: flex;
         align-items: center;
         justify-content: center;
+        /* Cible tactile : le bouton CV du panneau mobile mesurait 38 x 48 px.
+           La largeur passe a 44 px, la hauteur et le filet restent
+           identiques. */
+        min-width: var(--size-touch);
         height: var(--space-48);
         margin: var(--space-16) var(--space-24) var(--space-24);
         border: var(--hairline) solid var(--rule-strong);
@@ -1644,34 +1655,12 @@ code, kbd, pre, samp {
     display: block;
 }
 
-/* Listes de projets : la couverture est un bandeau 3/1 et non une image
-   16/9 pleine largeur. A 1280 px, elle passait de 1068 x 601 px a
-   1070 x 357 px et chaque projet de 808 px a 562 px de hauteur : la page
-   de liste se lisait comme une serie de grandes affiches. Les couvertures
-   de projets sont composees entre 24 % et 79 % de leur hauteur (titre a
-   gauche, graphique au centre) ; le bandeau visible sur la bande
-   20,4 % - 79,6 %, donc aucun titre ni graphique n'est coupe : seules les
-   marges blanches haute et basse sont retirees. La place est reservee par
-   le ratio, la mise en page ne bouge pas au chargement. */
-.post-entry--projects .entry-cover {
-    aspect-ratio: 3 / 1;
-}
-
-.post-entry--projects .entry-cover img {
-    /* Cadrage centre dans le bandeau : le titre et le graphique de la
-       couverture restent entierement visibles. */
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-@media screen and (max-width: 640px) {
-    .post-entry--projects .entry-cover {
-        /* Sous 640 px, un bandeau 3/1 serait trop fin pour une largeur de
-           300 px : on garde le 16/9 d'origine. */
-        aspect-ratio: 16 / 9;
-    }
-}
+/* Listes de projets : la couverture s'affiche entiere, en 16/9, comme
+   dans les fiches. Aucune bande, aucun recadrage : la regle de base
+   (.post-entry .entry-cover) suffit. La place est reservee par les
+   attributs width et height de l'image (1280 x 720, donc 16/9), la mise
+   en page ne bouge pas au chargement. Le bandeau 3/1 introduit par la
+   PR #9 (commits bcfc6d5 et 6275745) est annule ici. */
 
 
 .entry__meta {
@@ -1939,6 +1928,9 @@ code, kbd, pre, samp {
 }
 
 .top-link {
+    /* Meme niveau que le bandeau dans l'echelle d'empilement : le theme
+       fixe 99, qui n'appartient pas a l'echelle documentee. */
+    z-index: var(--z-header);
     border: var(--hairline) solid var(--rule);
     border-radius: var(--radius);
     background: var(--surface);
@@ -2184,6 +2176,18 @@ code, kbd, pre, samp {
 /* --- Mouvement reduit -------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+    /* Toutes les animations et transitions non essentielles sont
+       neutralisees : la duree ramenee a 0,01 ms, l'iteration unique. Le
+       contenu reste identique, seul le deplacement disparait. */
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
     .console__caret {
         animation: none;
     }
@@ -2199,6 +2203,14 @@ code, kbd, pre, samp {
     .post-entry:hover,
     .card:hover {
         transform: none;
+    }
+
+    /* Bouton de retour en haut : le fondu de 300 ms disparait, il apparait
+       et disparait sans transition. Le defilement lui-meme est traite par
+       le script des ancres, qui appelle deja scrollIntoView() sans
+       animation quand le mouvement est reduit. */
+    .top-link {
+        transition: none;
     }
 }
 
