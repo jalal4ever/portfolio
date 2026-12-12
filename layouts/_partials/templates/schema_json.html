@@ -71,8 +71,8 @@
   "name": "{{ (or .Params.h1 .Title) | plainify }}",
   "description": {{ with .Description | plainify }}{{ . }}{{ else }}{{ .Summary | plainify  }}{{ end -}},
   "keywords": [
-    {{- if .Params.keywords }}
-    {{ range $i, $e := .Params.keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}
+    {{- if .Keywords }}
+    {{ range $i, $e := .Keywords }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}
     {{- else }}
     {{ range $i, $e := .Params.tags }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}
     {{- end }}

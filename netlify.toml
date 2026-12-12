@@ -10,8 +10,11 @@ command = 'if [ "$CONTEXT" = "production" ]; then hugo --gc --minify && cp netli
 publish = "public"
 
 [build.environment]
-# Hugo 0.171.1 : corrige CVE-2026-50135 et CVE-2026-89258 (voir README).
-HUGO_VERSION = "0.171.1"
+# Hugo 0.172.1 : reprend les correctifs de 0.171.1 (CVE-2026-50135 et
+# CVE-2026-89258, voir README) et ajoute le durcissement des montages de modules
+# symlinkes (0.171.2). Aucun avis de securite supplementaire n a ete publie
+# entre 0.171.1 et 0.172.1.
+HUGO_VERSION = "0.172.1"
 HUGO_ENV = "production"
 
 # --------------------------------------------------------------------------- #
