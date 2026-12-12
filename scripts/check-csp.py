@@ -19,8 +19,12 @@ Details :
   ils ne sont pas soumis a script-src.
 * Les blocs <style> places dans un <noscript> sont inertes quand JavaScript
   est actif : le navigateur ne les applique pas et ne signale aucune violation.
-* Netlify injecte un attribut style="position:fixed" (widget d'identite) :
-  il est autorise par 'unsafe-hashes' et par le hachage de la valeur.
+* Netlify injecte un attribut style="position:fixed" (widget d'identite) sur les
+  apercus de deploiement uniquement : il est autorise par 'unsafe-hashes' et par
+  le hachage de la valeur. La production ne recoit pas ce widget et ne contient
+  aucun attribut style : 'unsafe-hashes' y serait inutile et y ouvrirait une
+  fenetre pour les styles en ligne. Les deux contextes sont donc controles
+  separement.
 """
 import base64
 import hashlib
@@ -33,6 +37,7 @@ STYLE_RE = re.compile(r"<style[^>]*>(.*?)</style>", re.S)
 NOSCRIPT_RE = re.compile(r"<noscript[^>]*>.*?</noscript>", re.S)
 CSP_RE = re.compile(r'Content-Security-Policy:\s*(.+)')
 DIRECTIVE_RE = re.compile(r"([a-z-]+)\s+([^;]+)")
+STYLE_ATTR_RE = re.compile(r'\sstyle\s*=\s*"[^"]*"')
 NETLIFY_STYLE_ATTRIBUTE = "position:fixed"
 
 
@@ -55,6 +60,17 @@ def inline_hashes(build_dir: Path, pattern: re.Pattern) -> set[str]:
     return found
 
 
+def inline_style_attributes(build_dir: Path) -> set[str]:
+    """Attributs style en ligne du HTML genere (hors noscript)."""
+    found: set[str] = set()
+    for page in build_dir.rglob("*.html"):
+        html = page.read_text(encoding="utf-8", errors="replace")
+        html = NOSCRIPT_RE.sub("", html)
+        for match in STYLE_ATTR_RE.finditer(html):
+            found.add(match.group(0))
+    return found
+
+
 def csp_directives(csp: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for name, value in DIRECTIVE_RE.findall(csp):
@@ -74,7 +90,8 @@ def csp_of(path: Path) -> str:
     return ""
 
 
-def controler(contexte: str, csp: str, scripts: set[str], styles: set[str]) -> bool:
+def controler(contexte: str, csp: str, scripts: set[str], styles: set[str],
+               styles_inline: set[str]) -> bool:
     directives = csp_directives(csp)
     script_allowed = listed_hashes(directives.get("script-src", ""))
     style_allowed = listed_hashes(directives.get("style-src", ""))
@@ -102,13 +119,40 @@ def controler(contexte: str, csp: str, scripts: set[str], styles: set[str]) -> b
             print("   a ajouter dans style-src : sha256-" + h)
 
     netlify_hash = digest(NETLIFY_STYLE_ATTRIBUTE)
-    if "unsafe-hashes" not in style_src or netlify_hash not in style_allowed:
-        ok = False
-        print(
-            "ECHEC [%s] - l'attribut style injecte par Netlify (position:fixed) n'est "
-            "plus couvert : ajouter 'unsafe-hashes' et sha256-%s dans style-src"
-            % (contexte, netlify_hash)
-        )
+    if contexte == "apercu":
+        # Apercu : le widget d identite de Netlify injecte un attribut style,
+        # il doit rester autorise explicitement, sinon chaque page signale une
+        # violation CSP en console.
+        if "unsafe-hashes" not in style_src or netlify_hash not in style_allowed:
+            ok = False
+            print(
+                "ECHEC [%s] - l'attribut style injecte par Netlify (position:fixed) n'est "
+                "plus couvert : ajouter 'unsafe-hashes' et sha256-%s dans style-src"
+                % (contexte, netlify_hash)
+            )
+    else:
+        # Production : pas de widget Netlify et aucun attribut style dans le HTML.
+        # 'unsafe-hashes' y ouvrirait une fenetre inutile pour les styles en ligne.
+        if "unsafe-hashes" in style_src:
+            ok = False
+            print(
+                "ECHEC [%s] - 'unsafe-hashes' est autorise dans style-src alors que la "
+                "production ne contient aucun attribut style : le retirer, sauf si le "
+                "widget d identite de Netlify est active sur ce site." % contexte
+            )
+        if netlify_hash in style_allowed:
+            ok = False
+            print(
+                "ECHEC [%s] - le hachage sha256-%s ne correspond a aucun style inline "
+                "en production : le retirer de style-src." % (contexte, netlify_hash)
+            )
+        if styles_inline:
+            ok = False
+            print(
+                "ECHEC [%s] - %d attribut(s) style en ligne dans le HTML genere : "
+                "ils seraient bloques par style-src sans 'unsafe-hashes'."
+                % (contexte, len(styles_inline))
+            )
 
     if ok:
         print(
@@ -138,6 +182,7 @@ def main() -> int:
 
     scripts = inline_hashes(build_dir, SCRIPT_RE)
     styles = inline_hashes(build_dir, STYLE_RE)
+    styles_inline = inline_style_attributes(build_dir)
 
     ok = True
     for path in fichiers:
@@ -146,7 +191,8 @@ def main() -> int:
             print("ECHEC [%s] - aucune directive Content-Security-Policy trouvee." % path.name)
             ok = False
             continue
-        ok = controler(path.name.replace("_headers-", ""), csp, scripts, styles) and ok
+        ok = controler(path.name.replace("_headers-", ""), csp, scripts, styles,
+                       styles_inline) and ok
     return 0 if ok else 1
 
 
