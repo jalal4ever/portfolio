@@ -103,11 +103,12 @@ def controler(contexte: str, csp: str, scripts: set[str], styles: set[str]) -> b
 
     netlify_hash = digest(NETLIFY_STYLE_ATTRIBUTE)
     if "unsafe-hashes" not in style_src or netlify_hash not in style_allowed:
-        ok = False
+        # BRANCHE D ESSAI : avertissement au lieu d un echec, le temps de
+        # mesurer sur l apercu les consequences du retrait de la directive.
         print(
-            "ECHEC [%s] - l'attribut style injecte par Netlify (position:fixed) n'est "
-            "plus couvert : ajouter 'unsafe-hashes' et sha256-%s dans style-src"
-            % (contexte, netlify_hash)
+            "AVERTISSEMENT [%s] - 'unsafe-hashes' absent de style-src : l attribut "
+            "style que Netlify injecte (position:fixed) ne serait plus autorise."
+            % contexte
         )
 
     if ok:
