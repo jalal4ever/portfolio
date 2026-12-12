@@ -17,7 +17,7 @@
 {{- range site.RegularPages -}}
     {{- if and (not .Params.searchHidden) (ne .Layout `archives`) (ne .Layout `search`) }}
         {{- $tags := .Params.etiquettes | default (.Params.tags | default (slice)) -}}
-        {{- $keywords := .Params.keywords | default (slice) -}}
+        {{- $keywords := .Keywords | default (slice) -}}
         {{- $index = $index | append (dict "title" .Title "section" .Section "tags" $tags "keywords" $keywords "description" .Description "permalink" .Permalink "summary" .Summary "content" .Plain) -}}
     {{- end -}}
 {{- end -}}

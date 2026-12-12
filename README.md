@@ -7,7 +7,7 @@ Publié sur **https://portfolio.elharda.com** via **Netlify** (build automatique
 
 | Element | Choix |
 |---|---|
-| Generateur | **Hugo 0.171.1** (version figee dans `netlify.toml`) |
+| Generateur | **Hugo 0.172.1** (version figee dans `netlify.toml`) |
 | Theme | **PaperMod** (sous-module Git, commit `1181196`) |
 | Hebergement | Netlify (CDN, TLS, en-tetes de securite) |
 | Contenu | Markdown (dossier `content/`) |
@@ -17,7 +17,7 @@ Aucune dependance npm, aucun traceur, aucun script externe : le site ne contacte
 
 ## Pre-requis
 
-Hugo **0.171.1** ou superieur (version minimale requise par PaperMod master : 0.158.0).
+Hugo **0.172.1** ou superieur (version minimale requise par PaperMod master : 0.158.0).
 
 ```bash
 hugo --gc --minify        # genere le site dans public/
@@ -28,7 +28,10 @@ hugo server               # apercu local sur http://localhost:1313
 
 Netlify lit `netlify.toml` : commande `hugo --gc --minify`, dossier publie `public/`.
 La version de Hugo est imposee par `HUGO_VERSION` : **ne pas la modifier sans
-rejouer le test de build et la regeneration de la CSP** (ci-dessous).
+rejouer le test de build, la regeneration de la CSP et la comparaison des empreintes
+avec la reference** (ci-dessous). Les versions 0.171.1 a 0.172.1 corrigent
+CVE-2026-50135 et CVE-2026-89258 ; 0.171.2 durcit en plus les montages de modules
+symlinkes.
 
 ## Structure
 
