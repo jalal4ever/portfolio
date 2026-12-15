@@ -1,5 +1,5 @@
 ---
-title: "Projets"
+title: "Projets d'infrastructure et de support IT"
 description: "Projets de migration et d'automatisation des postes de travail, des identités et des infrastructures de groupe, conduits dans le cadre de mes postes."
 ---
 
