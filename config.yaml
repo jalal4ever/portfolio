@@ -61,6 +61,21 @@ params:
     imageWidth: 240
     imageHeight: 240
 
+  # Domaines d'expertise : la rangee d etiquettes cles sous l accroche et
+  # la liste knowsAbout du JSON-LD de l accueil. Les six libelles sont
+  # repris mot pour mot, dans cet ordre.
+  expertise:
+    - "Exploitation et MCO"
+    - "Infrastructure hybride"
+    - "Identités et sécurité des accès"
+    - "Modern Workplace et Intune"
+    - "Automatisation Python et Ansible"
+    - "Management d'équipe"
+
+  # Localisation affichee sous le nom, a la place de la ligne de meme sens
+  # qui etait dans la console.
+  localisation: "Basé en Haute-Savoie (74)"
+
   # List View
   hideDescriptionInList: false
 

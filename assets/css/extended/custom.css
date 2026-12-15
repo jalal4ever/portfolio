@@ -855,7 +855,15 @@ code, kbd, pre, samp {
 .hero__name {
     font-size: clamp(2.5rem, 6vw, 3.5rem);
     line-height: 1.04;
-    margin: 0 0 var(--space-12);
+    margin: 0 0 var(--space-4);
+}
+
+/* Localisation : une ligne en texte secondaire sous le nom. */
+.hero__place {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    margin: 0 0 var(--space-16);
 }
 
 /* Accroche : une seule phrase-souris, lisible jusqu'a 60 caracteres. */
@@ -873,6 +881,29 @@ code, kbd, pre, samp {
     color: var(--muted);
     max-width: var(--measure-wide);
     margin: 0 0 var(--space-24);
+}
+
+/* --- Accueil : domaines d expertise --------------------------------------- */
+
+/* Six etiquettes cles sous l accroche : elles disent en un regard les
+   domaines que les recruteurs cherchent. La rangee se replie proprement
+   sur telephone. */
+.expertises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0 0 var(--space-24);
+    padding: 0;
+}
+
+/* Sous 480 px, les etiquettes sont un peu plus compactes : la rangee tient
+   alors sur trois lignes au plus a 390 px. */
+@media screen and (max-width: 480px) {
+    .expertises .chip {
+        font-size: 0.75rem;
+        padding: 0 var(--space-8);
+    }
 }
 
 /* --- Accueil : bandeau de chiffres et certifications -------------------- */

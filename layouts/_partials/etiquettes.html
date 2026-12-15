@@ -7,7 +7,9 @@
        - max      : nombre maximum d etiquettes affichees (0 = toutes) ;
        - tag      : balise qui enveloppe chaque etiquette ("" par defaut :
                     l etiquette est portee par le span.chip ; "li" pour
-                    une liste ul).
+                    une liste ul) ;
+       - key       : booleen, vrai si toutes les etiquettes sont cles
+                    (variante accentuee), quelle que soit leur position.
 
        Regle d emphase : les deux premieres etiquettes d une liste sont des
        etiquettes cles (variante accentuee), les suivantes sont standards.
@@ -16,12 +18,13 @@
 {{- $standard := .standard | default false -}}
 {{- $max := .max | default 0 -}}
 {{- $tag := .tag | default "" -}}
+{{- $key := .key | default false -}}
 {{- if gt $max 0 -}}
     {{- $labels = first $max $labels -}}
 {{- end -}}
 {{- range $i, $label := $labels }}
     {{- $classes := "chip" }}
-    {{- if and (not $standard) (lt $i 2) }}{{ $classes = "chip chip--key" }}{{ end }}
+    {{- if or $key (and (not $standard) (lt $i 2)) }}{{ $classes = "chip chip--key" }}{{ end }}
     {{- if eq $tag "li" }}
     <li><span class="{{ $classes }}">{{ $label }}</span></li>
     {{- else }}
