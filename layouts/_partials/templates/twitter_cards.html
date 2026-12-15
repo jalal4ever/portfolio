@@ -5,11 +5,15 @@
   <meta name="twitter:card" content="summary">
 {{- end }}
 
-{{- with or .Title site.Title site.Params.title | plainify }}
+{{- $twTitle := or .Title site.Title site.Params.title | plainify -}}
+{{- if .IsHome }}{{ $twTitle = site.Params.homeTitle }}{{ end }}
+{{- with $twTitle }}
   <meta name="twitter:title" content="{{ . }}">
 {{- end }}
 
-{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
+{{- $twDesc := or .Description .Summary site.Params.description | plainify | htmlUnescape -}}
+{{- if .IsHome }}{{ $twDesc = site.Params.homeDescription }}{{ end }}
+{{- with $twDesc }}
   <meta name="twitter:description" content="{{ trim . "\n\r\t " }}">
 {{- end }}
 

@@ -1,9 +1,10 @@
 # Section Competences de l'accueil.
 #
-# Six domaines, dans l'ordre d'affichage. Chaque domaine porte un intitule
-# court et la liste de ses etiquettes ; les deux premieres etiquettes de
-# chaque domaine sont des etiquettes cles (variante accentuee), les
-# suivantes sont standards.
+# Six domaines, dans l'ordre d'affichage : ce que les recruteurs cherchent
+# d'abord passe devant. Chaque domaine porte un intitule court et la
+# liste de ses etiquettes ; les deux premieres etiquettes de chaque
+# domaine sont des etiquettes cles (variante accentuee), les suivantes
+# sont standards.
 #
 # Textes repris mot pour mot du CV public : aucune reformulation, aucun
 # ajout, aucune suppression.
@@ -17,22 +18,6 @@ domaines:
       - "Zabbix"
       - "Grafana"
       - "Patch management"
-  - titre: "Modern Workplace"
-    etiquettes:
-      - "Microsoft Intune"
-      - "Apple Business Manager"
-      - "Ivanti Endpoint Manager"
-      - "SCCM"
-      - "Packaging Windows et macOS"
-      - "Microsoft 365"
-  - titre: "Identités et accès"
-    etiquettes:
-      - "Active Directory"
-      - "Microsoft Entra ID hybride"
-      - "MFA"
-      - "Accès conditionnel"
-      - "PKI"
-      - "Apache Guacamole"
   - titre: "Infrastructure"
     etiquettes:
       - "Windows Server"
@@ -42,6 +27,22 @@ domaines:
       - "VMware"
       - "Azure"
       - "Veeam"
+  - titre: "Identités et accès"
+    etiquettes:
+      - "Active Directory"
+      - "Microsoft Entra ID hybride"
+      - "MFA"
+      - "Accès conditionnel"
+      - "PKI"
+      - "Apache Guacamole"
+  - titre: "Modern Workplace"
+    etiquettes:
+      - "Microsoft Intune"
+      - "Apple Business Manager"
+      - "Ivanti Endpoint Manager"
+      - "SCCM"
+      - "Packaging Windows et macOS"
+      - "Microsoft 365"
   - titre: "Industrialisation"
     etiquettes:
       - "Python"

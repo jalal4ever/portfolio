@@ -1,4 +1,6 @@
 # Repères de l'accueil : bandeau de chiffres et certifications.
+# Le chiffre « 95 Mac migrés vers Intune » a quitté le bandeau : il reste
+# dans la fiche du projet de migration Jamf vers Intune.
 # Textes repris mot pour mot ; aucune modification de ces libellés.
 # Le préfixe éventuel accompagne le chiffre (par exemple « environ »).
 chiffres:
@@ -9,11 +11,18 @@ chiffres:
   - valeur: "400"
     prefixe: "environ"
     libelle: "terminaux gérés"
-  - valeur: "95"
-    libelle: "Mac migrés vers Intune"
+  - valeur: "150"
+    prefixe: "environ"
+    libelle: "serveurs et appliances"
 
 # Certifications affichées sous le bandeau, en étiquettes standards.
 certifications:
   - "Microsoft 365 Certified: Enterprise Administrator Expert"
   - "Ivanti Certified Administrator"
   - "VAE en cours, niveau 7"
+
+# Certifications obtenues, pour le JSON-LD de l'accueil. La VAE en cours
+# n'en fait pas partie : elle n'est pas encore obtenue.
+certifications_obtenues:
+  - "Microsoft 365 Certified: Enterprise Administrator Expert"
+  - "Ivanti Certified Administrator"

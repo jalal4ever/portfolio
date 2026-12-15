@@ -754,6 +754,29 @@ code, kbd, pre, samp {
     border-color: var(--signal-active);
 }
 
+/* Variante discrete : le lien LinkedIn du haut de page reste un lien
+   secondaire, sans cadre. La cible tactile et le focus restent ceux du
+   composant .btn. */
+.btn--discret {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+}
+
+.btn--discret:hover {
+    background: transparent;
+    color: var(--signal);
+    border-color: transparent;
+}
+
+.btn--discret:active {
+    background: var(--signal-wash);
+    color: var(--signal-hover);
+    border-color: transparent;
+}
+
 /* --- Composant etiquettes ------------------------------------------------
    Un seul composant, deux variantes, utilise partout : frise du parcours,
    fiches d experience, cartes et fiches de projet, section Competences.
@@ -855,7 +878,16 @@ code, kbd, pre, samp {
 .hero__name {
     font-size: clamp(2.5rem, 6vw, 3.5rem);
     line-height: 1.04;
-    margin: 0 0 var(--space-12);
+    margin: 0 0 var(--space-4);
+}
+
+/* Localisation : une ligne en texte secondaire sous le nom. Le corps de
+   texte ne descend pas sous 16 px, le ton secondaire vient de la couleur. */
+.hero__place {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0 0 var(--space-16);
 }
 
 /* Accroche : une seule phrase-souris, lisible jusqu'a 60 caracteres. */
@@ -873,6 +905,52 @@ code, kbd, pre, samp {
     color: var(--muted);
     max-width: var(--measure-wide);
     margin: 0 0 var(--space-24);
+}
+
+/* Les boutons du haut de page se placent entre les domaines et la
+   phrase secondaire : le bouton de contact reste visible sans defiler. */
+.hero .cta {
+    margin: 0 0 var(--space-24);
+}
+
+/* --- Accueil : domaines d expertise --------------------------------------- */
+
+/* Six etiquettes cles sous l accroche : elles disent en un regard les
+   domaines que les recruteurs cherchent. La rangee se replie proprement
+   sur telephone. */
+.expertises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    list-style: none;
+    margin: 0 0 var(--space-24);
+    padding: 0;
+}
+
+/* Sous 480 px : deux colonnes, donc trois lignes au plus a 390 px. Le
+   texte d une etiquette peut se replier sur deux lignes, la hauteur de
+   la rangee reste bornee et la lecture reste immediate. */
+@media screen and (max-width: 480px) {
+    .expertises {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8);
+    }
+
+    .expertises li {
+        min-width: 0;
+    }
+
+    .expertises .chip {
+        width: 100%;
+        height: auto;
+        min-height: var(--size-chip);
+        padding: var(--space-4) var(--space-8);
+        font-size: 0.75rem;
+        line-height: 1.25;
+        white-space: normal;
+        text-align: center;
+    }
 }
 
 /* --- Accueil : bandeau de chiffres et certifications -------------------- */
@@ -916,7 +994,7 @@ code, kbd, pre, samp {
     font-weight: 400;
     font-size: 0.875rem;
     color: var(--muted);
-    margin-right: 0.25em;
+    margin-right: 0.4em;
 }
 
 .chiffres__libelle {

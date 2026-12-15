@@ -22,9 +22,9 @@
     {{- if fileExists $cvStatic -}}
         {{- $cvBytes := len (readFile $cvStatic) -}}
         {{- if ge $cvBytes 1024 -}}
-            {{- $cvSize = printf " · %d Ko" (int (math.Round (div (float $cvBytes) 1024.0))) -}}
+            {{- $cvSize = printf ", %d Ko" (int (math.Round (div (float $cvBytes) 1024.0))) -}}
         {{- else -}}
-            {{- $cvSize = printf " · %d o" $cvBytes -}}
+            {{- $cvSize = printf ", %d o" $cvBytes -}}
         {{- end -}}
     {{- end -}}
 {{- end -}}
@@ -36,9 +36,28 @@
     <p class="hero__role">Responsable Support &amp; Infrastructure IT</p>
     <div class="hero__id">
         <h1 class="hero__name" id="hero-name">Jalal EL HARDA</h1>
+        {{- /* Localisation : une ligne en texte secondaire sous le nom. */ -}}
+        <p class="hero__place">{{ site.Params.localisation }}</p>
     </div>
     <div class="hero__body">
         <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent de plusieurs domaines d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
+        {{- /* Domaines d expertise : six etiquettes cles sous l accroche.
+               Elles disent ce que le recruteur cherche en premier. */ -}}
+        <ul class="expertises" aria-label="Domaines d'expertise">
+            {{ partial "etiquettes.html" (dict "labels" site.Params.expertise "standard" false "key" true "tag" "li") }}
+        </ul>
+        {{- /* Appels a l action : les trois boutons arrivent avant les
+               chiffres pour que le bouton de contact soit visible sans
+               defiler. */ -}}
+        <ul class="cta">
+            <li><a class="btn" href="mailto:{{ $email }}">Me contacter</a></li>
+            {{- with $cv }}
+            <li><a class="btn btn--ghost" href="{{ . }}" download>Télécharger le CV</a></li>
+            {{- end }}
+            <li><a class="btn btn--ghost btn--discret" href="{{ $linkedin }}" rel="noopener">LinkedIn</a></li>
+        </ul>
+        {{- /* Phrase secondaire : elle passe apres les boutons, elle ne
+               porte pas l information principale. */ -}}
         <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
         {{- /* Bandeau de chiffres : quatre reperes sous l accroche. Le chiffre
                est en IBM Plex Sans 600, le libelle en texte secondaire.
@@ -56,12 +75,6 @@
                bandeau de chiffres. */ -}}
         <ul class="certifications" aria-label="Certifications">
             {{ partial "etiquettes.html" (dict "labels" hugo.Data.accueil.certifications "standard" true "tag" "li") }}
-        </ul>
-        <ul class="cta">
-            <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
-            {{- with $cv }}
-            <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
-            {{- end }}
         </ul>
     </div>
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
@@ -127,11 +140,7 @@
         </div>
         <div class="console__row">
             <dt class="console__key">chantiers</dt>
-            <dd class="console__val">refonte de la supervision, migration Paragon, int&eacute;gration RoboPack</dd>
-        </div>
-        <div class="console__row">
-            <dt class="console__key">bas&eacute; en</dt>
-            <dd class="console__val">Haute-Savoie (74)</dd>
+            <dd class="console__val">refonte de la supervision, industrialisation du patch management des serveurs</dd>
         </div>
     </dl>
 </section>
@@ -212,7 +221,7 @@
         <p class="contact__text">Pour &eacute;changer sur un poste ou un projet d'infrastructure, &eacute;crivez-moi.</p>
         <ul class="cta">
             <li><a class="btn" href="mailto:{{ $email }}">{{ $email }}</a></li>
-            <li><a class="btn btn--ghost" href="{{ $linkedin }}">LinkedIn</a></li>
+            <li><a class="btn btn--ghost" href="{{ $linkedin }}" rel="noopener">Profil LinkedIn</a></li>
             {{- with $cv }}
             <li><a class="btn btn--ghost" href="{{ . }}" download>{{ $cvLabel }}{{ $cvSize }}</a></li>
             {{- end }}
