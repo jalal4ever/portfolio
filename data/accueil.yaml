@@ -20,3 +20,9 @@ certifications:
   - "Microsoft 365 Certified: Enterprise Administrator Expert"
   - "Ivanti Certified Administrator"
   - "VAE en cours, niveau 7"
+
+# Certifications obtenues, pour le JSON-LD de l'accueil. La VAE en cours
+# n'en fait pas partie : elle n'est pas encore obtenue.
+certifications_obtenues:
+  - "Microsoft 365 Certified: Enterprise Administrator Expert"
+  - "Ivanti Certified Administrator"

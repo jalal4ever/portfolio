@@ -1,23 +1,26 @@
 {{ if .IsHome }}
+{{- /* JSON-LD de l'accueil : une personne. Toutes les valeurs viennent
+       des donnees du site : titre de l'accueil, description, six
+       domaines d'expertise, certifications obtenues, profil LinkedIn.
+       La localisation est annoncee au niveau de la region, sans
+       adresse precise. */ -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "{{- ( site.Params.schema.publisherType | default "Organization") | title -}}",
+  "@type": "Person",
   "name": {{ site.Title }},
+  "jobTitle": "Responsable Support & Infrastructure IT",
   "url": {{ site.Home.Permalink }},
-  "description": {{ site.Params.description | plainify | truncate 180 }},
-  {{- if (eq site.Params.schema.publisherType "Person") }}
+  "description": {{ site.Params.homeDescription }},
   "image": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
-  {{- else }}
-  "logo": {{ site.Params.assets.favicon | default "favicon.ico" | absURL }},
-  {{- end }}
-  "sameAs": [
-    {{- if site.Params.schema.sameAs }}
-      {{ range $i, $e := site.Params.schema.sameAs }}{{ if $i }}, {{ end }}{{ trim $e " " }}{{ end }}
-    {{- else}}
-      {{ range $i, $e := site.Params.SocialIcons }}{{ if $i }}, {{ end }}{{ trim $e.url " " | safeURL }}{{ end }}
-    {{- end}}
-  ]
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "Haute-Savoie",
+    "addressCountry": "FR"
+  },
+  "knowsAbout": [{{ range $i, $e := site.Params.expertise }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}],
+  "sameAs": ["https://www.linkedin.com/in/jalalelharda"],
+  "hasCredential": [{{ range $i, $e := hugo.Data.accueil.certifications_obtenues }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}]
 }
 </script>
 {{- else if (or .IsPage .IsSection) }}

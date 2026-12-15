@@ -45,6 +45,13 @@ params:
   # twitter:image quand la page n'a pas d'image propre.
   ogImage: "/og/accueil.png"
 
+  # Titre et description de l'accueil (referencement). Le titre tient en
+  # 60 caracteres : il garde le nom, le metier et la region. La
+  # description tient en 155 caracteres : elle ne cite que des elements
+  # deja publies sur le site.
+  homeTitle: "Jalal EL HARDA, Support & Infrastructure IT en Haute-Savoie"
+  homeDescription: "18 ans d'IT dont 12 en infrastructure, exploitation, infrastructure hybride, identités et accès, Intune, automatisation, management d'équipe, Haute-Savoie."
+
   # Description utilisee pour la balise meta description, le JSON-LD et
   # le partage social (audit phase 0).
   description: "18 ans d'expérience IT, dont 12 dans l'infrastructure. J'encadre l'équipe support d'un groupement mutualiste et je suis référent de plusieurs domaines."
