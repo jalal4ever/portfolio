@@ -881,10 +881,11 @@ code, kbd, pre, samp {
     margin: 0 0 var(--space-4);
 }
 
-/* Localisation : une ligne en texte secondaire sous le nom. */
+/* Localisation : une ligne en texte secondaire sous le nom. Le corps de
+   texte ne descend pas sous 16 px, le ton secondaire vient de la couleur. */
 .hero__place {
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: 1rem;
     line-height: 1.4;
     margin: 0 0 var(--space-16);
 }
