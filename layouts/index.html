@@ -41,13 +41,24 @@
     </div>
     <div class="hero__body">
         <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent de plusieurs domaines d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
-        <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
-        {{- /* Domaines d expertise : six etiquettes cles sous l accroche,
-               avant le bandeau de chiffres. Elles disent ce que le
-               recruteur cherche en premier. */ -}}
+        {{- /* Domaines d expertise : six etiquettes cles sous l accroche.
+               Elles disent ce que le recruteur cherche en premier. */ -}}
         <ul class="expertises" aria-label="Domaines d'expertise">
             {{ partial "etiquettes.html" (dict "labels" site.Params.expertise "standard" false "key" true "tag" "li") }}
         </ul>
+        {{- /* Appels a l action : les trois boutons arrivent avant les
+               chiffres pour que le bouton de contact soit visible sans
+               defiler. */ -}}
+        <ul class="cta">
+            <li><a class="btn" href="mailto:{{ $email }}">Me contacter</a></li>
+            {{- with $cv }}
+            <li><a class="btn btn--ghost" href="{{ . }}" download>Télécharger le CV</a></li>
+            {{- end }}
+            <li><a class="btn btn--ghost btn--discret" href="{{ $linkedin }}" rel="noopener">LinkedIn</a></li>
+        </ul>
+        {{- /* Phrase secondaire : elle passe apres les boutons, elle ne
+               porte pas l information principale. */ -}}
+        <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
         {{- /* Bandeau de chiffres : quatre reperes sous l accroche. Le chiffre
                est en IBM Plex Sans 600, le libelle en texte secondaire.
                Aucun fond, aucun filet lourd : la grille et l espacement
@@ -64,13 +75,6 @@
                bandeau de chiffres. */ -}}
         <ul class="certifications" aria-label="Certifications">
             {{ partial "etiquettes.html" (dict "labels" hugo.Data.accueil.certifications "standard" true "tag" "li") }}
-        </ul>
-        <ul class="cta">
-            <li><a class="btn" href="mailto:{{ $email }}">Me contacter</a></li>
-            {{- with $cv }}
-            <li><a class="btn btn--ghost" href="{{ . }}" download>Télécharger le CV</a></li>
-            {{- end }}
-            <li><a class="btn btn--ghost btn--discret" href="{{ $linkedin }}" rel="noopener">LinkedIn</a></li>
         </ul>
     </div>
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}

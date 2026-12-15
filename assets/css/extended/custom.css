@@ -906,6 +906,12 @@ code, kbd, pre, samp {
     margin: 0 0 var(--space-24);
 }
 
+/* Les boutons du haut de page se placent entre les domaines et la
+   phrase secondaire : le bouton de contact reste visible sans defiler. */
+.hero .cta {
+    margin: 0 0 var(--space-24);
+}
+
 /* --- Accueil : domaines d expertise --------------------------------------- */
 
 /* Six etiquettes cles sous l accroche : elles disent en un regard les
@@ -920,12 +926,29 @@ code, kbd, pre, samp {
     padding: 0;
 }
 
-/* Sous 480 px, les etiquettes sont un peu plus compactes : la rangee tient
-   alors sur trois lignes au plus a 390 px. */
+/* Sous 480 px : deux colonnes, donc trois lignes au plus a 390 px. Le
+   texte d une etiquette peut se replier sur deux lignes, la hauteur de
+   la rangee reste bornee et la lecture reste immediate. */
 @media screen and (max-width: 480px) {
+    .expertises {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8);
+    }
+
+    .expertises li {
+        min-width: 0;
+    }
+
     .expertises .chip {
+        width: 100%;
+        height: auto;
+        min-height: var(--size-chip);
+        padding: var(--space-4) var(--space-8);
         font-size: 0.75rem;
-        padding: 0 var(--space-8);
+        line-height: 1.25;
+        white-space: normal;
+        text-align: center;
     }
 }
 
@@ -970,7 +993,7 @@ code, kbd, pre, samp {
     font-weight: 400;
     font-size: 0.875rem;
     color: var(--muted);
-    margin-right: 0.25em;
+    margin-right: 0.4em;
 }
 
 .chiffres__libelle {
