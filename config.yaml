@@ -49,7 +49,7 @@ params:
   # 60 caracteres : il garde le nom, le metier et la region. La
   # description tient en 155 caracteres : elle ne cite que des elements
   # deja publies sur le site.
-  homeTitle: "Jalal EL HARDA, Support & Infrastructure IT en Haute-Savoie"
+  homeTitle: "Jalal EL HARDA, Responsable Infrastructure IT, Haute-Savoie"
   homeDescription: "18 ans d'IT dont 12 en infrastructure, exploitation, infrastructure hybride, identités et accès, Intune, automatisation, management d'équipe, Haute-Savoie."
 
   # Description utilisee pour la balise meta description, le JSON-LD et
