@@ -18,6 +18,9 @@ Pour chaque page publiee, l'outil controle :
 * un menu mobile qui s'ouvre et se ferme sans chevauchement ;
 * la **continuité du rail** de la frise : le filet relie chaque point au suivant ;
 * l'absence de **filet dans les points** de la frise (marge de 4 px) ;
+* la **colonne de lecture** des fiches : chaque bloc de texte a les memes
+  bords gauche et droit que la couverture, ou que la colonne elle-meme sur
+  les fiches d'experience, qui n'ont pas de couverture ;
 * l'etat de la **console d'accueil** : commande, deux lignes, separateurs,
   absence de lien, absence de doublon avec le reste de la page, alignement
   des libelles sur la premiere ligne de leur valeur et retrait suspendu.
@@ -438,10 +441,14 @@ JS_CONTROLES = r"""
 
 
   // 10. Colonne de lecture : chaque bloc de texte a exactement les memes
-  //     bords gauche et droit que la couverture (tolerance 1 px).
-  const couverture = document.querySelector('.article .entry-cover');
-  if (couverture) {
-    const rc = rect(couverture);
+  //     bords gauche et droit que la couverture (tolerance 1 px). Les
+  //     fiches d experience n'ont pas de couverture : elles sont verifiees
+  //     contre la colonne de lecture elle-meme, qui porte la meme largeur.
+  const article = document.querySelector('.article');
+  if (article) {
+    const couverture = article.querySelector('.entry-cover');
+    const reference = couverture || article;
+    const rc = rect(reference);
     const cibles = [
       '.article__title', '.article__org', '.article__desc', '.article__meta',
       '.article__content p', '.article__content h2', '.article__content h3',
@@ -457,7 +464,7 @@ JS_CONTROLES = r"""
       if (gauche > 1 || droite > 1) {
         anomalies.push({
           type: 'colonne-lecture',
-          detail: 'bord gauche a ' + Math.round(gauche) + ' px et bord droit a ' + Math.round(droite) + ' px de la couverture (tolerance 1 px)',
+          detail: 'bord gauche a ' + Math.round(gauche) + ' px et bord droit a ' + Math.round(droite) + ' px de ' + (couverture ? 'la couverture' : 'la colonne de lecture') + ' (tolerance 1 px)',
           element: chemin(el),
           texte: texte(el)
         });
