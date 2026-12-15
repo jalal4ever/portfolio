@@ -754,6 +754,29 @@ code, kbd, pre, samp {
     border-color: var(--signal-active);
 }
 
+/* Variante discrete : le lien LinkedIn du haut de page reste un lien
+   secondaire, sans cadre. La cible tactile et le focus restent ceux du
+   composant .btn. */
+.btn--discret {
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+}
+
+.btn--discret:hover {
+    background: transparent;
+    color: var(--signal);
+    border-color: transparent;
+}
+
+.btn--discret:active {
+    background: var(--signal-wash);
+    color: var(--signal-hover);
+    border-color: transparent;
+}
+
 /* --- Composant etiquettes ------------------------------------------------
    Un seul composant, deux variantes, utilise partout : frise du parcours,
    fiches d experience, cartes et fiches de projet, section Competences.
