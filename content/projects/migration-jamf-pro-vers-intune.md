@@ -29,7 +29,7 @@ J'ai fait le packaging des applications macOS et défini les stratégies nécess
 
 ## Planifier la migration avec les services et le support
 
-J'ai planifié la migration avec les services concernés et organisé l'équipe support pour qu'elle réalise l'enrôlement et le suivi des postes dans le calendrier prévu.
+J'ai planifié la migration avec les services concernés et organisé l'équipe support pour qu'elle réalise l'enrôlement et le suivi des postes.
 
 ## Harmoniser les postes Windows, macOS et iOS
 
@@ -39,7 +39,7 @@ L'[automatisation du cycle de vie des identités](/projects/interface-gestion-ut
 
 ## Une migration portée par la politique d'optimisation
 
-Le projet s'est inscrit dans une politique d'optimisation. Le regroupement des postes Windows et macOS dans un seul outil complète cette logique.
+Le projet s'est inscrit dans une politique d'optimisation, avec le regroupement des postes Windows et macOS dans un seul outil.
 
 ## Technologies
 
