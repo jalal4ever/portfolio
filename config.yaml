@@ -45,16 +45,16 @@ params:
   # twitter:image quand la page n'a pas d'image propre.
   ogImage: "/og/accueil.png"
 
-  # Titre et description de l'accueil (referencement). Le titre garde le
-  # nom, le metier et la region : il fait 69 caracteres, au-dela des
-  # 60 caracteres retenus pour les fiches projets. La description tient en
-  # 155 caracteres : elle ne cite que des elements deja publies sur le site.
-  homeTitle: "Jalal EL HARDA, Responsable Support & Infrastructure IT, Haute-Savoie"
-  homeDescription: "18 ans d'IT dont 12 en infrastructure, référent identités, poste de travail, standards systèmes, bastion d'accès, supervision, Groupe Entis, Haute-Savoie."
+  # Titre et description de l'accueil (referencement). Le titre tient en
+  # 60 caracteres : il garde le nom, le metier et la region. La
+  # description tient en 155 caracteres : elle ne cite que des elements
+  # deja publies sur le site.
+  homeTitle: "Jalal EL HARDA, Responsable Infrastructure IT, Haute-Savoie"
+  homeDescription: "18 ans d'IT dont 12 en infrastructure, exploitation, infrastructure hybride, identités et accès, Intune, automatisation, management d'équipe, Haute-Savoie."
 
   # Description utilisee pour la balise meta description, le JSON-LD et
   # le partage social (audit phase 0).
-  description: "18 ans d'expérience IT, dont 12 dans l'infrastructure. J'encadre l'équipe support du Groupe Entis, un groupement qui fournit le système d'information de plusieurs mutuelles, et je suis référent de plusieurs domaines d'infrastructure."
+  description: "18 ans d'expérience IT, dont 12 dans l'infrastructure. J'encadre l'équipe support d'un groupement mutualiste et je suis référent de plusieurs domaines."
 
   # for enchanced SEO
   env: production
@@ -70,14 +70,14 @@ params:
 
   # Domaines d'expertise : la rangee d etiquettes cles sous l accroche et
   # la liste knowsAbout du JSON-LD de l accueil. Les six libelles sont
-  # les six domaines de reference, dans cet ordre.
+  # repris mot pour mot, dans cet ordre.
   expertise:
-    - "Identités et accès"
-    - "Poste de travail et terminaux"
-    - "Standards systèmes"
-    - "Services d'infrastructure"
-    - "Bastion d'accès distant"
-    - "Supervision"
+    - "Exploitation et MCO"
+    - "Infrastructure hybride"
+    - "Identités et sécurité des accès"
+    - "Modern Workplace et Intune"
+    - "Automatisation Python et Ansible"
+    - "Management d'équipe"
 
   # Localisation affichee sous le nom, a la place de la ligne de meme sens
   # qui etait dans la console.
