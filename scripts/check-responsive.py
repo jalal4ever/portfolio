@@ -38,6 +38,7 @@ Options :
     --limit N        limiter le nombre de pages analysees (0 = toutes)
     --no-shots       ne pas produire les planches de captures
     --quick          largeurs reduites (320, 390, 768, 1280), pour un passage rapide
+    --largeur W      n analyser que la largeur W (option repetable)
 """
 from __future__ import annotations
 
@@ -103,14 +104,20 @@ JS_CONTROLES = r"""
   const texte = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
 
   // 1. Debordement horizontal
-  const debordement = document.documentElement.scrollWidth - window.innerWidth;
+  // La largeur de reference est celle de la zone de mise en page, pas
+  // celle de la fenetre. Sous emulation mobile (largeurs inferieures a
+  // 415 px), window.innerWidth vaut la largeur de la fenetre simulee
+  // (375 px) alors que la zone de mise en page fait 320 px : comparer a
+  // innerWidth masquait un debordement reel de 55 px a 320 px.
+  const largeurRef = Math.min(document.documentElement.clientWidth, window.innerWidth);
+  const debordement = document.documentElement.scrollWidth - largeurRef;
   if (debordement > 1) {
     let pire = null;
     document.querySelectorAll('body *').forEach(el => {
       if (!visible(el)) return;
       const r = rect(el);
-      if (r.right > window.innerWidth + 1 || r.left < -1) {
-        const deb = r.right - window.innerWidth;
+      if (r.right > largeurRef + 1 || r.left < -1) {
+        const deb = r.right - largeurRef;
         if (!pire || deb > pire.deb) pire = {deb: deb, el: el};
       }
     });
@@ -654,6 +661,13 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--no-shots", action="store_true")
     parser.add_argument("--quick", action="store_true")
+    parser.add_argument(
+        "--largeur",
+        type=int,
+        action="append",
+        default=[],
+        help="largeur a analyser seule (a repeter) ; sans option, toutes les largeurs",
+    )
     args = parser.parse_args()
 
     racine = Path(args.racine)
@@ -680,6 +694,8 @@ def main() -> int:
         return 0
 
     largeurs = LARGEURS_QUICK if args.quick else LARGEURS
+    if args.largeur:
+        largeurs = [w for w in args.largeur if w in LARGEURS]
     httpd = servir(racine, args.port)
     base = "http://127.0.0.1:%d" % args.port
 

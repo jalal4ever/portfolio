@@ -807,6 +807,19 @@ code, kbd, pre, samp {
     cursor: default;
 }
 
+/* Sous 375 px : une etiquette plus longue que la largeur de l ecran
+   deborde de la page. Elle se replie alors sur deux lignes, la hauteur
+   suit le texte et l etiquette reste dans la largeur de l ecran.
+   Au-dela de 375 px, rien ne change. */
+@media screen and (max-width: 374px) {
+    .chip {
+        height: auto;
+        min-height: var(--size-chip);
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+
 /* Variante cle : fond teinte de l accent (12 % en theme clair, 18 % en
    theme sombre), texte en accent fonce en theme clair et en accent clair
    en theme sombre, sans filet. */
@@ -989,12 +1002,14 @@ code, kbd, pre, samp {
     white-space: nowrap;
 }
 
-/* Qualificatif eventuel (« environ ») : meme gris que les libelles. */
+/* Qualificatif eventuel (« environ ») : meme gris que les libelles.
+   L espace entre le qualificatif et la valeur est une espace insecable
+   porte par le HTML : la marge ne fait plus que l ajuster. */
 .chiffres__prefixe {
     font-weight: 400;
     font-size: 0.875rem;
     color: var(--muted);
-    margin-right: 0.4em;
+    margin-right: 0.15em;
 }
 
 .chiffres__libelle {

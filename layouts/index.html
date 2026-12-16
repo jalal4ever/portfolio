@@ -40,7 +40,7 @@
         <p class="hero__place">{{ site.Params.localisation }}</p>
     </div>
     <div class="hero__body">
-        <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support d'un groupement mutualiste et je suis r&eacute;f&eacute;rent de plusieurs domaines d'infrastructure. Je con&ccedil;ois des solutions, je les mets en production, je les industrialise et je les exploite.</p>
+        <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support du Groupe Entis, un groupement qui fournit le syst&egrave;me d'information de plusieurs mutuelles, et je suis r&eacute;f&eacute;rent de plusieurs domaines d'infrastructure.</p>
         {{- /* Domaines d expertise : six etiquettes cles sous l accroche.
                Elles disent ce que le recruteur cherche en premier. */ -}}
         <ul class="expertises" aria-label="Domaines d'expertise">
@@ -58,7 +58,7 @@
         </ul>
         {{- /* Phrase secondaire : elle passe apres les boutons, elle ne
                porte pas l information principale. */ -}}
-        <p class="hero__text">J'accompagne l'&eacute;volution et la s&eacute;curisation des syst&egrave;mes d'information par l'automatisation, la gouvernance et l'am&eacute;lioration continue.</p>
+        <p class="hero__text">Je reprends un existant, je le reconstruis puis je l'industrialise. Je conduis mes projets jusqu'en production, je les exploite ensuite et je transmets les comp&eacute;tences &agrave; l'&eacute;quipe.</p>
         {{- /* Bandeau de chiffres : quatre reperes sous l accroche. Le chiffre
                est en IBM Plex Sans 600, le libelle en texte secondaire.
                Aucun fond, aucun filet lourd : la grille et l espacement
@@ -66,7 +66,7 @@
         <ul class="chiffres" aria-label="Rep&egrave;res chiffr&eacute;s">
             {{- range hugo.Data.accueil.chiffres }}
             <li class="chiffres__item">
-                <p class="chiffres__valeur">{{ with .prefixe }}<span class="chiffres__prefixe">{{ . }}</span>{{ end }}{{ .valeur }}</p>
+                <p class="chiffres__valeur">{{ with .prefixe }}<span class="chiffres__prefixe">{{ . }}&nbsp;</span>{{ end }}{{ .valeur }}</p>
                 <p class="chiffres__libelle">{{ .libelle }}</p>
             </li>
             {{- end }}
