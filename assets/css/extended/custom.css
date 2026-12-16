@@ -989,12 +989,14 @@ code, kbd, pre, samp {
     white-space: nowrap;
 }
 
-/* Qualificatif eventuel (« environ ») : meme gris que les libelles. */
+/* Qualificatif eventuel (« environ ») : meme gris que les libelles.
+   L espace entre le qualificatif et la valeur est une espace insecable
+   porte par le HTML : la marge ne fait plus que l ajuster. */
 .chiffres__prefixe {
     font-weight: 400;
     font-size: 0.875rem;
     color: var(--muted);
-    margin-right: 0.4em;
+    margin-right: 0.15em;
 }
 
 .chiffres__libelle {
