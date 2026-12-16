@@ -14,7 +14,10 @@ etiquettes:
   - "Vagrant"
   - "Ansible"
 keywords: ["interface de création de machines virtuelles", "vCenter", "Vagrant", "provisionnement de machines virtuelles"]
-about: ["VMware vCenter", "PHP", "Vagrant", "Ansible", "PowerShell"]
+# Quatre etiquettes declarees au maximum, les memes que les etiquettes
+# affichees. Le contexte de cette fiche n'est pas confirme : on garde
+# les quatre technologies de la liste et rien d'autre.
+about: ["VMware vCenter", "PowerShell", "Vagrant", "Ansible"]
 showToc: false
 weight: 203
 ogImage: "/og/web-interface-vcenter.png"
