@@ -13,7 +13,7 @@ domaines:
   - titre: "Exploitation et support"
     etiquettes:
       - "MCO"
-      - "Support N1/N2"
+      - "Support N2/N3"
       - "Pilotage par indicateurs"
       - "Zabbix"
       - "Grafana"
