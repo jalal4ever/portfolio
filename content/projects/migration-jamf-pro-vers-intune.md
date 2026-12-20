@@ -17,7 +17,7 @@ cover:
     alt: "Couverture du projet de migration des macOS de Jamf Pro vers Microsoft Intune"
 ---
 
-La migration Jamf vers Intune a porté sur la flotte macOS du Groupe Entis, reprise progressivement par Microsoft Intune. J'ai pris l'initiative du projet et je l'ai piloté de la préparation de la plateforme à la mise en production, de novembre 2025 à mars 2026. 95 Mac ont été migrés et Jamf Pro est arrêté.
+La migration Jamf vers Intune a porté sur la flotte macOS du Groupe Entis, reprise progressivement par Microsoft Intune. J'ai pris l'initiative du projet et je l'ai piloté de la préparation de la plateforme à la mise en production, de novembre 2025 à mars 2026. 70 Mac ont été migrés et Jamf Pro est arrêté.
 
 ## Configurer Intune et Apple Business Manager pour les macOS
 

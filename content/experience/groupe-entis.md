@@ -53,7 +53,7 @@ weight: 300
 ## Responsable Support & Infrastructure IT
 {{< sous-titre "depuis janvier 2026, promotion interne" >}}
 
-Ce poste, obtenu par promotion interne, m'amène à piloter le support et à accompagner les projets d'évolution du système d'information. J'assure le management de proximité d'une équipe support de trois personnes, avec un pilotage par les indicateurs et des bilans trimestriels. Je siège également au comité d'architecture technique.
+Ce poste, obtenu par promotion interne, m'amène à piloter le support et à accompagner les projets d'évolution du système d'information. J'assure le management de proximité d'une équipe support de trois techniciens de niveaux 1 et 2, et j'y prends en charge l'expertise de niveaux 2 et 3, avec un pilotage par les indicateurs et des bilans trimestriels. Je siège également au comité d'architecture technique.
 
 Je suis référent désigné de plusieurs domaines.
 
@@ -70,7 +70,7 @@ Bastion d'accès distant, dont Nginx Proxy Manager, supervision et gestion des c
 ## Administrateur systèmes et réseaux
 {{< sous-titre "de février à décembre 2025" >}}
 
-Je rejoins Groupe Entis en février 2025 et j'administre les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, la gestion des accès et l'automatisation des opérations récurrentes. Je déploie ensuite et administre les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux. La migration depuis Jamf vers Microsoft Intune a porté sur 95 Mac, avec le recours à Apple Business Manager.
+Je rejoins Groupe Entis en février 2025 et j'administre les environnements Microsoft 365, Active Directory et Microsoft Entra ID, avec une attention particulière portée à la gouvernance des identités, la gestion des accès et l'automatisation des opérations récurrentes. Je déploie ensuite et administre les postes Windows et macOS via Microsoft Intune, dans une logique d'unification de la gestion des terminaux. La migration depuis Jamf vers Microsoft Intune a porté sur 70 Mac, avec le recours à Apple Business Manager.
 
 ## Industrialisation du parcours utilisateurs
 
