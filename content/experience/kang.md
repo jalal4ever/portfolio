@@ -27,4 +27,4 @@ weight: 303
 
 En tant que freelance chez Kang.fr, j'ai conçu et développé des sites et des applications web sur mesure pour des clients, de la définition du besoin à la mise en ligne, et assuré des actions de formation.
 
-Ma méthode repose sur une collaboration étroite avec les clients, la définition de concepts et de cahiers des charges personnalisés, et la recherche des fonctionnalités les plus pertinentes au regard des objectifs fixés.
+Avec chaque client, je construis un cahier des charges sur mesure, puis je retiens les fonctionnalités qui répondent à ses objectifs.

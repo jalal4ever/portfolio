@@ -31,8 +31,8 @@ De novembre 2019 à janvier 2025, j'ai exercé au sein de Sully Group (ESN), en 
 
 ## Poste de travail et systèmes
 
-J'ai conçu, déployé et maintenu les images système Microsoft Windows avec Ivanti Endpoint Manager. J'ai assuré la distribution des logiciels et la gestion des correctifs sur l'ensemble des postes et des serveurs de l'entreprise. J'ai supervisé les serveurs Windows et la plateforme de virtualisation VMware, et assuré la sauvegarde des machines virtuelles avec Veeam Backup & Replication, dans un contexte de résolution d'incidents complexes et de gestion de sauvegardes centralisées avec Arcserve.
+J'ai conçu, déployé et maintenu les images système Microsoft Windows avec Ivanti Endpoint Manager. J'ai assuré la distribution des logiciels et la gestion des correctifs sur l'ensemble des postes et des serveurs de l'entreprise. J'ai supervisé les serveurs Windows et la plateforme de virtualisation VMware, et assuré la sauvegarde des machines virtuelles avec Veeam Backup & Replication. La gestion des sauvegardes centralisées s'appuie sur Arcserve.
 
 ## Documentation et amélioration continue
 
-J'ai documenté les processus et procédures fonctionnels du système d'information, et contribué à l'amélioration continue de l'expérience des utilisateurs sur le périmètre de la mission.
+J'ai documenté les processus et procédures fonctionnels du système d'information, et contribué à améliorer l'expérience des utilisateurs sur le périmètre de la mission.

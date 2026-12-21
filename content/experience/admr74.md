@@ -33,7 +33,7 @@ Seul responsable informatique de la Fédération ADMR de Haute-Savoie, rattaché
 
 ## Administration des postes et des serveurs
 
-Je gérais les comptes, les droits et les GPO Active Directory pour environ 250 postes et clients légers. J'administrais environ 5 serveurs Windows (migrés vers Windows Server 2012) et 2 serveurs Linux (dont un sous Debian), et je supervisais la plateforme de virtualisation VMware. J'ai piloté le déploiement des applications métiers via SCCM et conçu l'image SCCM (image, packages, séquences de tâches) pour la migration de Windows 7 vers Windows 10. 103 postes ont été migrés en un an, l'exécution ayant été réalisée avec un prestataire et un alternant.
+Je gérais les comptes, les droits et les GPO Active Directory pour environ 250 postes et clients légers. J'administrais environ 5 serveurs Windows (migrés vers Windows Server 2012) et 2 serveurs Linux (dont un sous Debian), et je supervisais la plateforme de virtualisation VMware. J'ai piloté le déploiement des applications métiers via SCCM et conçu l'image SCCM (image, packages, séquences de tâches) pour la migration de Windows 7 vers Windows 10. J'ai fait migrer 103 postes en un an, avec un prestataire et un alternant.
 
 ## Messagerie et applications
 
@@ -45,11 +45,11 @@ Je gérais les sauvegardes centralisées de données pour 50 associations avec I
 
 ## Projets menés
 
-Migration Windows 10 avec SCCM. J'ai conçu l'image, les packages et les séquences de tâches, et piloté la migration de 103 postes.
+Migration de 103 postes vers Windows 10 avec SCCM : conception de l'image, des packages et des séquences de tâches.
 
 Google Workspace et ChromeOS pour les services de soins à domicile. J'ai mené le projet de bout en bout, avec 50 comptes et 20 Chromebooks, et défini les stratégies de gestion ChromeOS.
 
-Gestion des incidents et des demandes informatiques avec GLPI, solution open source, et création d'un site extranet pour la Fédération.
+Gestion des incidents et des demandes informatiques avec GLPI, solution open source. Création d'un site extranet pour la Fédération.
 
 Répartition des applications métiers sur le parc et approvisionnement en matériel informatique pour 50 structures.
 

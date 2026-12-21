@@ -4,7 +4,7 @@
   <header class="article__header">
     {{ partial "breadcrumbs.html" . }}
     {{- /* Le h1 peut differer du title SEO : la balise title porte le mot-cle
-           principal, le h1 est redige pour un humain. Les deux restent
+           principal, le h1 est redige pour un humain. Les 2 restent
            proches ; sans parametre h1, le titre de la page est utilise. */ -}}
     <h1 class="article__title">{{ .Params.h1 | default .Title }}</h1>
     {{- if .Description }}
@@ -41,18 +41,18 @@
            pages de taxonomie restent publiees et accessibles par leur URL,
            mais aucune etiquette ne renvoie vers elles.
 
-           Composant commun : les deux premieres etiquettes sont des
+           Composant commun : les 2 premieres etiquettes sont des
            etiquettes cles, sauf pour les parcours dont la liste ne
            comporte que des etiquettes standards. Sur les fiches de projet,
            les etiquettes viennent des tags de la page. */ -}}
     {{- $labels := .Params.etiquettes }}
     {{- $standard := true }}
     {{- if $labels }}
-      {{- /* Fiche d experience : liste d etiquettes de la page, les deux
+      {{- /* Fiche d experience : liste d etiquettes de la page, les 2
              premieres sont cles sauf liste integralement standard. */ -}}
       {{- $standard = .Params.etiquettesStandard | default false }}
     {{- else if eq .Section "projects" }}
-      {{- /* Fiche de projet : les tags de la page, deux premieres cles. */ -}}
+      {{- /* Fiche de projet : les tags de la page, 2 premieres cles. */ -}}
       {{- $labels = .Params.tags | default (slice) }}
       {{- $standard = false }}
     {{- else }}
