@@ -41,12 +41,12 @@
     </div>
     <div class="hero__body">
         <p class="hero__lede">18 ans d'exp&eacute;rience IT, dont 12 dans l'infrastructure. J'encadre l'&eacute;quipe support du Groupe Entis, un groupement qui fournit le syst&egrave;me d'information de plusieurs mutuelles, et je suis r&eacute;f&eacute;rent de plusieurs domaines d'infrastructure.</p>
-        {{- /* Domaines d expertise : six etiquettes cles sous l accroche.
+        {{- /* Domaines d expertise : 6 etiquettes cles sous l accroche.
                Elles disent ce que le recruteur cherche en premier. */ -}}
         <ul class="expertises" aria-label="Domaines d'expertise">
             {{ partial "etiquettes.html" (dict "labels" site.Params.expertise "standard" false "key" true "tag" "li") }}
         </ul>
-        {{- /* Appels a l action : les trois boutons arrivent avant les
+        {{- /* Appels a l action : les 3 boutons arrivent avant les
                chiffres pour que le bouton de contact soit visible sans
                defiler. */ -}}
         <ul class="cta">
@@ -59,7 +59,7 @@
         {{- /* Phrase secondaire : elle passe apres les boutons, elle ne
                porte pas l information principale. */ -}}
         <p class="hero__text">Je reprends un existant, je le reconstruis puis je l'industrialise. Je conduis mes projets jusqu'en production, je les exploite ensuite et je transmets les comp&eacute;tences &agrave; l'&eacute;quipe.</p>
-        {{- /* Bandeau de chiffres : quatre reperes sous l accroche. Le chiffre
+        {{- /* Bandeau de chiffres : 4 reperes sous l accroche. Le chiffre
                est en IBM Plex Sans 600, le libelle en texte secondaire.
                Aucun fond, aucun filet lourd : la grille et l espacement
                portent la separation. */ -}}
@@ -80,7 +80,7 @@
     {{- $imgPath := site.Params.profileMode.imageUrl | default "images/home/Jalal.png" -}}
     {{- with resources.Get $imgPath -}}
         {{- /* Portrait : une seule region (le visage, hors disque decoratif de
-               la photo d'origine), declinee en quatre paliers d'affichage
+               la photo d'origine), declinee en 4 paliers d'affichage
                (80, 112, 144 et 288 px), chacun avec ses densites 1x, 2x et 3x
                pour les telephones haute resolution. Le recadrage est genere
                au build par Hugo Pipes. */ -}}
@@ -123,7 +123,7 @@
     {{- end -}}
 </section>
 
-{{- /* Console d'etat du poste : trois lignes de commande, sans lien.
+{{- /* Console d'etat du poste : 3 lignes de commande, sans lien.
        Le contact (e-mail, LinkedIn, CV) reste dans l'en-tete, le haut de
        page et la section Contact : il n'est pas repete ici. */ -}}
 <section class="console" aria-label="Console d'&eacute;tat du poste">
@@ -155,7 +155,7 @@
     <p class="section__more"><a href="{{ "/experience/" | absLangURL }}">D&eacute;tail des exp&eacute;riences</a></p>
 </section>
 
-{{- /* Section Competences : six domaines en grille, apres la frise du
+{{- /* Section Competences : 6 domaines en grille, apres la frise du
        parcours et avant les projets. Chaque domaine est un h3 suivi d une
        liste ul d etiquettes (composant commun). */ -}}
 <section class="section" aria-labelledby="competences-title">
@@ -184,7 +184,7 @@
         {{- $prj := . }}
         <li class="card">
             {{- with .Params.cover.image }}
-            {{- /* La carte fait 360 px de large au-dela de 1024 px (trois
+            {{- /* La carte fait 360 px de large au-dela de 1024 px (3
                    colonnes) et 720 px entre 640 et 1023 px (une colonne) :
                    l'attribut sizes doit annoncer ces largeurs reelles, sinon
                    le navigateur sert une variante trop petite et l'image est
@@ -195,7 +195,7 @@
                 <span class="card__date">{{ .Params.dateString | default "" }}</span>
                 <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
                 <p class="card__desc">{{ .Description }}</p>
-                {{- /* Etiquettes de la carte : composant commun, deux
+                {{- /* Etiquettes de la carte : composant commun, 2
                        premieres etiquettes cles. Une fiche peut avoir ses
                        propres etiquettes d affichage (etiquettes) : les
                        tags restent alors le vocabulaire de la taxonomie. */ -}}

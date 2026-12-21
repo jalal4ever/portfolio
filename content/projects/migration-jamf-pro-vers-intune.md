@@ -21,7 +21,7 @@ La migration Jamf vers Intune a porté sur la flotte macOS du Groupe Entis, repr
 
 ## Configurer Intune et Apple Business Manager pour les macOS
 
-Le point de départ a été la configuration d'Intune et d'Apple Business Manager, pour que la flotte macOS soit pilotée dans les mêmes conditions que les autres terminaux. J'ai préparé la plateforme pour les Mac : enrôlement des appareils, configuration, conformité, sécurité, applications et mises à jour.
+Le point de départ a été la configuration d'Intune et d'Apple Business Manager, pour que la flotte macOS soit pilotée dans les mêmes conditions que les autres terminaux : enrôlement des appareils, configuration, conformité, sécurité, applications et mises à jour.
 
 ## Préparer les packages et les stratégies de gestion
 
@@ -37,10 +37,6 @@ La migration des Mac a rapproché les postes Windows et macOS dans un outil uniq
 
 L'[automatisation du cycle de vie des identités](/projects/interface-gestion-utilisateurs/) prépare les comptes des utilisateurs au fil de leur parcours.
 
-## Une migration portée par la politique d'optimisation
-
-Le projet s'est inscrit dans une politique d'optimisation, avec le regroupement des postes Windows et macOS dans un seul outil.
-
 ## Technologies
 
-Microsoft Intune, Apple Business Manager, macOS et Jamf Pro ont été utilisés sur ce projet. Statut : terminé en mars 2026.
+Microsoft Intune, Apple Business Manager, macOS et Jamf Pro. Statut : terminé en mars 2026.

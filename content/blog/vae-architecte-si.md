@@ -31,4 +31,4 @@ La préparation consiste à reprendre les projets menés, à réfléchir aux dé
 
 ## Compétences visées
 
-L'objectif est de perfectionner et d'élargir les compétences essentielles à la conception, à la mise en œuvre et à la gestion d'infrastructures informatiques robustes.
+Je travaille les compétences de conception, de mise en œuvre et de gestion d'infrastructures attendues par le référentiel.

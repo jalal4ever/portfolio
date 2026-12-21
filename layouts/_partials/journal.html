@@ -6,7 +6,7 @@
        roleNote, les etiquettes de la frise par friseEtiquettes.
 
        La liste complete des etiquettes reste sur la fiche de l experience ;
-       celle de la frise est courte, pour tenir en une ou deux lignes. */ -}}
+       celle de la frise est courte, pour tenir en une ou 2 lignes. */ -}}
 <ol class="journal">
     {{- range . }}
     {{- $page := . -}}
@@ -30,7 +30,7 @@
                 {{- end }}
             </div>
             <p class="journal__ctx">{{ $ctx }}</p>
-            {{- /* Etiquettes de la frise : composant commun. Les deux premieres
+            {{- /* Etiquettes de la frise : composant commun. Les 2 premieres
                    sont des etiquettes cles, sauf pour les parcours dont la
                    liste ne comporte que des etiquettes standards. */ -}}
             {{- $labels := $page.Params.friseEtiquettes | default ($page.Params.etiquettes | default (slice)) }}

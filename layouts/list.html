@@ -54,7 +54,7 @@
 {{- $term := .Data.Term }}
 {{- if eq .Section "experience" }}
 {{- /* Journal d exploitation : meme frise que sur l accueil, avec les
-       deux lignes de poste de l entree Groupe Entis. */ -}}
+       2 lignes de poste de l entree Groupe Entis. */ -}}
 {{- partial "journal.html" (sort (where site.RegularPages "Section" "experience") "Weight") }}
 {{- else }}
 {{- range $index, $page := $paginator.Pages }}
@@ -104,7 +104,7 @@
       <span class="entry__date">{{ . }}</span>
       {{- end }}
       {{- /* Etiquettes de l'entree : composant commun. Sur les projets,
-             les deux premieres sont des etiquettes cles ; ailleurs la
+             les 2 premieres sont des etiquettes cles ; ailleurs la
              liste est integralement standard. */ -}}
       {{- $etiq := .Params.etiquettes | default (.Params.tags | default (slice)) }}
       {{- $std := true }}

@@ -25,11 +25,11 @@ Les opérations reposaient sur plusieurs scripts PowerShell indépendants, diffi
 
 ## Un point d'entrée unique pour les opérations
 
-Depuis l'orchestrateur, les opérations du cycle de vie des comptes sont accessibles depuis une interface unique, cohérente et standardisée. Créer, modifier, désactiver ou supprimer un compte se fait de la même manière, dans Active Directory comme dans Microsoft Entra ID.
+Depuis l'orchestrateur, les opérations du cycle de vie des comptes sont accessibles depuis une seule interface. Créer, modifier, désactiver ou supprimer un compte se fait de la même manière, dans Active Directory comme dans Microsoft Entra ID.
 
 ## Active Directory et Microsoft Entra ID dans le même traitement
 
-L'orchestrateur intervient dans les deux référentiels. Les comptes d'Active Directory et de Microsoft Entra ID sont gérés par le même traitement Python.
+L'orchestrateur intervient dans les 2 référentiels : les comptes d'Active Directory et de Microsoft Entra ID sont gérés par le même traitement Python.
 
 ## Une configuration centralisée sur SharePoint
 
@@ -43,4 +43,4 @@ La [migration Jamf vers Intune](/projects/migration-jamf-pro-vers-intune/) unifi
 
 ## Technologies
 
-Python, PowerShell, Active Directory, Microsoft Entra ID et SharePoint ont été utilisés sur ce projet. Statut : en production.
+Python, PowerShell, Active Directory, Microsoft Entra ID et SharePoint. Statut : en production.

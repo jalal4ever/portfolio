@@ -28,11 +28,11 @@ cover:
     alt: "Couverture du projet de refonte de la chaîne de déploiement Ivanti Endpoint Manager"
 ---
 
-La refonte de la chaîne de déploiement Ivanti Endpoint Manager que j'ai menée seul chez NTN Europe s'est déroulée de novembre 2019 à janvier 2025. Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. La solution a été validée par le responsable de l'équipe STPI.
+J'ai mené seul, chez NTN Europe, la refonte de la chaîne de déploiement Ivanti Endpoint Manager, de novembre 2019 à janvier 2025. Le déploiement sans intervention est atteint pour les postes standard et pour les applications métier homologuées. Le responsable de l'équipe STPI a validé la solution.
 
 ## Reprendre la chaîne de déploiement à NTN Europe
 
-J'ai repris seul la chaîne de déploiement Ivanti Endpoint Manager au sein de l'équipe STPI de NTN Europe, à Annecy. Le cadre de la mission est détaillé dans la fiche [Sully Group](/experience/sully/).
+Le chantier s'est déroulé au sein de l'équipe STPI de NTN Europe, à Annecy. Le cadre de la mission est détaillé dans la fiche [Sully Group](/experience/sully/).
 
 ## Un serveur réinstallé et un nouvel agent
 
@@ -52,4 +52,4 @@ J'étais garant des stratégies de déploiement et de gestion des correctifs du 
 
 ## Technologies
 
-Ivanti Endpoint Manager, MBSDK, PowerShell et PHP ont été utilisés sur ce projet. Statut : terminé en janvier 2025.
+Ivanti Endpoint Manager, MBSDK, PowerShell et PHP. Statut : terminé en janvier 2025.

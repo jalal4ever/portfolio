@@ -32,7 +32,7 @@ Analyse des besoins, développement web, référencement et formation.
 
 ## ADK Media, développeur de sites web, d'avril 2011 à mars 2012
 
-Gestion et développement de solutions web sur mesure pour le compte de clients d'un secteur ; participation à l'animation et à l'actualisation du site internet de la société ; mise à jour du blog et du centre d'aide ; suivi et analyse du trafic du site ; référencement des sites web développés par la société.
+Gestion et développement de solutions web sur mesure pour des clients d'un secteur. Participation à l'animation et à l'actualisation du site internet de la société. Mise à jour du blog et du centre d'aide. Suivi et analyse du trafic du site. Référencement des sites web développés par la société.
 
 ## Majorel, help desk, de mars à décembre 2012
 
