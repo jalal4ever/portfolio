@@ -1,8 +1,9 @@
 ---
 title: "Débuts de parcours"
-description: "De 2008 à 2012, technicien, développeur web et help desk."
+description: "De 2008 à 2012 : technicien informatique et réseaux, développeur web PHP, WordPress et Drupal, puis help desk chez Majorel pour les portables d'entreprise."
 date: 2008-01-01
 dateString: "De 2008 à 2012"
+lastmod: 2026-12-22
 draft: false
 tags: ["HTML", "CSS", "PHP", "WordPress", "Drupal", "IIS", "Hébergement", "Help desk", "Matériel"]
 # Liste integralement standard : aucune etiquette cle dans cette

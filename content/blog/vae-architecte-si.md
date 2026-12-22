@@ -1,8 +1,10 @@
 ---
-title: "VAE en cours : Architecte des systèmes d'information (niveau 7, RNCP 42634)"
+title: "VAE Architecte SI, niveau 7 (RNCP 42634)"
+h1: "VAE en cours : Architecte des systèmes d'information (niveau 7, RNCP 42634)"
 description: "Certification de niveau 7 « Architecte des systèmes d'information » (RNCP 42634) préparée par la VAE, en cours et non obtenue."
 date: 2024-01-01
 dateString: "Janvier 2024"
+lastmod: 2026-12-22
 draft: false
 slug: vae-architecte-si
 aliases:
@@ -11,6 +13,7 @@ tags: ["VAE", "Architect", "System"]
 weight: 100
 cover:
     image: "cover.webp"
+    alt: "Couverture de l'article sur la certification de niveau 7 Architecte des systèmes d'information"
 ---
 
 ## Introduction
@@ -19,7 +22,7 @@ Je prépare, par la voie de la Validation des Acquis de l'Expérience (VAE), la 
 
 ## Statut
 
-Certification RNCP 42634, niveau 7 : en cours, non obtenue.
+Certification [RNCP 42634](https://www.francecompetences.fr/recherche/rncp/42634/), niveau 7 : en cours, non obtenue.
 
 ## La VAE
 

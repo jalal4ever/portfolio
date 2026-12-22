@@ -1,11 +1,12 @@
 ---
 title: "Responsable Support & Infrastructure IT"
-description: "Groupe Entis (Annecy). Responsable Support & Infrastructure IT depuis janvier 2026, promotion interne, après un poste d'administrateur systèmes et réseaux de février à décembre 2025."
+description: "Groupe Entis (Annecy). Responsable Support & Infrastructure IT depuis janvier 2026, après un poste d'administrateur systèmes et réseaux. 3 techniciens encadrés."
 # Entree de journal : la periode de la colonne de dates est la date de
 # debut de l'experience (fevrier 2025), les 2 lignes de poste portent
 # leurs propres periodes.
 date: 2025-02-01
 dateString: "Depuis février 2025"
+lastmod: 2026-12-22
 ongoing: true
 roles:
   - "Responsable Support & Infrastructure IT"

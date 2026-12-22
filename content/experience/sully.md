@@ -1,8 +1,12 @@
 ---
-title: "Administrateur systèmes, ingénierie du poste de travail"
-description: "Sully Group, en mission chez NTN Europe à Annecy, de novembre 2019 à janvier 2025."
+title: "Administrateur systèmes, poste de travail"
+# Le h1 reste le titre long, lisible pour l humain ; la balise title porte
+# la version courte pour tenir sous 60 caracteres.
+h1: "Administrateur systèmes, ingénierie du poste de travail"
+description: "Administrateur systèmes et poste de travail en mission chez NTN Europe à Annecy de 2019 à 2025 : Ivanti Endpoint Manager, images Windows, correctifs, Veeam."
 date: 2019-11-01
 dateString: "De novembre 2019 à janvier 2025"
+lastmod: 2026-12-22
 draft: false
 tags: ["Windows", "Linux", "Ivanti Endpoint Manager", "Microsoft 365", "SCCM", "Microsoft Intune", "VMware", "Veeam", "Ansible", "PowerShell", "Microsoft Entra ID", "Vagrant"]
 etiquettes:

@@ -4,6 +4,7 @@ h1: "Refonte de la supervision avec Zabbix, Grafana et Uptime Kuma"
 description: "J'ai conçu la nouvelle plateforme de supervision avec Zabbix, Grafana et Uptime Kuma : modèles, tableaux de bord et alertes, en cours de migration."
 date: 2026-10-01
 dateString: "Depuis octobre 2026, en cours"
+lastmod: 2026-12-22
 draft: false
 tags: ["Zabbix", "Grafana", "Uptime Kuma", "Supervision"]
 keywords: ["supervision Zabbix Grafana", "refonte de la supervision", "Uptime Kuma", "tableaux de bord Grafana"]

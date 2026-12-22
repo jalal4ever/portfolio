@@ -11,10 +11,16 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-{{- if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
+{{- /* Indexation : une page n est indexee que si le site est compile en
+       production, que la page ne demande pas l exclusion, et que ce n est
+       pas une page de taxonomie. Les pages de tags sont orphelines et
+       reprennent la description de l accueil : elles restent accessibles
+       mais hors index. */ -}}
+{{- $indexable := and (or hugo.IsProduction (eq site.Params.env "production")) (ne .Params.robotsNoIndex true) (not (or (eq .Kind "taxonomy") (eq .Kind "term"))) }}
+{{- if $indexable }}
 <meta name="robots" content="index, follow">
 {{- else }}
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, follow">
 {{- end }}
 
 {{- /* Title */}}
