@@ -1,0 +1,21 @@
+# Questions frequentes affichees sur l'accueil.
+#
+# Une seule source pour le contenu visible et pour le schema FAQPage :
+# les reponses reprennent des informations deja publiees sur le site, aucun
+# fait nouveau n'est ajoute.
+
+questions:
+  - question: "Quel est votre poste actuel ?"
+    answer: "Je suis Responsable Support & Infrastructure IT au Groupe Entis depuis janvier 2026, après un poste d'administrateur systèmes et réseaux de février à décembre 2025."
+
+  - question: "Quelle équipe encadrez-vous ?"
+    answer: "Une équipe support de 3 techniciens de niveaux 1 et 2. J'assure l'expertise de niveaux 2 et 3, avec un pilotage par les indicateurs et des bilans trimestriels."
+
+  - question: "Quel est le périmètre géré ?"
+    answer: "Environ 400 terminaux et environ 150 serveurs et appliances, sur des environnements hybrides, sur site et cloud."
+
+  - question: "Quelles certifications détenez-vous ?"
+    answer: "Microsoft 365 Certified: Enterprise Administrator Expert, obtenue en 2025, et Ivanti Certified Administrator, obtenue en 2024. La certification de niveau 7 Architecte des systèmes d'information (RNCP 42634) est en cours par la VAE."
+
+  - question: "Quels projets avez-vous conduits ?"
+    answer: "La migration de 70 Mac de Jamf Pro vers Microsoft Intune, le bastion d'accès distant Apache Guacamole, la refonte de la supervision avec Zabbix, Grafana et Uptime Kuma, et la chaîne d'automatisation Forgejo, Ansible et Semaphore UI."

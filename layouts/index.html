@@ -189,7 +189,11 @@
                    l'attribut sizes doit annoncer ces largeurs reelles, sinon
                    le navigateur sert une variante trop petite et l'image est
                    etiree. */ -}}
-            <div class="card__cover">{{ partial "cover_img.html" (dict "page" $prj "src" . "srcLight" $prj.Params.cover.imageLight "loading" "lazy" "sizes" "(min-width: 1100px) 360px, (min-width: 900px) 480px, (min-width: 640px) 720px, 100vw" "alt" "") }}</div>
+            {{- /* L alt de la carte reprend celui de la fiche projet. Une
+                   valeur vide serait supprimee par le minificateur HTML : le
+                   navigateur recevrait une image sans alternative. */ -}}
+            {{- $altCarte := $prj.Params.cover.alt | default (printf "Couverture du projet %s" $prj.Title) | plainify }}
+            <div class="card__cover">{{ partial "cover_img.html" (dict "page" $prj "src" . "srcLight" $prj.Params.cover.imageLight "loading" "lazy" "sizes" "(min-width: 1100px) 360px, (min-width: 900px) 480px, (min-width: 640px) 720px, 100vw" "alt" $altCarte) }}</div>
             {{- end }}
             <div class="card__body">
                 <span class="card__date">{{ .Params.dateString | default "" }}</span>
@@ -210,6 +214,24 @@
         {{- end }}
     </ul>
     <p class="section__more"><a href="{{ "/projects/" | absLangURL }}">Tous les projets</a></p>
+</section>
+
+{{- /* Section Questions : les reponses reprennent des informations deja
+       publiees sur le site. Le schema FAQPage de l accueil reprend la
+       meme source (data/faq.yaml). */ -}}
+<section class="section" aria-labelledby="faq-title">
+    <div class="section__head">
+        <p class="section__eyebrow">Questions</p>
+        <h2 class="section__title" id="faq-title">Questions fr&eacute;quentes</h2>
+    </div>
+    <div class="faq">
+        {{- range hugo.Data.faq.questions }}
+        <div class="faq__item">
+            <h3 class="faq__question">{{ .question }}</h3>
+            <p class="faq__answer">{{ .answer }}</p>
+        </div>
+        {{- end }}
+    </div>
 </section>
 
 <section class="section section--contact" id="contact" aria-labelledby="contact-title">

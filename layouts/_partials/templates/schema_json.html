@@ -19,10 +19,55 @@
     "addressCountry": "FR"
   },
   "knowsAbout": [{{ range $i, $e := site.Params.expertise }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}],
+  "knowsLanguage": "fr",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Groupe Entis"
+  },
   "sameAs": ["https://www.linkedin.com/in/jalalelharda"],
-  "hasCredential": [{{ range $i, $e := hugo.Data.accueil.certifications_obtenues }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}]
+  "hasCredential": [{{ range $i, $e := hugo.Data.accueil.certifications_obtenues }}{{ if $i }}, {{ end }}{{ $e }}{{ end }}],
+  "hasRole": [
+    {{- range $i, $r := hugo.Data.parcours.postes }}
+    {{- if $i }}, {{ end }}
+    {
+      "@type": "Role",
+      "roleName": "{{ $r.poste }}",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "{{ $r.employeur }}"
+      },
+      "startDate": "{{ $r.debut }}",
+      {{- with $r.fin }}
+      "endDate": "{{ . }}",
+      {{- end }}
+    }
+    {{- end }}
+  ]
 }
 </script>
+{{- /* FAQPage : meme source que la section Questions affichee sur
+       l accueil (data/faq.yaml). */ -}}
+{{- with hugo.Data.faq.questions }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {{- range $i, $q := . }}
+    {{- if $i }}, {{ end }}
+    {
+      "@type": "Question",
+      "name": "{{ $q.question }}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{ $q.answer }}"
+      }
+    }
+    {{- end }}
+  ]
+}
+</script>
+{{- end }}
 {{- else if (or .IsPage .IsSection) }}
 {{/* BreadcrumbList */}}
 {{- $url := replace .Parent.Permalink ( printf "%s" site.Home.Permalink) "" }}
@@ -69,7 +114,11 @@
   {{- /* Les fiches projets sont des articles : le type Article est un
          sous-type de CreativeWork. Le titre retenu est le h1 de la page
          (parametre h1), sinon le titre. */ -}}
-  "@type": {{ if eq .Section "projects" }}"Article"{{ else }}"BlogPosting"{{ end }},
+  {{- /* Les fiches projets sont des articles (Article est un sous-type de
+         CreativeWork). Les fiches d'experience sont des pages de profil :
+         les declarer en BlogPosting les ferait traiter comme des billets
+         de blog. */ -}}
+  "@type": {{ if eq .Section "projects" }}"Article"{{ else if eq .Section "experience" }}"ProfilePage"{{ else }}"BlogPosting"{{ end }},
   "headline": {{ (or .Params.h1 .Title) | plainify}},
   "name": "{{ (or .Params.h1 .Title) | plainify }}",
   "description": {{ with .Description | plainify }}{{ . }}{{ else }}{{ .Summary | plainify  }}{{ end -}},
@@ -91,6 +140,20 @@
   "datePublished": {{ .PublishDate }},
   "dateModified": {{ .Lastmod }},
   {{- end }}
+  {{- if eq .Section "experience" }}
+  "about": {
+    "@type": "Person",
+    "name": {{ site.Title }},
+    "jobTitle": "Responsable Support & Infrastructure IT",
+    "url": {{ site.Home.Permalink }}
+  },
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ site.Title }},
+    "jobTitle": "Responsable Support & Infrastructure IT",
+    "url": {{ site.Home.Permalink }}
+  },
+  {{- else }}
   {{- with .Params.about }}
   "about": [
     {{- range $i, $e := . }}{{ if $i }}, {{ end }}
@@ -100,6 +163,7 @@
     }
     {{- end }}
   ],
+  {{- end }}
   {{- end }}
   {{- with (.Params.author | default site.Params.author) }}
   "author":

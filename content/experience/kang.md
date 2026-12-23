@@ -3,6 +3,7 @@ title: "Freelance"
 description: "Kang.fr, conception et développement de sites et de solutions web sur mesure, et formation, de janvier 2013 à août 2014."
 date: 2013-01-01
 dateString: "De janvier 2013 à août 2014"
+lastmod: 2026-12-22
 draft: false
 tags: ["PHP", "WordPress", "Drupal", "HTML", "CSS"]
 # Liste integralement standard : aucune etiquette cle dans cette

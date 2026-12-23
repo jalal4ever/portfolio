@@ -1,0 +1,30 @@
+# Postes occupes, pour le schema JSON-LD de l'accueil (hasRole).
+#
+# Les dates viennent des fiches d'experience publiees : aucune precision
+# n'est ajoutee. Une date de fin au dernier jour du mois correspond a un
+# poste annonce comme s'achevant dans ce mois.
+
+postes:
+  - poste: "Responsable Support & Infrastructure IT"
+    employeur: "Groupe Entis"
+    debut: "2026-01-01"
+
+  - poste: "Administrateur systèmes et réseaux"
+    employeur: "Groupe Entis"
+    debut: "2025-02-01"
+    fin: "2025-12-31"
+
+  - poste: "Administrateur systèmes, ingénierie du poste de travail"
+    employeur: "Sully Group, mission NTN Europe"
+    debut: "2019-11-01"
+    fin: "2025-01-31"
+
+  - poste: "Responsable du système d'information"
+    employeur: "Fédération ADMR de Haute-Savoie"
+    debut: "2014-08-01"
+    fin: "2019-05-31"
+
+  - poste: "Freelance, sites et solutions web"
+    employeur: "Kang.fr"
+    debut: "2013-01-01"
+    fin: "2014-08-31"

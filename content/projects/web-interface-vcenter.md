@@ -4,6 +4,7 @@ h1: "Une interface web pour gérer la création des machines virtuelles"
 description: "Conception d'une interface web pour créer, configurer et provisionner les machines virtuelles de l'entreprise, avec vCenter, Vagrant et Ansible."
 date: 2024-01-01
 dateString: "De janvier 2024 à avril 2024"
+lastmod: 2026-12-22
 draft: false
 tags: ["PowerShell", "Batch", "PHP", "Ansible", "Vagrant", "VMware", "Vcenter", "JSON", "Python"]
 # Quatre etiquettes affichees au maximum, dans cet ordre. Les tags restent

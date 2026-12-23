@@ -4,6 +4,7 @@ h1: "Bastion d'accès distant avec Apache Guacamole"
 description: "Bastion d'accès distant conçu et mis en production avec Apache Guacamole, pour les administrateurs, les prestataires et les utilisateurs RemoteApp."
 date: 2026-07-01
 dateString: "De juillet 2026 à octobre 2026"
+lastmod: 2026-12-22
 draft: false
 tags: ["Apache Guacamole", "Linux"]
 keywords: ["bastion Apache Guacamole", "bastion d'accès distant", "accès des prestataires aux serveurs", "RemoteApp"]
@@ -19,7 +20,7 @@ cover:
 
 J'ai conçu et mis en production le bastion Apache Guacamole du Groupe Entis. Il donne aux administrateurs, aux prestataires et aux utilisateurs RemoteApp un accès aux serveurs. Le projet s'est déroulé de juillet à octobre 2026, et la solution est en production depuis. Environ 40 administrateurs et prestataires, et 20 utilisateurs RemoteApp l'utilisent.
 
-Apache Guacamole est un client web : la connexion à un serveur se fait depuis un navigateur, sans client à installer.
+Apache Guacamole est un client web : la connexion à un serveur se fait depuis un navigateur, sans client à installer. Le fonctionnement du client est décrit dans la [documentation Apache Guacamole](https://guacamole.apache.org/doc/gug/).
 
 ## Un accès encadré aux serveurs, sur 3 environnements
 

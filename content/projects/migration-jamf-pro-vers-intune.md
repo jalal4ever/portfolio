@@ -4,6 +4,7 @@ h1: "Migration des macOS de Jamf Pro vers Microsoft Intune"
 description: "Migration des macOS de Jamf Pro vers Microsoft Intune : configuration d'Intune et d'Apple Business Manager, packages, stratégies et patch management macOS."
 date: 2025-11-01
 dateString: "De novembre 2025 à mars 2026"
+lastmod: 2026-12-22
 draft: false
 tags: ["Microsoft Intune", "macOS", "Jamf", "Apple Business Manager", "Microsoft 365"]
 keywords: ["migration Jamf vers Intune", "gestion des Mac avec Intune", "patch management macOS", "Apple Business Manager"]
@@ -21,7 +22,7 @@ La migration Jamf vers Intune a porté sur la flotte macOS du Groupe Entis, repr
 
 ## Configurer Intune et Apple Business Manager pour les macOS
 
-Le point de départ a été la configuration d'Intune et d'Apple Business Manager, pour que la flotte macOS soit pilotée dans les mêmes conditions que les autres terminaux : enrôlement des appareils, configuration, conformité, sécurité, applications et mises à jour.
+Le point de départ a été la configuration d'Intune et d'Apple Business Manager, pour que la flotte macOS soit pilotée dans les mêmes conditions que les autres terminaux : enrôlement des appareils, configuration, conformité, sécurité, applications et mises à jour. Le fonctionnement de la plateforme est décrit dans la [documentation Microsoft Intune](https://learn.microsoft.com/fr-fr/intune/fundamentals/what-is-intune).
 
 ## Préparer les packages et les stratégies de gestion
 

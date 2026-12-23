@@ -4,6 +4,7 @@ h1: "Refonte de la chaîne de déploiement Ivanti Endpoint Manager"
 description: "J'ai refondu seul la chaîne de déploiement Ivanti Endpoint Manager chez NTN Europe : serveur réinstallé, nouvel agent et images multilingues."
 date: 2019-11-01
 dateString: "De novembre 2019 à janvier 2025"
+lastmod: 2026-12-22
 draft: false
 # Les tags restent le vocabulaire de la taxonomie (URL stables) ; les
 # etiquettes affichees sur la fiche et sur les cartes sont listees a part.

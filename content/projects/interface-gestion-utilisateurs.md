@@ -4,6 +4,7 @@ h1: "Automatisation du cycle de vie des identités"
 description: "Les scripts PowerShell de gestion des comptes ont été réécrits en Python dans un orchestrateur commun : création, modification, désactivation, suppression."
 date: 2025-01-01
 dateString: "De 2025 à 2026"
+lastmod: 2026-12-22
 draft: false
 tags: ["Python", "PowerShell", "Microsoft 365", "Active Directory", "Microsoft Entra ID", "Git", "SharePoint", "Letsignit"]
 keywords: ["automatisation du cycle de vie des identités", "script Python Active Directory", "Entra ID", "provisionning des comptes utilisateurs"]

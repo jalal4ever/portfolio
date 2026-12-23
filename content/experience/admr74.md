@@ -3,6 +3,7 @@ title: "Responsable du système d'information"
 description: "Fédération ADMR de Haute-Savoie (Argonay), seul responsable informatique rattaché à la direction, d'août 2014 à mai 2019."
 date: 2014-08-01
 dateString: "D'août 2014 à mai 2019"
+lastmod: 2026-12-22
 draft: false
 tags: ["Windows", "Linux", "Active Directory", "GPO", "RDS", "Exchange", "SCCM", "MDT", "Iperius Backup", "Veeam", "VMware", "GLPI", "Zabbix", "PFSense", "IIS", "RGPD", "Google Workspace", "ChromeOS", "Telelogos", "PowerShell"]
 etiquettes:

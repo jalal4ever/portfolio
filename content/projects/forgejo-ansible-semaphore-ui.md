@@ -6,6 +6,7 @@ description: "J'ai conçu une chaîne Forgejo, Ansible et Semaphore UI : dépôt
 # responsable : elle reste a confirmer. Aucune date n est supposee ici,
 # le champ date est donc absent et la mention affichee reste generique.
 dateString: "En production"
+lastmod: 2026-12-22
 draft: false
 tags: ["Forgejo", "Git", "Ansible", "Semaphore UI", "Ubuntu", "Windows Server"]
 keywords: ["Semaphore UI Ansible", "patch management des serveurs", "centralisation des playbooks Ansible", "dépôt Forgejo pour runbooks"]
